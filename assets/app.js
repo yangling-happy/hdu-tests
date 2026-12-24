@@ -18,14 +18,23 @@
     "courses.md": "courses",
   };
 
+  const META_HEADERS = new Set(["Star", "更新", "年份", "最新年份", "答案", "分类"]);
+  const TAG_HEADERS = new Set(["标签"]);
+  const DESC_HEADERS = new Set(["说明", "重点科目"]);
+
   const cache = {};
   let currentTab = "exams";
   let catalogData = null;
   let activeCategory = "全部";
 
-  const $nav = document.getElementById("main-nav");
+  const $navLinks = document.querySelectorAll(".nav a[data-tab]");
   const $layout = document.querySelector(".layout");
   const $toc = document.getElementById("toc");
+  const $tocMobile = document.getElementById("toc-mobile");
+  const $mobileTocBtn = document.getElementById("mobile-toc-btn");
+  const $drawer = document.getElementById("mobile-drawer");
+  const $backdrop = document.getElementById("drawer-backdrop");
+  const $drawerClose = document.getElementById("drawer-close");
   const $content = document.getElementById("content");
   const $input = document.getElementById("filter-input");
   const $matchCount = document.getElementById("match-count");
@@ -35,7 +44,6 @@
   const $sortSelect = document.getElementById("sort-select");
   const $themeBtn = document.getElementById("theme-toggle");
 
-  // Theme handling
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     $themeBtn.textContent = theme === "dark" ? "浅色" : "深色";
@@ -48,6 +56,22 @@
     localStorage.setItem("hdu-theme", next);
     applyTheme(next);
   });
+
+  function openDrawer() {
+    $drawer.hidden = false;
+    $backdrop.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    $drawer.hidden = true;
+    $backdrop.hidden = true;
+    document.body.style.overflow = "";
+  }
+
+  $mobileTocBtn.addEventListener("click", openDrawer);
+  $drawerClose.addEventListener("click", closeDrawer);
+  $backdrop.addEventListener("click", closeDrawer);
 
   function escHtml(s) {
     return s
@@ -66,7 +90,6 @@
   }
 
   function renderInline(raw) {
-    // Protect inline code spans first
     const codes = [];
     let s = raw.replace(/`([^`]+)`/g, (_, code) => {
       codes.push(`<code>${escHtml(code)}</code>`);
@@ -75,7 +98,6 @@
 
     s = escHtml(s);
 
-    // Links: [label](url)
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
       const cleanHref = href.trim();
       const lower = cleanHref.toLowerCase();
@@ -88,15 +110,11 @@
       if (/^https?:\/\//i.test(cleanHref)) {
         return `<a href="${cleanHref}" target="_blank" rel="noopener">${label}</a>`;
       }
-      // Relative repo file link (catalog.json, verify_links.py, CONTRIBUTING.md)
       const ghUrl = `https://github.com/yangling-happy/hdu-tests/blob/main/${cleanHref.replace(/^\.\.\//, "")}`;
       return `<a href="${ghUrl}" target="_blank" rel="noopener">${label}</a>`;
     });
 
-    // Bold
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-
-    // Restore code spans
     s = s.replace(/\x00CODE(\d+)\x00/g, (_, idx) => codes[Number(idx)]);
     return s;
   }
@@ -104,6 +122,16 @@
   function splitTableRow(line) {
     const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
     return trimmed.split("|").map((c) => c.trim());
+  }
+
+  function cellAttrs(headerText, alignCls) {
+    const attrs = [];
+    if (alignCls) attrs.push(`class="${alignCls}"`);
+    attrs.push(`data-label="${escHtml(headerText)}"`);
+    if (META_HEADERS.has(headerText)) attrs.push('data-meta="1"');
+    else if (TAG_HEADERS.has(headerText)) attrs.push('data-tags="1"');
+    else if (DESC_HEADERS.has(headerText)) attrs.push('data-desc="1"');
+    return " " + attrs.join(" ");
   }
 
   function renderMarkdown(md) {
@@ -115,13 +143,11 @@
     while (i < lines.length) {
       const line = lines[i];
 
-      // Blank line
       if (!line.trim()) {
         i++;
         continue;
       }
 
-      // Fenced code block
       if (line.trim().startsWith("```")) {
         const buf = [];
         i++;
@@ -136,14 +162,12 @@
         continue;
       }
 
-      // Horizontal rule
       if (/^---+$/.test(line.trim())) {
         html.push("<hr>");
         i++;
         continue;
       }
 
-      // Heading
       const hm = line.match(/^(#{1,4})\s+(.+)$/);
       if (hm) {
         const level = hm[1].length;
@@ -157,7 +181,6 @@
         continue;
       }
 
-      // Blockquote
       if (line.startsWith(">")) {
         const qbuf = [];
         while (i < lines.length && lines[i].startsWith(">")) {
@@ -168,7 +191,6 @@
         continue;
       }
 
-      // GFM Table
       if (
         line.trim().startsWith("|") &&
         i + 1 < lines.length &&
@@ -194,9 +216,8 @@
         t += "</tr></thead><tbody>";
         rows.forEach((row) => {
           t += "<tr>";
-          headers.forEach((_, idx) => {
-            const cls = aligns[idx] ? ` class="${aligns[idx]}"` : "";
-            t += `<td${cls}>${renderInline(row[idx] || "")}</td>`;
+          headers.forEach((h, idx) => {
+            t += `<td${cellAttrs(h, aligns[idx])}>${renderInline(row[idx] || "")}</td>`;
           });
           t += "</tr>";
         });
@@ -205,7 +226,6 @@
         continue;
       }
 
-      // Unordered list (supports 1 level of nesting)
       if (/^\s*-\s+/.test(line)) {
         let u = "<ul>";
         let inSub = false;
@@ -228,7 +248,6 @@
         continue;
       }
 
-      // Ordered list
       if (/^\d+\.\s+/.test(line)) {
         let o = "<ol>";
         while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
@@ -240,7 +259,6 @@
         continue;
       }
 
-      // Paragraph
       const pbuf = [];
       while (
         i < lines.length &&
@@ -262,24 +280,27 @@
   }
 
   function renderToc(headings) {
-    // Skip redundant "快速导航" heading in sidebar
     const items = headings.filter((h) => h.text !== "快速导航" && h.text !== "快速目录");
     if (!items.length) {
       $layout.classList.add("no-sidebar");
       $toc.innerHTML = "";
+      $tocMobile.innerHTML = "";
+      $mobileTocBtn.hidden = true;
       return;
     }
     $layout.classList.remove("no-sidebar");
-    $toc.innerHTML = items
+    $mobileTocBtn.hidden = false;
+    const html = items
       .map((h) => `<a href="#${h.id}" class="toc-h${h.level}" data-anchor="1">${escHtml(h.text)}</a>`)
       .join("");
+    $toc.innerHTML = html;
+    $tocMobile.innerHTML = html;
   }
 
   function applyMarkdownFilter(query) {
     const q = query.trim().toLowerCase();
     $clearBtn.hidden = !q;
 
-    // Collect filterable rows (table tr in tbody) and list items (excluding top nav TOC list right after 快速导航/快速目录)
     const tables = $content.querySelectorAll("table");
     const lists = $content.querySelectorAll("ul");
     let matched = 0;
@@ -296,13 +317,13 @@
       return terms.every((t) => lower.includes(t));
     };
 
-    // Hide the in-page TOC section when filtering
     const tocHeading = Array.from($content.querySelectorAll("h2")).find(
       (h) => h.textContent === "快速导航" || h.textContent === "快速目录"
     );
-    const tocList = tocHeading && tocHeading.nextElementSibling && tocHeading.nextElementSibling.tagName === "UL"
-      ? tocHeading.nextElementSibling
-      : null;
+    const tocList =
+      tocHeading && tocHeading.nextElementSibling && tocHeading.nextElementSibling.tagName === "UL"
+        ? tocHeading.nextElementSibling
+        : null;
 
     tables.forEach((tbl) => {
       let visibleRows = 0;
@@ -320,10 +341,6 @@
 
     lists.forEach((ul) => {
       if (ul === tocList || ul.closest("ul") !== ul) return;
-      // Keep top-level quick links right under h1 visible
-      if (ul.previousElementSibling && ul.previousElementSibling.tagName === "P" && !ul.closest("h2")) {
-        // Still allow filtering course lists
-      }
       let visibleItems = 0;
       ul.querySelectorAll("li").forEach((li) => {
         const hit = matchesText(li.textContent);
@@ -336,7 +353,6 @@
       ul.classList.toggle("is-hidden", visibleItems === 0);
     });
 
-    // Hide h3/h4 headings whose immediate content blocks are all hidden
     const children = Array.from($content.children);
     for (let idx = 0; idx < children.length; idx++) {
       const el = children[idx];
@@ -365,7 +381,6 @@
       }
     }
 
-    // Hide h2 sections that have no visible blocks under them
     for (let idx = 0; idx < children.length; idx++) {
       const el = children[idx];
       if (el.tagName === "H2" && el !== tocHeading) {
@@ -389,6 +404,8 @@
     if (!catalogData) return;
     $layout.classList.add("no-sidebar");
     $toc.innerHTML = "";
+    $tocMobile.innerHTML = "";
+    $mobileTocBtn.hidden = true;
     $repoControls.hidden = false;
 
     const repos = catalogData.repositories || [];
@@ -405,7 +422,7 @@
     $chips.innerHTML = cats
       .map(
         (c) =>
-          `<button type="button" class="chip${c === activeCategory ? " active" : ""}" data-cat="${escHtml(c)}">${escHtml(c)} (${catCounts[c]})</button>`
+          `<button type="button" class="chip${c === activeCategory ? " active" : ""}" data-cat="${escHtml(c)}">${escHtml(c)} ${catCounts[c]}</button>`
       )
       .join("");
 
@@ -414,7 +431,7 @@
     const terms = q.split(/\s+/).filter(Boolean);
     const sortBy = $sortSelect.value;
 
-    let filtered = repos.filter((r) => {
+    const filtered = repos.filter((r) => {
       if (activeCategory !== "全部" && r.category !== activeCategory) return false;
       if (!terms.length) return true;
       const hay = `${r.full_name} ${r.category} ${(r.tags || []).join(" ")} ${r.summary}`.toLowerCase();
@@ -443,19 +460,19 @@
         const tagsHtml = (r.tags || []).map((t) => `<span class="tag">${escHtml(t)}</span>`).join("");
         const updated = (r.last_pushed || "").slice(0, 7) || "—";
         return `<tr>
-          <td><strong><a href="${escHtml(r.url)}" target="_blank" rel="noopener">${escHtml(r.full_name)}</a></strong>${sitePart}</td>
-          <td class="center-col">${escHtml(r.category)}</td>
-          <td class="num-col">${r.stars}</td>
-          <td class="center-col">${escHtml(updated)}</td>
-          <td>${tagsHtml}</td>
-          <td>${escHtml(r.summary)}</td>
+          <td data-label="仓库"><strong><a href="${escHtml(r.url)}" target="_blank" rel="noopener">${escHtml(r.full_name)}</a></strong>${sitePart}</td>
+          <td class="center-col" data-label="分类" data-meta="1">${escHtml(r.category)}</td>
+          <td class="num-col" data-label="Star" data-meta="1">${r.stars}</td>
+          <td class="center-col" data-label="更新" data-meta="1">${escHtml(updated)}</td>
+          <td data-label="标签" data-tags="1">${tagsHtml}</td>
+          <td data-label="说明" data-desc="1">${escHtml(r.summary)}</td>
         </tr>`;
       })
       .join("");
 
     $content.innerHTML = `
-      <h1>全部收录仓库检索</h1>
-      <p>共收录 ${repos.length} 个已核验的杭电公开仓库（核验日期：<code>${escHtml(catalogData.verified_at || "")}</code>），支持按分类、关键词、Star 与更新时间筛选。</p>
+      <h1>全部收录仓库</h1>
+      <p>共收录 ${repos.length} 个已核验的杭电公开仓库（核验日期：<code>${escHtml(catalogData.verified_at || "")}</code>）。</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -477,8 +494,9 @@
   async function loadTab(tabKey) {
     if (!TABS[tabKey]) tabKey = "exams";
     currentTab = tabKey;
+    closeDrawer();
 
-    $nav.querySelectorAll("a").forEach((a) => {
+    $navLinks.forEach((a) => {
       a.classList.toggle("active", a.dataset.tab === tabKey);
     });
 
@@ -489,7 +507,7 @@
     $clearBtn.hidden = true;
 
     if (spec.type === "json") {
-      $content.innerHTML = '<p class="loading">正在加载仓库索引...</p>';
+      $content.innerHTML = '<p class="loading">正在加载...</p>';
       try {
         if (!catalogData) {
           const resp = await fetch(spec.path);
@@ -504,7 +522,7 @@
     }
 
     $repoControls.hidden = true;
-    $content.innerHTML = '<p class="loading">正在加载文档...</p>';
+    $content.innerHTML = '<p class="loading">正在加载...</p>';
     try {
       if (!cache[tabKey]) {
         const resp = await fetch(spec.path);
@@ -515,7 +533,6 @@
       const { html, headings } = cache[tabKey];
       $content.innerHTML = html;
       renderToc(headings);
-      // Mark redundant in-page TOC block so desktop uses the sticky sidebar instead
       const inPageTocH2 = Array.from($content.querySelectorAll("h2")).find(
         (h) => h.textContent === "快速导航" || h.textContent === "快速目录"
       );
@@ -534,7 +551,6 @@
     }
   }
 
-  // Filter & repo controls events
   $input.addEventListener("input", () => {
     if (currentTab === "repos") {
       renderReposView();
@@ -560,7 +576,6 @@
     if (currentTab === "repos") renderReposView();
   });
 
-  // Intercept in-app routes, anchor scrolls, and copy buttons
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest(".copy-btn");
     if (copyBtn) {
@@ -586,6 +601,7 @@
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         e.preventDefault();
+        closeDrawer();
         targetEl.scrollIntoView({ behavior: "smooth" });
       }
     }
@@ -598,7 +614,6 @@
     }
   });
 
-  // Initial route
   const initHash = location.hash.replace(/^#/, "");
   loadTab(TABS[initHash] ? initHash : "exams");
 })();
