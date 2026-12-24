@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDU 期末与复习资料传送门</title>
+  <meta name="description" content="杭州电子科技大学（HDU）期末试卷、历年真题、计算机学院课程与 GitHub 开源复习资料导航站">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#exams">HDU 资料传送门</a>
+      <nav class="nav" id="main-nav" aria-label="主导航">
+        <a href="#exams" data-tab="exams">期末试卷</a>
+        <a href="#cs" data-tab="cs">计算机学院</a>
+        <a href="#courses" data-tab="courses">按课程反查</a>
+        <a href="#repos" data-tab="repos">全部仓库</a>
+        <a href="#readme" data-tab="readme">总览</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost" id="theme-toggle" aria-label="切换明暗主题">深色</button>
+        <a class="btn-ghost" href="https://github.com/yangling-happy/hdu-tests" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="页内目录">
+      <div class="sidebar-title">目录</div>
+      <nav class="toc" id="toc"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar" id="toolbar">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="filter-input"
+            placeholder="输入课程名、关键词或年份筛选，例如：操作系统、计组、高数、2024..."
+            autocomplete="off"
+          >
+          <span class="match-count" id="match-count"></span>
+          <button type="button" class="btn-clear" id="clear-filter" hidden>清空</button>
+        </div>
+        <div class="repo-controls" id="repo-controls" hidden>
+          <div class="chips" id="category-chips"></div>
+          <div class="sort-wrap">
+            <label for="sort-select">排序</label>
+            <select id="sort-select">
+              <option value="stars">按 Star</option>
+              <option value="updated">按最近更新</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <article class="content" id="content">
+        <p class="loading">正在加载资料目录...</p>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>数据来源：<a href="https://github.com/yangling-happy/hdu-tests" target="_blank" rel="noopener">yangling-happy/hdu-tests</a></span>
+      <span>仅作开源链接索引，资料版权归原仓库作者所有</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
