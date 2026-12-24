@@ -1,6 +1,6 @@
-# 🎯 按单门课程反查传送门（直达各大仓精确子目录）
+# 按单门课程反查传送门（直达各大仓精确子目录）
 
-> 返回总传送门：[README.md](../README.md) ｜ 最后核验日期：`2026-12-24`
+>返回总传送门：[README.md](../README.md) ｜ 最后核验日期：`2026-12-24`
 
 考前急找某一门课的往年卷、笔记或实验？本页直接按 **课程名** 反向聚合了各大综合仓库中**实测存在的精确子目录链接**以及优质单科专项仓库，支持 `Ctrl + F` / `Cmd + F` 快速搜索直达。
 
@@ -343,9 +343,9 @@
 
 **单科专项 / 在线工具仓库：**
 
-- [yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem](https://github.com/yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem) — 简单文件系统课设（78★）
-- [leslievan/Operator_System](https://github.com/leslievan/Operator_System) — 操作系统实验 Lab1–5（72★）
-- [shaonianruntu/Operating-System-Assignment](https://github.com/shaonianruntu/Operating-System-Assignment) — 操作系统实验作业合集（30★）
+- [yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem](https://github.com/yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem) — 简单文件系统课设（78）
+- [leslievan/Operator_System](https://github.com/leslievan/Operator_System) — 操作系统实验 Lab1–5（72）
+- [shaonianruntu/Operating-System-Assignment](https://github.com/shaonianruntu/Operating-System-Assignment) — 操作系统实验作业合集（30）
 - [CelestialMelody/HDU-OS-LAB](https://github.com/CelestialMelody/HDU-OS-LAB) — 内核编译/系统调用/Shell/IPC/文件系统/PTA 全覆盖
 - [hongdouzza/HDU-OS-Experiment](https://github.com/hongdouzza/HDU-OS-Experiment) — 2025 操作系统实践课 Lab1/3/5
 - [WNN6231/HDU-Operating_System_Laboratory](https://github.com/WNN6231/HDU-Operating_System_Laboratory) — 2025 操作系统实验（含指导书与 RISC-V OS）
