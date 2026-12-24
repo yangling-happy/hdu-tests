@@ -60,7 +60,7 @@ def check_url(url: str) -> tuple[str, int, str]:
 
 def main() -> int:
     all_urls: dict[str, set[str]] = {}
-    for rel in ("README.md", "docs/courses.md", "CONTRIBUTING.md"):
+    for rel in ("README.md", "docs/courses.md", "docs/cs.md", "CONTRIBUTING.md"):
         p = ROOT / rel
         if p.exists():
             for u in extract_urls(p):

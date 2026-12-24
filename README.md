@@ -11,8 +11,9 @@
 
 </div>
 
-> 🎯 **考前急找某一门课的往年卷 / 复习笔记？**  
-> 直接打开 **[按单门课程反查传送门（docs/courses.md）](docs/courses.md)** —— 覆盖 **30+ 门高频核心课**，提供 **338 条实测可访问的大仓精确子目录直达链接**，支持 `Ctrl + F` 秒定位！
+> 🎯 **快捷专题传送门**  
+> - 📚 **[按单门课程反查传送门（docs/courses.md）](docs/courses.md)** —— 覆盖 **30+ 门全校高频核心课**，提供 **338 条实测可访问的大仓精确子目录直达链接**，支持 `Ctrl + F` 秒定位！  
+> - 💻 **[计算机学院专属传送门（docs/cs.md）](docs/cs.md)** —— 专为 **计科 / 软工 / 物联网 / 英才班** 按大一至大四培养路径整理的期末真题、408 核心课、实验课设与考研导航！
 >
 > 📦 结构化元数据见 [data/catalog.json](data/catalog.json) ｜ 🔍 链接体检脚本见 [scripts/verify_links.py](scripts/verify_links.py) ｜ 🤝 欢迎通过 [CONTRIBUTING.md](CONTRIBUTING.md) 投稿补充
 
