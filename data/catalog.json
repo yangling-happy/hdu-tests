@@ -1,0 +1,2390 @@
+{
+  "title": "杭州电子科技大学（HDU）期末与复习资料 GitHub 传送门",
+  "verified_at": "2026-12-24",
+  "total_repositories": 165,
+  "repositories": [
+    {
+      "full_name": "FengGuanxi/HDU-Experience",
+      "url": "https://github.com/FengGuanxi/HDU-Experience",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "复习笔记",
+        "课件PPT",
+        "攻略/Wiki"
+      ],
+      "stars": 902,
+      "forks": 179,
+      "last_pushed": "2026-12-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电最高星综合资料仓，学习/ 目录涵盖 58 门公共课与工科/计算机核心课资料，杂项/ 含选课、免听、奖学金等校内文档。"
+    },
+    {
+      "full_name": "HDU-Course/H-HDU",
+      "url": "https://github.com/HDU-Course/H-HDU",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "复习笔记",
+        "课件PPT"
+      ],
+      "stars": 304,
+      "forks": 39,
+      "last_pushed": "2024-06-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "覆盖计算机、通信与网安 25 门课的期末复习提纲、练习题、PPT 与历年试卷。"
+    },
+    {
+      "full_name": "HDU-Course/HDU-FinalExamPaper",
+      "url": "https://github.com/HDU-Course/HDU-FinalExamPaper",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 236,
+      "forks": 31,
+      "last_pushed": "2026-01-15",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "HDU-Course 组织核心真题库，收录 11 门计算机核心课期末考卷及圣光机部分试卷。"
+    },
+    {
+      "full_name": "xiao-jay/HDU_data",
+      "url": "https://github.com/xiao-jay/HDU_data",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 145,
+      "forks": 20,
+      "last_pushed": "2025-01-14",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "43 个目录的大型资料库，涵盖公共基础课、计科专业课、实验报告、期末试卷及 Honor_College（卓院大一至大三）。"
+    },
+    {
+      "full_name": "HDU-Course/HDU-kinoko-courses",
+      "url": "https://github.com/HDU-Course/HDU-kinoko-courses",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记",
+        "课件PPT",
+        "实验/课设"
+      ],
+      "stars": 47,
+      "forks": 4,
+      "last_pushed": "2025-01-20",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "网络空间安全学院 26 门专业课与选修课资料（PPT、复习资料、实验报告、课程攻略）。"
+    },
+    {
+      "full_name": "HDU-Course/HDU-Final-Exam",
+      "url": "https://github.com/HDU-Course/HDU-Final-Exam",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "题库/刷题",
+        "含网盘"
+      ],
+      "stars": 46,
+      "forks": 5,
+      "last_pushed": "2020-06-13",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "19 门低年级公共基础课期末复习资料库（高数上下、线代、大物、思修、近代史、心理题库、运筹学等）。"
+    },
+    {
+      "full_name": "HDU-Course/hdu-term-project-helper",
+      "url": "https://github.com/HDU-Course/hdu-term-project-helper",
+      "category": "综合大仓",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 46,
+      "forks": 0,
+      "last_pushed": "2021-06-22",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "计算机学院 23 门课程大作业与实践项目参考（数据结构、OS、编译、计组、计网、DB、毛概/马原/近代史等）。"
+    },
+    {
+      "full_name": "ClericYi/HDU",
+      "url": "https://github.com/ClericYi/HDU",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记"
+      ],
+      "stars": 43,
+      "forks": 16,
+      "last_pushed": "2020-09-09",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "面向考前预习与突击的 Markdown 笔记与资料（离散、计组、计网、数电、大物、软工、工程经济学、项目管理等）。"
+    },
+    {
+      "full_name": "imba-tjd/HDUHomework",
+      "url": "https://github.com/imba-tjd/HDUHomework",
+      "category": "综合大仓",
+      "tags": [
+        "课件PPT",
+        "实验/课设",
+        "在线站点"
+      ],
+      "stars": 31,
+      "forks": 5,
+      "last_pushed": "2025-12-23",
+      "default_branch": "master",
+      "site_url": "https://imba-tjd.github.io/HDUHomework/",
+      "summary": "19 个目录的课件、作业与课设合集（算法、OS、计组、计网、DB、Oracle、Linux、软工、工程经济学等）。"
+    },
+    {
+      "full_name": "Fo01/Hduer-Help-Hduer",
+      "url": "https://github.com/Fo01/Hduer-Help-Hduer",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "课件PPT",
+        "复习笔记"
+      ],
+      "stars": 30,
+      "forks": 2,
+      "last_pushed": "2023-02-28",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "24 门课的共享资料库，覆盖高数1/2、线代、概率论、离散、工程数学、大物2、工程图学、英语、计组、计网、近代史等。"
+    },
+    {
+      "full_name": "JackChanel/HDU_QuickLearner",
+      "url": "https://github.com/JackChanel/HDU_QuickLearner",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记"
+      ],
+      "stars": 13,
+      "forks": 1,
+      "last_pushed": "2023-02-19",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "期中期末速成笔记库（附防图裂 PDF 版），涵盖大物下、数据库原理、数据结构、毛概上、Web 前端、项目管理。"
+    },
+    {
+      "full_name": "HDU-Course/HDU_Communication_Engineering_Learning_Materials",
+      "url": "https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 1,
+      "last_pushed": "2025-01-06",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "通信工程与电子方向宝藏仓：25 门期末资料 + 12 项实验报告 + 2022 级本科培养方案。"
+    },
+    {
+      "full_name": "JJJerryKing/hdu",
+      "url": "https://github.com/JJJerryKing/hdu",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "课件PPT"
+      ],
+      "stars": 8,
+      "forks": 1,
+      "last_pushed": "2024-08-24",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "13 门计算机基础与专业课期末试卷与课件（高数上下、大物上下、线代、概率论、离散、C、Java、数电、DS、DB、计组）。"
+    },
+    {
+      "full_name": "whoKnowsss/Hdu_Study",
+      "url": "https://github.com/whoKnowsss/Hdu_Study",
+      "category": "综合大仓",
+      "tags": [
+        "课件PPT",
+        "实验/课设"
+      ],
+      "stars": 5,
+      "forks": 8,
+      "last_pushed": "2018-01-10",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "按大一下、大二上、大二下整理的 C、C#、JavaWeb、数据库、数据结构、OS 与计组 FPGA 资料。"
+    },
+    {
+      "full_name": "Cookiesukaze/hdu_homework_store",
+      "url": "https://github.com/Cookiesukaze/hdu_homework_store",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "实验/课设",
+        "攻略/Wiki"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "last_pushed": "2024-07-10",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "21 级计科部分科目资料：含计组往年卷、OS/NLP 实验、软件开发实践与选课推荐。"
+    },
+    {
+      "full_name": "Dion6850/HDU-fuxiziyong",
+      "url": "https://github.com/Dion6850/HDU-fuxiziyong",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2024-07-02",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "自归纳 8 门课期末复习笔记：含稀缺的工科数学分析，以及大物、线代、离散、算法、计组、计网、近代史。"
+    },
+    {
+      "full_name": "kusoxing/HDU-exam",
+      "url": "https://github.com/kusoxing/HDU-exam",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2019-01-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "计算机专业课往年试卷（操作系统、编译原理、计算机网络、软件工程、Java EE）。"
+    },
+    {
+      "full_name": "WangYifan321/HDU-finally-exam",
+      "url": "https://github.com/WangYifan321/HDU-finally-exam",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2021-07-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "6 门课期末复习资料：操作系统、概率论、毛概、计组、计组实验报告、软件工程。"
+    },
+    {
+      "full_name": "LeeLee212/HDU_Final_test",
+      "url": "https://github.com/LeeLee212/HDU_Final_test",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "复习笔记"
+      ],
+      "stars": 0,
+      "forks": 1,
+      "last_pushed": "2026-12-17",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 年底新整理电子/通信 13 门课历年试卷与复习资料（电院模电、信号与系统、DSP、通信原理/电路、电磁场、单片机、嵌入式、物联网、概率论、马原）。"
+    },
+    {
+      "full_name": "ChenSiny/Hdu_Course_Record",
+      "url": "https://github.com/ChenSiny/Hdu_Course_Record",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记",
+        "课件PPT",
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-03",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2023 级网安/计科 14 门课理论+实验全记录（AI、信息论、博弈论、密码学、网安技、OS、DS、数电、计组、计网、思政与四史、工程经济学、项目管理 + 23 级培养方案）。"
+    },
+    {
+      "full_name": "rain-er010/hangzhoudianzikejidaxue_Course_Materials",
+      "url": "https://github.com/rain-er010/hangzhoudianzikejidaxue_Course_Materials",
+      "category": "综合大仓",
+      "tags": [
+        "试卷/真题",
+        "课件PPT"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-07-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 年上传的 9 门课课件与试卷（含稀缺的固体物理，以及高数上、线代、概统、大物、DSP、单片机、电磁场、通信电路）。"
+    },
+    {
+      "full_name": "kiramyby/HDU-MTs",
+      "url": "https://github.com/kiramyby/HDU-MTs",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-12-09",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "7 门计算机课程学习资料（C、Java、CSAPP、数据结构、数据库、云计算、深度学习）。"
+    },
+    {
+      "full_name": "sleepyhead555/HDU_yxx",
+      "url": "https://github.com/sleepyhead555/HDU_yxx",
+      "category": "综合大仓",
+      "tags": [
+        "复习笔记",
+        "试卷/真题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-07-13",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 年整理的数据库与计算机组成原理期末复习资料。"
+    },
+    {
+      "full_name": "camera-2018/hdu-cs-wiki",
+      "url": "https://github.com/camera-2018/hdu-cs-wiki",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "在线站点",
+        "攻略/Wiki",
+        "复习笔记"
+      ],
+      "stars": 267,
+      "forks": 106,
+      "last_pushed": "2026-11-29",
+      "default_branch": "master",
+      "site_url": "https://hdu-cs.wiki",
+      "summary": "HDU 计算机科学讲义，由计科协、孵化器、SRT、杭电助手、Vidar-Team 协办，含生存指南、GPA 解读、课程合集与技术路线。"
+    },
+    {
+      "full_name": "hduhelp/hdu-wiki",
+      "url": "https://github.com/hduhelp/hdu-wiki",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 8,
+      "forks": 4,
+      "last_pushed": "2025-11-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电助手维护的杭电校园百科 Markdown 源码库（新生篇、学习篇、技能篇、就业考研篇、杭电地图等 9 大模块）。"
+    },
+    {
+      "full_name": "moonsilver-1/hdu-wiki-frontend",
+      "url": "https://github.com/moonsilver-1/hdu-wiki-frontend",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 7,
+      "forks": 1,
+      "last_pushed": "2026-10-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "新一代 HDU Wiki 开源项目源码，配套安卓离线 App 与桌面端。"
+    },
+    {
+      "full_name": "moonsilver-1/dudu-app",
+      "url": "https://github.com/moonsilver-1/dudu-app",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-10-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "嘟嘟 DUDU —— HDU Wiki 安卓端离线阅读器。"
+    },
+    {
+      "full_name": "moonsilver-1/hdu-wiki-desktop",
+      "url": "https://github.com/moonsilver-1/hdu-wiki-desktop",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-08-27",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "HDU Wiki 桌面端（Electron）。"
+    },
+    {
+      "full_name": "Lacia-L/hdu-study-site",
+      "url": "https://github.com/Lacia-L/hdu-study-site",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "在线站点",
+        "题库/刷题",
+        "攻略/Wiki"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-01",
+      "default_branch": "main",
+      "site_url": "https://lacia-l.github.io/hdu-study-site/",
+      "summary": "基于 2025 级全校本科教学大纲整理的纯静态交互式学习站，支持按学院/专业查看培养计划、分章练习与错题集。"
+    },
+    {
+      "full_name": "Lacia-L/future-entrepreneur-class",
+      "url": "https://github.com/Lacia-L/future-entrepreneur-class",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "在线站点",
+        "复习笔记",
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-17",
+      "default_branch": "main",
+      "site_url": "https://lacia-l.github.io/future-entrepreneur-class/",
+      "summary": "杭电卓院未来企业家班（经管类）学习站，收录 51 门课清单与 21 门复习包（KaTeX 讲义、分章练习、模拟卷、错题本）。"
+    },
+    {
+      "full_name": "TNHTH/hdu-survival-manual",
+      "url": "https://github.com/TNHTH/hdu-survival-manual",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-10-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭州电子科技大学本科生存手册（2026-03 版原文整理与精炼总结：选课、课程替代、转专业、绩点、保研等）。"
+    },
+    {
+      "full_name": "HDU-CSHonor/CSHonor-Courses",
+      "url": "https://github.com/HDU-CSHonor/CSHonor-Courses",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "在线站点",
+        "攻略/Wiki"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2023-07-09",
+      "default_branch": "main",
+      "site_url": "https://hdu-cshonor.github.io/CSHonor-Courses/",
+      "summary": "杭电计算机科学英才班选课与学习指南在线站点。"
+    },
+    {
+      "full_name": "HDURFer/hdu-course-reviews",
+      "url": "https://github.com/HDURFer/hdu-course-reviews",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-10-28",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电电子信息方向课程评价、难度分析、复习建议与资料索引。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU_HonerCollege_MyViews_2024",
+      "url": "https://github.com/ChrisChan114514/HDU_HonerCollege_MyViews_2024",
+      "category": "在线站点与Wiki",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2025-01-01",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电卓越学院硬件班就读体验与卓院电子/电院对比分析。"
+    },
+    {
+      "full_name": "myhsia/WeYoung",
+      "url": "https://github.com/myhsia/WeYoung",
+      "category": "公共基础课",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-11-14",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电数学、物理及工科历史期中/期末试卷归档（含 2023–2024 大学物理1/普通物理期中期末真题 PDF）。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-PhysicsExperiments2-H-",
+      "url": "https://github.com/ChrisChan114514/HDU-PhysicsExperiments2-H-",
+      "category": "公共基础课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 20,
+      "forks": 4,
+      "last_pushed": "2026-01-14",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "大学物理实验 2(H) 12 个常考实验完整开源报告（含杨氏模量、分光计、迈克尔逊干涉仪、霍尔元件等）。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Complex-Variable-Function",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Complex-Variable-Function",
+      "category": "公共基础课",
+      "tags": [
+        "复习笔记",
+        "题库/刷题"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2025-02-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "复变函数（电院/卓院电子）习题课与积分典型例题解析 PDF。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-CollegePhysicsH",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-CollegePhysicsH",
+      "category": "公共基础课",
+      "tags": [
+        "试卷/真题",
+        "复习笔记"
+      ],
+      "stars": 4,
+      "forks": 1,
+      "last_pushed": "2025-06-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "大学物理 1(H) 与 2(H) 期末复习及考试资料。"
+    },
+    {
+      "full_name": "moment-NEW/HDU-PHYS",
+      "url": "https://github.com/moment-NEW/HDU-PHYS",
+      "category": "公共基础课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-05-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "大学物理实验数据处理 Excel 模板与实验报告参考。"
+    },
+    {
+      "full_name": "zrx-11/odes-from-scratch",
+      "url": "https://github.com/zrx-11/odes-from-scratch",
+      "category": "公共基础课",
+      "tags": [
+        "在线站点",
+        "复习笔记"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-15",
+      "default_branch": "main",
+      "site_url": "https://zrx-11.github.io/odes-from-scratch/",
+      "summary": "基于杭电《常微分方程》课件重写的 23 章从零推导单页交互学习站（支持离线 KaTeX 阅读与思考题）。"
+    },
+    {
+      "full_name": "yuzezi/HDU---Computational-Theory-and-Applied-Mathematics",
+      "url": "https://github.com/yuzezi/HDU---Computational-Theory-and-Applied-Mathematics",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题",
+        "复习笔记"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-01-20",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "计算理论与应用数学历年题/学习通题库 PDF + 计算理论课程笔记（阿寇版），附 2026 考题覆盖说明。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_optim",
+      "url": "https://github.com/CSharperMantle/hdu2025_optim",
+      "category": "公共基础课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2025-05-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《最优化理论与方法》课程作业参考。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Software-of-Basic-principles-of-Marxism",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Software-of-Basic-principles-of-Marxism",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2025-06-09",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电思政课程（马原 + 近代史）自测答题系统软件与题库（2025.6 考试版）。"
+    },
+    {
+      "full_name": "heiheiha09/HDUCS2023",
+      "url": "https://github.com/heiheiha09/HDUCS2023",
+      "category": "公共基础课",
+      "tags": [
+        "复习笔记"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-07-06",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2023 级计科课程资料（含 2025-2026-2 最新马原资料）。"
+    },
+    {
+      "full_name": "queshar/HDU-2025-2-English2-Test",
+      "url": "https://github.com/queshar/HDU-2025-2-English2-Test",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-06-30",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "大学英语 2 期末选词填空题库 + 翻译题题库及 C++ 刷题程序。"
+    },
+    {
+      "full_name": "yeyeye613/hdu_memorize_words",
+      "url": "https://github.com/yeyeye613/hdu_memorize_words",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 9,
+      "forks": 0,
+      "last_pushed": "2025-04-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电钉钉“我爱记单词”工具，直接包含 `题库.json`。"
+    },
+    {
+      "full_name": "KimmyXYC/hdu_memorize_words",
+      "url": "https://github.com/KimmyXYC/hdu_memorize_words",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 7,
+      "forks": 0,
+      "last_pushed": "2026-05-17",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电钉钉“我爱记单词”油猴/Python 脚本与题库辅助。"
+    },
+    {
+      "full_name": "ApolloMonasa/NeoHDUWords",
+      "url": "https://github.com/ApolloMonasa/NeoHDUWords",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 5,
+      "forks": 1,
+      "last_pushed": "2026-09-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "Go 编写的 HDU 我爱记单词题库采集与自测 CLI 工具。"
+    },
+    {
+      "full_name": "zezezezezly/HDU-I-Love-Recite-Words",
+      "url": "https://github.com/zezezezezly/HDU-I-Love-Recite-Words",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2025-11-30",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电我爱记单词单词库与测试脚本。"
+    },
+    {
+      "full_name": "awhg23/HDU-SNAP",
+      "url": "https://github.com/awhg23/HDU-SNAP",
+      "category": "公共基础课",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-08-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电我爱记单词 + 英语四级（CET4）/六级（CET6）背词工具。"
+    },
+    {
+      "full_name": "w0nderful-yzh/comp-org-review-assistant",
+      "url": "https://github.com/w0nderful-yzh/comp-org-review-assistant",
+      "category": "计算机核心课",
+      "tags": [
+        "复习笔记",
+        "题库/刷题"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2026-06-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "以 HDU 计算机组成原理课件为知识库的智能课程复习系统（含前后端与课件资料）。"
+    },
+    {
+      "full_name": "XdpCs/HDU-computer-organization",
+      "url": "https://github.com/XdpCs/HDU-computer-organization",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "复习笔记",
+        "在线站点"
+      ],
+      "stars": 64,
+      "forks": 10,
+      "last_pushed": "2024-04-25",
+      "default_branch": "master",
+      "site_url": "https://xdpcs.github.io/HDU-computer-organization/",
+      "summary": "计组实验 1–10 完整代码、解析与 `note/` 笔记，提供在线文档站点。"
+    },
+    {
+      "full_name": "hjs557523/Computer-Experiment-on-the-principle-of-computer-composition",
+      "url": "https://github.com/hjs557523/Computer-Experiment-on-the-principle-of-computer-composition",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 45,
+      "forks": 9,
+      "last_pushed": "2020-04-10",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "计院《计算机组成原理》上机实验完整工程文件。"
+    },
+    {
+      "full_name": "jking412/hdu-riscv32",
+      "url": "https://github.com/jking412/hdu-riscv32",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 30,
+      "forks": 3,
+      "last_pushed": "2023-06-06",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "计组 RISC-V 32 实验代码（Lab2–Lab10）。"
+    },
+    {
+      "full_name": "liolok/HDU_CO_Guide",
+      "url": "https://github.com/liolok/HDU_CO_Guide",
+      "category": "计算机核心课",
+      "tags": [
+        "攻略/Wiki",
+        "实验/课设"
+      ],
+      "stars": 14,
+      "forks": 1,
+      "last_pushed": "2019-05-13",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电计组课设新手图文入门指南。"
+    },
+    {
+      "full_name": "Zhlee0311/co_lab",
+      "url": "https://github.com/Zhlee0311/co_lab",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 13,
+      "forks": 1,
+      "last_pushed": "2024-09-13",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2024 版计算机组成原理实验参考代码。"
+    },
+    {
+      "full_name": "gaga0714/HDU-COD",
+      "url": "https://github.com/gaga0714/HDU-COD",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 1,
+      "last_pushed": "2024-06-23",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "2024 版计组实验工程与记录。"
+    },
+    {
+      "full_name": "hezlik/hdu-cpu-lab",
+      "url": "https://github.com/hezlik/hdu-cpu-lab",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-06-15",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 计组 CPU 流水线设计实验（Chisel + DiffTest + 笔记）。"
+    },
+    {
+      "full_name": "MZhao-ouo/For_HDU_ISE_Victims",
+      "url": "https://github.com/MZhao-ouo/For_HDU_ISE_Victims",
+      "category": "计算机核心课",
+      "tags": [
+        "攻略/Wiki",
+        "实验/课设"
+      ],
+      "stars": 19,
+      "forks": 1,
+      "last_pushed": "2025-01-22",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "帮助 HDUer 告别老旧 ISE、顺利迁移 Vivado 完成数电/计组实验的实战指南。"
+    },
+    {
+      "full_name": "eda-lab/FPGA_DevKit_HX1006A",
+      "url": "https://github.com/eda-lab/FPGA_DevKit_HX1006A",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 31,
+      "forks": 18,
+      "last_pushed": "2021-02-05",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电数电/计组常用 HX1006A FPGA 开发板官方资料与约束文件。"
+    },
+    {
+      "full_name": "yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem",
+      "url": "https://github.com/yujiachen-y/HDU_OS_Assignment_2017_SimpleFileSystem",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 78,
+      "forks": 30,
+      "last_pushed": "2018-10-27",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "操作系统课程设计高星经典参考：简单文件系统的实现。"
+    },
+    {
+      "full_name": "leslievan/Operator_System",
+      "url": "https://github.com/leslievan/Operator_System",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 72,
+      "forks": 35,
+      "last_pushed": "2023-03-27",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "操作系统 Lab1、Lab2、Lab3、Lab5 实验代码与说明。"
+    },
+    {
+      "full_name": "shaonianruntu/Operating-System-Assignment",
+      "url": "https://github.com/shaonianruntu/Operating-System-Assignment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 30,
+      "forks": 10,
+      "last_pushed": "2022-04-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "操作系统全套实验作业与报告参考。"
+    },
+    {
+      "full_name": "lwzhuo/SimpleFileSystem",
+      "url": "https://github.com/lwzhuo/SimpleFileSystem",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 17,
+      "forks": 5,
+      "last_pushed": "2019-09-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "操作系统实验五简单文件系统实现与文档。"
+    },
+    {
+      "full_name": "CelestialMelody/HDU-OS-LAB",
+      "url": "https://github.com/CelestialMelody/HDU-OS-LAB",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "last_pushed": "2022-12-10",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "覆盖内核编译、系统调用、pstree、模拟 shell、信号量、管道/消息队列/共享内存、简单文件系统与 PTA 实验。"
+    },
+    {
+      "full_name": "hongdouzza/HDU-OS-Experiment",
+      "url": "https://github.com/hongdouzza/HDU-OS-Experiment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 10,
+      "forks": 3,
+      "last_pushed": "2025-04-14",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 杭电操作系统实践课 Lab1/Lab3/Lab5 参考。"
+    },
+    {
+      "full_name": "C-KyS/Course_Practice_for_Operating_System",
+      "url": "https://github.com/C-KyS/Course_Practice_for_Operating_System",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-04-19",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电操作系统课程实践代码（Lab1/Lab3/Lab5）。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2026_os_exp",
+      "url": "https://github.com/CSharperMantle/hdu2026_os_exp",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-05-28",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-2 学期《操作系统课程实践》实验代码。"
+    },
+    {
+      "full_name": "WNN6231/HDU-Operating_System_Laboratory",
+      "url": "https://github.com/WNN6231/HDU-Operating_System_Laboratory",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-14",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 操作系统实验（含内核编译、系统调用、RISC-V OS 分组实验文档与代码）。"
+    },
+    {
+      "full_name": "WeizhongQiu/HDU-CompilersLabs",
+      "url": "https://github.com/WeizhongQiu/HDU-CompilersLabs",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "last_pushed": "2024-12-16",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "编译原理实验：C/C++ 词法语法分析 + Flex/Bison SysY2022 编译器。"
+    },
+    {
+      "full_name": "shaonianruntu/Compilation-Principle-Assignment",
+      "url": "https://github.com/shaonianruntu/Compilation-Principle-Assignment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 2,
+      "last_pushed": "2022-04-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "编译原理全套课程实验作业参考。"
+    },
+    {
+      "full_name": "liujiming789/hdu-compiler-Ll1-parser",
+      "url": "https://github.com/liujiming789/hdu-compiler-Ll1-parser",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 9,
+      "forks": 1,
+      "last_pushed": "2019-01-06",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "编译原理 LL(1) 课设实现，附《编译原理实验指导书.pdf》与实验报告。"
+    },
+    {
+      "full_name": "gaga0714/principles-and-techniques-of-compilers",
+      "url": "https://github.com/gaga0714/principles-and-techniques-of-compilers",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2024-12-27",
+      "default_branch": "gaga",
+      "site_url": "",
+      "summary": "2024 杭电编译原理实验参考。"
+    },
+    {
+      "full_name": "C-KyS/HDU_Practice_Compiler",
+      "url": "https://github.com/C-KyS/HDU_Practice_Compiler",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "last_pushed": "2025-12-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 编译原理课程实践实验代码。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_compiler_principles",
+      "url": "https://github.com/CSharperMantle/hdu2025_compiler_principles",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2026-05-28",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-1《编译原理课程实践》实验代码与说明。"
+    },
+    {
+      "full_name": "tuhaozhuo/HDU-Compilation-2025",
+      "url": "https://github.com/tuhaozhuo/HDU-Compilation-2025",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2025-12-16",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 编译原理实践（词法、语法、中间代码生成，C++ 实现）。"
+    },
+    {
+      "full_name": "DZ-666590/hdu-compiler-labs",
+      "url": "https://github.com/DZ-666590/hdu-compiler-labs",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-22",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 编译原理课程实践实验一至四完整代码。"
+    },
+    {
+      "full_name": "Zhou-Weixin/hdu-compiler-principles-homework-code",
+      "url": "https://github.com/Zhou-Weixin/hdu-compiler-principles-homework-code",
+      "category": "计算机核心课",
+      "tags": [
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-06-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "编译原理核心算法 Jupyter Notebook（正则转 NFA/DFA、消左递归/左公因子、FIRST 集等，期末手算复习利器）。"
+    },
+    {
+      "full_name": "HDU-Course/HDU-CSLab",
+      "url": "https://github.com/HDU-Course/HDU-CSLab",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "last_pushed": "2021-12-31",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "HDU-Course 组织实践课合集：编译原理、数据结构、数字电路、操作系统四大 Lab。"
+    },
+    {
+      "full_name": "oyiadin/Schoolworks",
+      "url": "https://github.com/oyiadin/Schoolworks",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "last_pushed": "2020-05-10",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "计科多门专业课代码归档（程设、数据结构、C++、OS、编译原理）。"
+    },
+    {
+      "full_name": "themis-libra/computer-course-design",
+      "url": "https://github.com/themis-libra/computer-course-design",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2024-04-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电多门计算机课设合集（SimpleFS、SysY 词法/语法、A*、哈夫曼编码、校园周游、约瑟夫环等 17 项）。"
+    },
+    {
+      "full_name": "hjs557523/Computer-experiment-on-Data-Structure",
+      "url": "https://github.com/hjs557523/Computer-experiment-on-Data-Structure",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 2,
+      "last_pushed": "2020-03-12",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "计院《数据结构》全部上机实验代码。"
+    },
+    {
+      "full_name": "JensenZhuo/HDU-Data-structure-experiments",
+      "url": "https://github.com/JensenZhuo/HDU-Data-structure-experiments",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "last_pushed": "2023-11-27",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2023 杭电数据结构实验参考代码。"
+    },
+    {
+      "full_name": "C-KyS/Course_Practice_of_Data_Structure",
+      "url": "https://github.com/C-KyS/Course_Practice_of_Data_Structure",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-12-03",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 杭电数据结构课程实践代码。"
+    },
+    {
+      "full_name": "fenglan12/HDU_ComputerNetworkExperiment",
+      "url": "https://github.com/fenglan12/HDU_ComputerNetworkExperiment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 0,
+      "last_pushed": "2024-01-09",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2024 杭电计算机网络实验报告参考。"
+    },
+    {
+      "full_name": "gaga0714/HDU_CN",
+      "url": "https://github.com/gaga0714/HDU_CN",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2024-12-26",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2024 计算机网络实验参考。"
+    },
+    {
+      "full_name": "WNN6231/HDU-Computer_Network_Experiment",
+      "url": "https://github.com/WNN6231/HDU-Computer_Network_Experiment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 计网实验汇总（含课内资料、实验任务与实验报告模板）。"
+    },
+    {
+      "full_name": "C-KyS/Computer_Network_Lab",
+      "url": "https://github.com/C-KyS/Computer_Network_Lab",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-11-29",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 计算机网络实验代码。"
+    },
+    {
+      "full_name": "CSharperMantle/erke_mgmt",
+      "url": "https://github.com/CSharperMantle/erke_mgmt",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2025-04-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《数据库原理课程设计》完整前后端与 SQL 项目（学生课外活动管理系统）。"
+    },
+    {
+      "full_name": "ZhenyuYangK/HDU-Database-Course-design",
+      "url": "https://github.com/ZhenyuYangK/HDU-Database-Course-design",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "last_pushed": "2026-06-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 数据库课程设计完整前后端项目。"
+    },
+    {
+      "full_name": "Zhlee0311/db_lab",
+      "url": "https://github.com/Zhlee0311/db_lab",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2024-06-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "数据库系统原理实验代码与记录。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_software_eng_thesis_mgmt",
+      "url": "https://github.com/CSharperMantle/hdu2025_software_eng_thesis_mgmt",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-01-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-1《软件工程课程设计》项目参考。"
+    },
+    {
+      "full_name": "C-KyS/Course_Practice_for_Software_Engineering",
+      "url": "https://github.com/C-KyS/Course_Practice_for_Software_Engineering",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 1,
+      "last_pushed": "2026-01-07",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 软件工程课程设计（高校毕业设计管理系统）。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Linux-System-and-Application",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Linux-System-and-Application",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2025-06-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《Linux 系统及应用》5 次实验完整 LaTeX 报告。"
+    },
+    {
+      "full_name": "HanhaiNotHai/ComputerGraphics",
+      "url": "https://github.com/HanhaiNotHai/ComputerGraphics",
+      "category": "计算机核心课",
+      "tags": [
+        "试卷/真题",
+        "实验/课设"
+      ],
+      "stars": 3,
+      "forks": 1,
+      "last_pushed": "2022-06-21",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《计算机图形学》9 次实验（Bresenham、几何变换、裁剪、消隐、曲面等）及 `期末/` 复习目录。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_graphics",
+      "url": "https://github.com/CSharperMantle/hdu2025_graphics",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2025-06-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025《计算机图形学》课程任务实现。"
+    },
+    {
+      "full_name": "HDUMIL/summer-school",
+      "url": "https://github.com/HDUMIL/summer-school",
+      "category": "计算机核心课",
+      "tags": [
+        "课件PPT",
+        "实验/课设"
+      ],
+      "stars": 18,
+      "forks": 3,
+      "last_pushed": "2019-10-01",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电媒体智能实验室（MIL）机器学习与深度学习暑期学校讲义与作业归档。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_data_mining",
+      "url": "https://github.com/CSharperMantle/hdu2025_data_mining",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2026-01-25",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-1《数据挖掘》课程实验。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2025_deep_learning",
+      "url": "https://github.com/CSharperMantle/hdu2025_deep_learning",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-01-16",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-1《深度学习》课程作业（KNN/MLP/MuseGAN）。"
+    },
+    {
+      "full_name": "CSharperMantle/hdu2026_nlp",
+      "url": "https://github.com/CSharperMantle/hdu2026_nlp",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-06-27",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026-2《自然语言处理》课程实验与期末作业。"
+    },
+    {
+      "full_name": "WNN6231/HDU-AI_and_ML_experiment",
+      "url": "https://github.com/WNN6231/HDU-AI_and_ML_experiment",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-19",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《人工智能与机器学习》6 次完整实验（A*、遗传算法 TSP、知识/贝叶斯/模糊推理、决策树）。"
+    },
+    {
+      "full_name": "WNN6231/HDU-CyberSecurityTechnology",
+      "url": "https://github.com/WNN6231/HDU-CyberSecurityTechnology",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-12",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 网安技术实验一至四及实验教程教材参考。"
+    },
+    {
+      "full_name": "WNN6231/HDU-Web-System-Technology",
+      "url": "https://github.com/WNN6231/HDU-Web-System-Technology",
+      "category": "计算机核心课",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-02-10",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025《Web 系统与技术》实验一至三与综合大作业。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OPL-analogous-circuit",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OPL-analogous-circuit",
+      "category": "电子通信与硬件",
+      "tags": [
+        "复习笔记",
+        "课件PPT"
+      ],
+      "stars": 7,
+      "forks": 0,
+      "last_pushed": "2025-01-22",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《模拟电子电路基础》（卓院/电院）学习与复习资料。"
+    },
+    {
+      "full_name": "Zhlee0311/dc_lab",
+      "url": "https://github.com/Zhlee0311/dc_lab",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 26,
+      "forks": 0,
+      "last_pushed": "2025-01-10",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "数字电路 Lab1–Lab9 + 两个期末综合实验（数码管/出租车计费器）完整代码。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-digital-electricity-experiment-open-source",
+      "url": "https://github.com/ChrisChan114514/HDU-digital-electricity-experiment-open-source",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 21,
+      "forks": 0,
+      "last_pushed": "2025-10-22",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "数字电路实验 1–10 完整工程文件与实验报告。"
+    },
+    {
+      "full_name": "DayDayDreaming/HDU--Digital-circuit-Design",
+      "url": "https://github.com/DayDayDreaming/HDU--Digital-circuit-Design",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 15,
+      "forks": 0,
+      "last_pushed": "2020-12-14",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "数字电路课程设计实验源码参考。"
+    },
+    {
+      "full_name": "ChrisChan114514/HX1006B-MOOC-Lab",
+      "url": "https://github.com/ChrisChan114514/HX1006B-MOOC-Lab",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 0,
+      "last_pushed": "2025-11-04",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025-2026 学期数电实验 HX1006B FPGA 实验板改造与 VGA 示例工程。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Digital-systems-and-processors",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Digital-systems-and-processors",
+      "category": "电子通信与硬件",
+      "tags": [
+        "复习笔记",
+        "攻略/Wiki"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "last_pushed": "2025-09-29",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "卓院《数字系统与处理器》（数电 + EDA Verilog）经验与资料。"
+    },
+    {
+      "full_name": "WNN6231/HDU-Digital-Electronics-Experiment",
+      "url": "https://github.com/WNN6231/HDU-Digital-Electronics-Experiment",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设",
+        "课件PPT"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-02-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 数电实验 17 项工程 + Quartus II 安装教程与教材。"
+    },
+    {
+      "full_name": "xhhdu/HUD2-2",
+      "url": "https://github.com/xhhdu/HUD2-2",
+      "category": "电子通信与硬件",
+      "tags": [
+        "试卷/真题",
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-12-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电卓越大二下资料：复变函数、概论、模电及实验、数电期末复习题、2024 秋数字系统与处理器习题课 PDF。"
+    },
+    {
+      "full_name": "luoboshe0129-sudo/HDU-Final-Exam-Papers-of-Hangzhou-Dianzi-University",
+      "url": "https://github.com/luoboshe0129-sudo/HDU-Final-Exam-Papers-of-Hangzhou-Dianzi-University",
+      "category": "电子通信与硬件",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2025-08-26",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "电子/通信历年期末真题直传：2019 微机原理 A/B 卷及答案、2020/2022/2023 通信电路与系统、2022 通信原理、数字信号处理。"
+    },
+    {
+      "full_name": "HDURFer/electromagnetic-fields-and-waves",
+      "url": "https://github.com/HDURFer/electromagnetic-fields-and-waves",
+      "category": "电子通信与硬件",
+      "tags": [
+        "复习笔记",
+        "课件PPT",
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-10-28",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "《电磁场与电磁波》课程笔记、公式汇总、习题练习与考点梳理。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Electromagnetic-Field-Experiment",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Electromagnetic-Field-Experiment",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-09-29",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "电磁场与电磁波实验（AWR V10 实验报告、Lab1–5 与 FinalTest）。"
+    },
+    {
+      "full_name": "c-zheng-coder/hdu-detection-estimation-notes",
+      "url": "https://github.com/c-zheng-coder/hdu-detection-estimation-notes",
+      "category": "电子通信与硬件",
+      "tags": [
+        "在线站点",
+        "复习笔记",
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-13",
+      "default_branch": "main",
+      "site_url": "https://c-zheng-coder.github.io/hdu-detection-estimation-notes/",
+      "summary": "《检测与估计》个人复习笔记、20 道分知识点习题解析与 14 天复习规划（支持离线错题追踪）。"
+    },
+    {
+      "full_name": "hjs557523/Signal-and-system-experiments",
+      "url": "https://github.com/hjs557523/Signal-and-system-experiments",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 0,
+      "last_pushed": "2019-04-06",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "电院《信号与系统》MATLAB 上机仿真实验（含考试实验文档）。"
+    },
+    {
+      "full_name": "hjs557523/Computer-experiments-on-EDA",
+      "url": "https://github.com/hjs557523/Computer-experiments-on-EDA",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "last_pushed": "2019-04-06",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "电院 EDA 上机仿真实验参考。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Digital-Signal-Processing-Course-Design",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Digital-Signal-Processing-Course-Design",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 4,
+      "forks": 0,
+      "last_pushed": "2025-05-30",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "数字信号处理课程设计（MATLAB 应用 + 5 次实验 LaTeX 报告）。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Principle-and-application-of-MCU",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Principle-and-application-of-MCU",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设",
+        "复习笔记"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2025-06-02",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "卓院/电院《单片机原理与应用》课程资料。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-EE-Virtual-Simulation",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-EE-Virtual-Simulation",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 8,
+      "forks": 1,
+      "last_pushed": "2025-05-20",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "电子信息虚拟仿真实验（Lab1–4、忆阻器实验、TEST1 与 Final）。"
+    },
+    {
+      "full_name": "ChrisChan114514/HDU-HC-OSP-Electronic-Virtual-Simulation-B",
+      "url": "https://github.com/ChrisChan114514/HDU-HC-OSP-Electronic-Virtual-Simulation-B",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2026-06-03",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "卓院电子虚拟仿真实验 B（FPGA-OpenCV 综合实验与期末设计）。"
+    },
+    {
+      "full_name": "Zhlee0311/es_lab",
+      "url": "https://github.com/Zhlee0311/es_lab",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2025-02-12",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 嵌入式系统实验代码。"
+    },
+    {
+      "full_name": "Justin-Nickel-Wu/Embedded-Systems-Course-Project",
+      "url": "https://github.com/Justin-Nickel-Wu/Embedded-Systems-Course-Project",
+      "category": "电子通信与硬件",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-01-04",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2025 秋嵌入式原理课程实践项目。"
+    },
+    {
+      "full_name": "AttarL/HDU-homework",
+      "url": "https://github.com/AttarL/HDU-homework",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2024-12-11",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "自动化/智能科学与技术/卓越学院 9 门核心课作业汇总（自动控制、AI 导论、ML、CV、NLP、智能机器人、计网等）。"
+    },
+    {
+      "full_name": "liangzilixueha/HDU-Digital-Media-Technology",
+      "url": "https://github.com/liangzilixueha/HDU-Digital-Media-Technology",
+      "category": "特色学院与专业",
+      "tags": [
+        "攻略/Wiki",
+        "复习笔记",
+        "含网盘"
+      ],
+      "stars": 48,
+      "forks": 6,
+      "last_pushed": "2026-12-20",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电数字媒体技术专业大一至大四全周期学习指南（含公共选修与 2018–2022 培养方案网盘）。"
+    },
+    {
+      "full_name": "windpupil/HDU-DigitalMediaTechnology",
+      "url": "https://github.com/windpupil/HDU-DigitalMediaTechnology",
+      "category": "特色学院与专业",
+      "tags": [
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 4,
+      "forks": 1,
+      "last_pushed": "2025-06-14",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2022 级数字媒体技术 14 门课分享：含操作系统期末复习、数据结构/数据库、图形学、游戏程序设计、CV、三维建模等。"
+    },
+    {
+      "full_name": "merelyer/Hangzhou-Dianzi-University-Intelligent-Science-Survival-Guide",
+      "url": "https://github.com/merelyer/Hangzhou-Dianzi-University-Intelligent-Science-Survival-Guide",
+      "category": "特色学院与专业",
+      "tags": [
+        "攻略/Wiki",
+        "复习笔记"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-07-19",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电智能科学与技术生存手册：含 20 门课程地图、学习路线与轻量代码/笔记资料。"
+    },
+    {
+      "full_name": "moment-NEW/HDU-ITMO-Helper",
+      "url": "https://github.com/moment-NEW/HDU-ITMO-Helper",
+      "category": "特色学院与专业",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-11-27",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "HDU-ITMO 圣光机联合学院课堂助手油猴脚本：自动采集智慧教学平台课件截图合成 PDF + 实时双语字幕。"
+    },
+    {
+      "full_name": "zzzlight/ITMO-HDU-CSD-Computer_Systems_Design",
+      "url": "https://github.com/zzzlight/ITMO-HDU-CSD-Computer_Systems_Design",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "last_pushed": "2021-08-29",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "HDU-ITMO Computer Systems Design 课程实验记录。"
+    },
+    {
+      "full_name": "NethanHu/HDU-CS-2022-Algorithm-Data-Structure",
+      "url": "https://github.com/NethanHu/HDU-CS-2022-Algorithm-Data-Structure",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2023-11-30",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "HDU-ITMO 计科算法与数据结构全部作业 PDF 汇总。"
+    },
+    {
+      "full_name": "shenjipo/embeded_lab",
+      "url": "https://github.com/shenjipo/embeded_lab",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 2,
+      "forks": 0,
+      "last_pushed": "2021-09-29",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "HDU-ITMO 嵌入式实验参考。"
+    },
+    {
+      "full_name": "pitaohc/HDU-ITMO-Distributed-Computing",
+      "url": "https://github.com/pitaohc/HDU-ITMO-Distributed-Computing",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2022-10-11",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "HDU-ITMO 分布式计算课程实验。"
+    },
+    {
+      "full_name": "moment-NEW/HDU-ITMO-CV_Labworks",
+      "url": "https://github.com/moment-NEW/HDU-ITMO-CV_Labworks",
+      "category": "特色学院与专业",
+      "tags": [
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-05-26",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 HDU-ITMO 计算机视觉全课堂 Labwork C++ 实现。"
+    },
+    {
+      "full_name": "alexovcha/HDU-Identification-Course-Materials",
+      "url": "https://github.com/alexovcha/HDU-Identification-Course-Materials",
+      "category": "特色学院与专业",
+      "tags": [
+        "复习笔记",
+        "实验/课设"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-10-19",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 HDU-ITMO Identification Theory 课程笔记与实验资料。"
+    },
+    {
+      "full_name": "sonderlau/HzieeSurvivalGuide",
+      "url": "https://github.com/sonderlau/HzieeSurvivalGuide",
+      "category": "特色学院与专业",
+      "tags": [
+        "攻略/Wiki",
+        "复习笔记"
+      ],
+      "stars": 16,
+      "forks": 5,
+      "last_pushed": "2020-08-28",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电信息工程学院（HZIEE）计科笔记、Anki 卡组与课程实践攻略。"
+    },
+    {
+      "full_name": "Hziee-public/Hziee-Experience",
+      "url": "https://github.com/Hziee-public/Hziee-Experience",
+      "category": "特色学院与专业",
+      "tags": [
+        "试卷/真题",
+        "复习笔记"
+      ],
+      "stars": 9,
+      "forks": 2,
+      "last_pushed": "2019-05-22",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电信工 10 门核心课资料（微积分高数、线代概率论、离散、C、JavaEE、数据库、计组、马原课后答案、毛概、网页设计）。"
+    },
+    {
+      "full_name": "OyamaMeek/Hziee-question",
+      "url": "https://github.com/OyamaMeek/Hziee-question",
+      "category": "特色学院与专业",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-05",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电信工课程练习题库（Python、思想道德与法治、线性代数）。"
+    },
+    {
+      "full_name": "OyamaMeek/HzieeExamBank",
+      "url": "https://github.com/OyamaMeek/HzieeExamBank",
+      "category": "特色学院与专业",
+      "tags": [
+        "题库/刷题"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-12-10",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电信工课程题库（Java）。"
+    },
+    {
+      "full_name": "Hurk1n/hziee-grade-query",
+      "url": "https://github.com/Hurk1n/hziee-grade-query",
+      "category": "特色学院与专业",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 5,
+      "forks": 1,
+      "last_pushed": "2026-07-06",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电信息工程学院考试成绩查询工具（支持查看平时分）。"
+    },
+    {
+      "full_name": "ChiyukiRuon/hziee-score-detail",
+      "url": "https://github.com/ChiyukiRuon/hziee-score-detail",
+      "category": "特色学院与专业",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2023-10-21",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电信工教务详细成绩查询前端小工具（可本地部署使用）。"
+    },
+    {
+      "full_name": "OyamaMeek/HzieeOJ_tools",
+      "url": "https://github.com/OyamaMeek/HzieeOJ_tools",
+      "category": "特色学院与专业",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-11-30",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 HzieeOJ 实训题面一键导出工具。"
+    },
+    {
+      "full_name": "ztygalaxy/Hello_HDU",
+      "url": "https://github.com/ztygalaxy/Hello_HDU",
+      "category": "考研与复试",
+      "tags": [
+        "在线站点",
+        "攻略/Wiki",
+        "试卷/真题"
+      ],
+      "stars": 708,
+      "forks": 92,
+      "last_pushed": "2025-02-20",
+      "default_branch": "master",
+      "site_url": "https://ztygalaxy.github.io/Hello_HDU/",
+      "summary": "杭电计算机考研最高星全周期汇总（2011–2025 历年报录比、招生简章、大纲、真题、复试经验）。"
+    },
+    {
+      "full_name": "HanochShi/HDU_Interview",
+      "url": "https://github.com/HanochShi/HDU_Interview",
+      "category": "考研与复试",
+      "tags": [
+        "攻略/Wiki"
+      ],
+      "stars": 20,
+      "forks": 1,
+      "last_pushed": "2019-01-05",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电计算机考研复试与机试经验（含《三跨考研复试经验.pdf》）。"
+    },
+    {
+      "full_name": "lambdacat94/HDUDS",
+      "url": "https://github.com/lambdacat94/HDUDS",
+      "category": "考研与复试",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 18,
+      "forks": 5,
+      "last_pushed": "2016-03-03",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电 2011–2015 数据结构考研真题代码题解。"
+    },
+    {
+      "full_name": "zhengjjjjie/HDU_oj",
+      "url": "https://github.com/zhengjjjjie/HDU_oj",
+      "category": "考研与复试",
+      "tags": [
+        "试卷/真题"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "last_pushed": "2024-03-31",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电研究生复试机试/笔试真题代码（含 2019 笔试题与高频 HDUOJ 题解）。"
+    },
+    {
+      "full_name": "jiebaomaster/kaoyan",
+      "url": "https://github.com/jiebaomaster/kaoyan",
+      "category": "考研与复试",
+      "tags": [
+        "复习笔记",
+        "试卷/真题"
+      ],
+      "stars": 3,
+      "forks": 1,
+      "last_pushed": "2020-06-08",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电考研复试准备资料（专业课理论整理、算法笔记、数据结构与高频题解）。"
+    },
+    {
+      "full_name": "fidellzackarybeiger-hub/hdu-0854-study-workbench",
+      "url": "https://github.com/fidellzackarybeiger-hub/hdu-0854-study-workbench",
+      "category": "考研与复试",
+      "tags": [
+        "在线站点",
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-08-31",
+      "default_branch": "main",
+      "site_url": "https://fidellzackarybeiger-hub.github.io/hdu-0854-study-workbench/",
+      "summary": "2026 杭电 0854 电子信息专属考研工作台 PWA。"
+    },
+    {
+      "full_name": "myhsia/hduthesis",
+      "url": "https://github.com/myhsia/hduthesis",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 64,
+      "forks": 0,
+      "last_pushed": "2025-03-24",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电本硕学位论文 LaTeX 模板（已收录至 CTAN，持续维护）。"
+    },
+    {
+      "full_name": "LeoAlex0/LaTeX-HDU-Bachelor-Thesis",
+      "url": "https://github.com/LeoAlex0/LaTeX-HDU-Bachelor-Thesis",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 45,
+      "forks": 2,
+      "last_pushed": "2021-05-17",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电本科毕业设计论文及开题报告 LaTeX 模板。"
+    },
+    {
+      "full_name": "m13253/LaTeX-HDU-Bachelor-Thesis",
+      "url": "https://github.com/m13253/LaTeX-HDU-Bachelor-Thesis",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 30,
+      "forks": 7,
+      "last_pushed": "2020-01-06",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "经典杭电本科毕业设计 LaTeX 模板上游仓库。"
+    },
+    {
+      "full_name": "wennboo/HDU-latex-template-for-master",
+      "url": "https://github.com/wennboo/HDU-latex-template-for-master",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 22,
+      "forks": 4,
+      "last_pushed": "2025-01-08",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电硕博学位论文 LaTeX 模板（2025 更新）。"
+    },
+    {
+      "full_name": "xmlu/hduthesis",
+      "url": "https://github.com/xmlu/hduthesis",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 16,
+      "forks": 5,
+      "last_pushed": "2026-03-17",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电研究生学位论文 LaTeX 模板（2026 更新）。"
+    },
+    {
+      "full_name": "Solitario119/hdu-thesis-templates",
+      "url": "https://github.com/Solitario119/hdu-thesis-templates",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 6,
+      "forks": 1,
+      "last_pushed": "2026-12-01",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电工科硕博学位论文 Word + LaTeX 双格式模板，附排版指南与定稿检查清单。"
+    },
+    {
+      "full_name": "gtg2619/HDU-THESIS-TEMPLATE-TEX",
+      "url": "https://github.com/gtg2619/HDU-THESIS-TEMPLATE-TEX",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-06-09",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电本科毕业论文 LaTeX 模板（支持 Docker 一键编译）。"
+    },
+    {
+      "full_name": "wennboo/HDU-Automation-School-latex-template-for-bachelor",
+      "url": "https://github.com/wennboo/HDU-Automation-School-latex-template-for-bachelor",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2024-03-17",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电自动化学院本科开题报告与毕业论文 LaTeX 模板。"
+    },
+    {
+      "full_name": "woshiluo/hdu-report-typst",
+      "url": "https://github.com/woshiluo/hdu-report-typst",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 5,
+      "forks": 2,
+      "last_pushed": "2025-11-17",
+      "default_branch": "master",
+      "site_url": "",
+      "summary": "杭电课程实验报告 Typst 模板（轻量快速排版）。"
+    },
+    {
+      "full_name": "wennboo/HDU-opening-experimental-report",
+      "url": "https://github.com/wennboo/HDU-opening-experimental-report",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 5,
+      "forks": 0,
+      "last_pushed": "2024-12-06",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电开题报告、实验报告与思政报告 LaTeX 模板。"
+    },
+    {
+      "full_name": "Naasi-LF/HDU-Beamer-Theme",
+      "url": "https://github.com/Naasi-LF/HDU-Beamer-Theme",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-10-07",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电风格 Beamer 演示文稿主题（基于 THU-Beamer-Theme 改造）。"
+    },
+    {
+      "full_name": "tianshuo886/hdu-ppt-master-templates",
+      "url": "https://github.com/tianshuo886/hdu-ppt-master-templates",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "last_pushed": "2026-12-04",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电学术汇报与答辩 PPT 模板（PPT Master）。"
+    },
+    {
+      "full_name": "ChrisChan114514/Latex-HDUBeamer001-CommunicationCourse",
+      "url": "https://github.com/ChrisChan114514/Latex-HDUBeamer001-CommunicationCourse",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-04-29",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电课程汇报 LaTeX Beamer 模板示例。"
+    },
+    {
+      "full_name": "cr4n5/HDU-KillCourse",
+      "url": "https://github.com/cr4n5/HDU-KillCourse",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 300,
+      "forks": 49,
+      "last_pushed": "2026-12-15",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电选课/抢课高星工具（Go 实现，持续维护至 2026-12）。"
+    },
+    {
+      "full_name": "EPower233/HDU-KillCourse-NEXT",
+      "url": "https://github.com/EPower233/HDU-KillCourse-NEXT",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 2,
+      "forks": 1,
+      "last_pushed": "2026-12-20",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 Rust 重写的新一代 HDU-KillCourse 选课工具。"
+    },
+    {
+      "full_name": "cr4n5/HDU-course_list",
+      "url": "https://github.com/cr4n5/HDU-course_list",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 10,
+      "forks": 1,
+      "last_pushed": "2025-06-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "选课前任务落实情况课程列表导出工具。"
+    },
+    {
+      "full_name": "Xboxpig/HDU-CourseDownloader",
+      "url": "https://github.com/Xboxpig/HDU-CourseDownloader",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "last_pushed": "2026-06-23",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "2026 杭电网课视频下载器。"
+    },
+    {
+      "full_name": "Yue-bin/HDU_course_online",
+      "url": "https://github.com/Yue-bin/HDU_course_online",
+      "category": "模板与工具",
+      "tags": [
+        "工具/模板"
+      ],
+      "stars": 6,
+      "forks": 0,
+      "last_pushed": "2024-11-15",
+      "default_branch": "main",
+      "site_url": "",
+      "summary": "杭电智慧课堂辅助脚本工具。"
+    }
+  ]
+}
