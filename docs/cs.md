@@ -10,7 +10,7 @@
 
 </div>
 
-> 🏠 返回全校总传送门：[README.md](../README.md) ｜ 🎯 全校单门课程速查：[docs/courses.md](courses.md) ｜ 🔍 链接体检：`python3 scripts/verify_links.py`
+> 🏠 返回全校总传送门：[README.md](../README.md) ｜ 📄 只找期末试卷/往年真题：[docs/exams.md](exams.md) ｜ 🎯 全校单门课程速查：[docs/courses.md](courses.md) ｜ 🔍 链接体检：`python3 scripts/verify_links.py`
 
 ---
 
