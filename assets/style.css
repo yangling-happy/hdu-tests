@@ -29,6 +29,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
@@ -442,6 +446,17 @@ a:hover {
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+}
+
+.content td:first-child {
+  max-width: 290px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 961px) {
+  .desktop-hide-toc {
+    display: none;
+  }
 }
 
 .content tr:last-child td {

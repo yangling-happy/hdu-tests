@@ -515,6 +515,19 @@
       const { html, headings } = cache[tabKey];
       $content.innerHTML = html;
       renderToc(headings);
+      // Mark redundant in-page TOC block so desktop uses the sticky sidebar instead
+      const inPageTocH2 = Array.from($content.querySelectorAll("h2")).find(
+        (h) => h.textContent === "快速导航" || h.textContent === "快速目录"
+      );
+      if (inPageTocH2) {
+        inPageTocH2.classList.add("desktop-hide-toc");
+        let nxt = inPageTocH2.nextElementSibling;
+        while (nxt && nxt.tagName !== "H2") {
+          nxt.classList.add("desktop-hide-toc");
+          if (nxt.tagName === "HR") break;
+          nxt = nxt.nextElementSibling;
+        }
+      }
       window.scrollTo({ top: 0 });
     } catch (err) {
       $content.innerHTML = `<p class="empty-state">加载失败：${escHtml(String(err))}</p>`;

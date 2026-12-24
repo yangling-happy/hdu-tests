@@ -2,6 +2,7 @@
 
 收录 165 个已核验的杭电 GitHub 公开仓库、338 条课程子目录直达链接与 10 个在线学习站（核验日期：`2026-12-24`）。
 
+- 在线网页版（支持搜索筛选）：https://yangling-happy.github.io/hdu-tests/
 - 快捷入口：[纯期末试卷](docs/exams.md) ｜ [计算机学院](docs/cs.md) ｜ [按课程反查](docs/courses.md)
 - 维护文件：[catalog.json](data/catalog.json) ｜ [verify_links.py](scripts/verify_links.py) ｜ [CONTRIBUTING.md](CONTRIBUTING.md)
 
