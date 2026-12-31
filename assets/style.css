@@ -655,11 +655,11 @@ a:hover {
     transform: rotate(180deg);
   }
 
-  body:has(.layout:not(.no-sidebar)) {
+  :root {
     --max-width: clamp(1240px, 96vw, 1840px);
   }
 
-  body:has(.layout:not(.no-sidebar)) .footer-inner {
+  .footer-inner {
     max-width: calc(var(--max-width) - 40px);
   }
 
