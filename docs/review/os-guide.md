@@ -4,9 +4,7 @@
 
 ---
 
-## 杭电《操作系统》期末复习讲义
-
-### 考情与高频题型总览
+## 考情与高频题型总览
 
 依据杭州电子科技大学 **2025 版教学大纲**（`A0503030`，2024–2026 级执行，4 学分 64 学时；总评 = **平时 50%** [PBL 10% + 作业 8% + 课堂参与 12% + 线上 10% + 单元测试 10%] + **期末闭卷 50%**）与 2021–2025 学年 A/B 卷，期末闭卷 120 分钟、满分 100 分：单项选择题 25 题 × 1 分 = 25 分，综合应用题 6～7 题 = 75 分（每题 6～14 分）。
 
@@ -26,6 +24,8 @@
 ---
 
 ## 第1章 操作系统引论与硬件基础
+
+课件传送门：[第 1 章 引论.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) · [第 2 章 硬件基础.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) · [考点 123 常识与系统调用 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B9123%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%B8%B8%E8%AF%86_CPU%E5%88%A9%E7%94%A8%E7%8E%87_%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8.pdf)
 
 ### 1.1 操作系统的定义与功能
 
@@ -247,6 +247,8 @@ printf("%d ", i);
 ---
 
 ## 第2章 进程管理：进程、线程、同步互斥与调度
+
+课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [考点 4 互斥与同步 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B94%20%E4%BA%92%E6%96%A5%E4%B8%8E%E5%90%8C%E6%AD%A5.pdf) · [考点 5 调度 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B95%20%E8%B0%83%E5%BA%A6.pdf) · [考点 6 线程与管程 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B96%20%E7%BA%BF%E7%A8%8B_%E8%BF%9B%E7%A8%8B_%E7%AE%A1%E7%A8%8B.pdf)
 
 ### 2.1 进程概念、PCB 与地址空间布局
 
@@ -784,6 +786,8 @@ void Customer() {
 
 ## 第3章 死锁与银行家算法
 
+课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [考点 7 死锁与银行家 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B97%20%E6%AD%BB%E9%94%81_%E9%93%B6%E8%A1%8C%E5%AE%B6%E7%AE%97%E6%B3%95.pdf)
+
 ### 3.1 死锁定义、四个必要条件与最小资源数公式
 
 **死锁（Deadlock）**指一组进程（至少 2 个）中，每个进程均已占有部分不可剥夺资源，又在无限期等待被组内另一进程占有的资源，导致全部进程无法推进。
@@ -926,6 +930,8 @@ void Customer() {
 ---
 
 ## 第4章 存储器管理与虚拟内存
+
+课件传送门：[第 4 章 存储器管理.ppt](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [考点 8-1 内存管理 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-1%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf) · [考点 8-2 内存管理 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-2%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf)
 
 ### 4.1 地址映射、重定位与存储保护
 
@@ -1223,6 +1229,8 @@ for (int j = 0; j < 100; j++)
 
 ## 第5章 设备管理与 I/O 缓冲
 
+课件传送门：[第 5 章 设备管理.ppt](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt) · [考点 10 设备管理 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B910%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.pdf)
+
 ### 5.1 I/O 设备分类与 I/O 软件四层结构
 
 - **按传输单位**：**块设备**（以固定块如 512B/4KB 传输，可随机寻址、速率高，如磁盘/SSD/U盘）；**字符设备**（按字节流传输，不可随机寻址、速率低，如键盘/鼠标/打印机）。
@@ -1319,6 +1327,8 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 ---
 
 ## 第6章 文件系统与磁盘调度
+
+课件传送门：[第 6 章 文件管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) · [考点 9 文件系统 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B99%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.pdf)
 
 ### 6.1 文件的逻辑结构与物理结构
 
@@ -1566,6 +1576,8 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 ---
 
 ## 第7章 核心公式、PPT 勘误、Linux 命令与国产操作系统
+
+课件传送门：[操作系统复习提纲 DOC](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc) · [期末练习题与答案](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2) · [知识笔记 MD](https://github.com/imba-tjd/HDUHomework/blob/master/OperatingSystem/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86%E7%AC%94%E8%AE%B0.md)
 
 ### 7.1 核心公式速查表（25 条）
 

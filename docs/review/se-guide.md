@@ -21,6 +21,8 @@
 
 ## 第 1 章 软件工程概述与软件过程模型
 
+课件传送门：[01章 概述.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt) · [1 概述思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/1%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.webp) · [整体内容导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/%E6%95%B4%E4%BD%93%E5%86%85%E5%AE%B9.webp)
+
 ### 1.1 软件的定义、特征与分类
 
 #### 1.1.1 软件的定义
@@ -154,6 +156,8 @@
 
 ## 第 2 章 可行性研究与项目启动
 
+课件传送门：[02章 可行性研究.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt) · [2 可行性研究思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/2%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B6.webp)
+
 ### 2.1 三类用户与项目启动
 
 - **三类涉众（用户）**：
@@ -244,6 +248,8 @@
 ---
 
 ## 第 3 章 需求分析与结构化分析建模
+
+课件传送门：[03章 需求分析.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt) · [04章 形式化说明技术.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt) · [3 需求分析思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/3%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90.webp)
 
 ### 3.1 需求分析任务、8 类综合要求与验证标准
 
@@ -406,6 +412,8 @@
 
 ## 第 4 章 总体设计（概要设计）
 
+课件传送门：[05章 总体设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt) · [4 总体设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/4%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1.webp)
+
 ### 4.1 总体设计任务与五大设计原理
 
 **核心问题**：概括地说，系统应该**怎么做**？
@@ -511,6 +519,8 @@
 ---
 
 ## 第 5 章 详细设计与编码实现
+
+课件传送门：[06章 详细设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt) · [07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [5 详细设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/5%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1.webp)
 
 ### 5.1 结构化程序设计及非结构化改造
 
@@ -743,6 +753,8 @@ void check(int a, int b, int type) {
 ---
 
 ## 第 6 章 软件测试与调试
+
+课件传送门：[07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [6 实现与测试思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/6%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%B5%8B%E8%AF%95.webp)
 
 ### 6.1 测试目的、核心原则与 V & V 辨析
 
@@ -1032,6 +1044,8 @@ else ;
 
 ## 第 7 章 软件维护与质量管理
 
+课件传送门：[08章 维护.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/08%E7%AB%A0%20%E7%BB%B4%E6%8A%A42.ppt) · [7 维护思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/7%20%E7%BB%B4%E6%8A%A4.webp)
+
 软件维护成本通常为开发成本的 **3～4 倍**（修改一行代码代价为开发的 **14～40 倍**，美国空军飞控软件实测开发 75 美元/指令 vs 维护 4000 美元/指令，[第08章 PPT P12, P40](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/08%E7%AB%A0%20%E7%BB%B4%E6%8A%A42.ppt)），占整个生命周期总工作量的 **60%～70% 以上**。维护对象是**整个软件配置**（文档与代码同等重要）。
 
 ### 7.1 软件维护的定义、目的、无形代价与四大分类
@@ -1090,6 +1104,8 @@ else ;
 ---
 
 ## 第 8 章 面向对象方法学与 UML 建模
+
+课件传送门：[软件工程 10-UML 与面向对象.pptx](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B10-UML%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%88%86%E6%9E%90%E5%92%8C%E8%AE%BE%E8%AE%A1.pptx) · [2021 期末复习 PPT](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B-%E5%A4%8D%E4%B9%A0-%EF%BC%882020-2021-2%EF%BC%89.ppt)
 
 ### 8.1 面向对象核心概念与三大特征
 
@@ -1150,6 +1166,8 @@ else ;
 ---
 
 ## 第 9 章 软件项目管理、进度计划与工程伦理
+
+课件传送门：[13章 软件项目管理.pptx](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/13%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.pptx) · [11 软件工程管理思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/11%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86.webp)
 
 *(软件项目管理先于任何技术活动开始，贯穿整个生命周期，导图 11。)*
 

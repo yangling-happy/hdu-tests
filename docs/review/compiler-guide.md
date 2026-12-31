@@ -28,6 +28,8 @@
 
 ## 第1章 编译概述
 
+课件传送门：[前导内容思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E8%AF%BE%E7%A8%8B%E5%89%8D%E5%AF%BC%E5%86%85%E5%AE%B9.png) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx) · [CZQ 复习 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0CZQ.pptx)
+
 ### 1.1 语言翻译程序：编译程序 vs 解释程序
 
 高级程序设计语言无法被硬件 CPU 直接执行，必须由**语言翻译程序**处理。常见翻译程序分三类：
@@ -114,6 +116,8 @@
 ---
 
 ## 第2章 形式语言与文法
+
+课件传送门：[语言与文法思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%AD%E8%A8%80%E4%B8%8E%E6%96%87%E6%B3%95%20copyright%40hdu.png) · [作业 1 答案 PDF](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB/%E4%BD%9C%E4%B8%9A1%20%E6%96%87%E6%B3%95%E5%92%8C%E8%AF%AD%E8%A8%80%20%E7%AD%94%E6%A1%88.pdf) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
 
 ### 2.1 字母表、符号串与语言运算
 
@@ -254,6 +258,8 @@
 ---
 
 ## 第3章 词法分析与有限自动机
+
+课件传送门：[词法分析思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%8D%E6%B3%95%E5%88%86%E6%9E%90copyright%40hdu.png) · [作业 2 答案 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB/%E4%BD%9C%E4%B8%9A2%E7%AD%94%E6%A1%88.pptx) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
 
 ### 3.1 词法分析器的任务与二元式输出
 
@@ -428,6 +434,8 @@ Thompson 算法自底向上按正规式语法结构递归构造等价 NFA，每�
 ---
 
 ## 第4章 自顶向下语法分析（LL(1)）
+
+课件传送门：[自顶向下思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%AD%E6%B3%95%E5%88%86%E6%9E%90%E4%B9%8B%20%E8%87%AA%E9%A1%B6%E5%90%91%E4%B8%8B%E5%88%86%E6%9E%90%E6%B3%95%20copyright%40hdu.png) · [作业 3 答案 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB/%E4%BD%9C%E4%B8%9A3%28%E8%87%AA%E9%A1%B6%E5%90%91%E4%B8%8B%E5%88%86%E6%9E%90%29%E7%AD%94%E6%A1%88.pptx) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
 
 ### 4.1 自顶向下分析思想与三大障碍
 
@@ -639,6 +647,8 @@ void F() {
 ---
 
 ## 第5章 自底向上语法分析（LR(0) / SLR(1) / 算符优先）
+
+课件传送门：[自底向上思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%AD%E6%B3%95%E5%88%86%E6%9E%90%E4%B9%8B-%E8%87%AA%E5%BA%95%E5%90%91%E4%B8%8A%E5%88%86%E6%9E%90%E6%B3%95copyright%40hdu.png) · [SLR 冲突解决图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/SLR%E8%A7%A3%E5%86%B3LR%E6%96%87%E6%B3%95%E5%86%B2%E7%AA%81.png) · [作业 4 答案 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB/%E4%BD%9C%E4%B8%9A4%28%E8%87%AA%E5%BA%95%E5%90%91%E4%B8%8A%E5%88%86%E6%9E%90%29%E7%AD%94%E6%A1%88.pptx) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
 
 ### 5.1 移进-归约架构与自底向上两大流派
 
@@ -854,6 +864,8 @@ void F() {
 
 ## 第6章 语法制导翻译（SDD / SDT）与中间代码生成
 
+课件传送门：[语法制导思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%AD%E6%B3%95%E5%88%B6%E5%AF%BC%E7%BF%BB%E8%AF%91copyright%40hdu.png) · [语义与中间代码导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%AF%AD%E4%B9%89%E5%88%86%E6%9E%90%E5%92%8C%E4%B8%AD%E9%97%B4%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90%20copyright%40hdu.png) · [作业 5 答案 DOC](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB/%E4%BD%9C%E4%B8%9A5_%E8%AF%AD%E6%B3%95%E5%88%B6%E5%AF%BC%E7%BF%BB%E8%AF%91%E7%AD%94%E6%A1%88.doc) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
+
 ### 6.1 语法制导定义（SDD）：综合属性、继承属性与 S/L 属性分类
 
 语法制导定义（Syntax-Directed Definition, SDD）是上下文无关文法与语义规则（属性计算方程）的结合，为语法分析树中的每个节点赋予属性值。
@@ -1026,6 +1038,8 @@ end;
 
 ## 第7章 运行时刻环境组织
 
+课件传送门：[运行时刻环境思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E8%BF%90%E8%A1%8C%E6%97%B6%E5%88%BB%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86copyright%40hdu.png) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
+
 ### 7.1 运行时存储器的四大分区与三种分配策略
 
 程序在运行时由编译器与操作系统协同组织其内存地址空间，典型划分为 **4 个逻辑区域**（王荣波 PPT Slide 38）：
@@ -1135,6 +1149,8 @@ end;
 ---
 
 ## 第8章 代码优化与目标代码生成
+
+课件传送门：[代码优化与生成思维导图](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE/%E4%BB%A3%E7%A0%81%E4%BC%98%E5%8C%96%E5%92%8C%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90copyright%40hdu.png) · [王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
 
 ### 8.1 代码优化的分类与目标
 
@@ -1277,6 +1293,8 @@ end;
 ---
 
 ## 第9章 杭电高频专业名词英汉互译、核心公式与易错辨析
+
+课件传送门：[王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx) · [CZQ 复习 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0CZQ.pptx) · [教学大纲](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%BA%90/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E6%95%99%E5%AD%A6%E5%A4%A7%E7%BA%B2.doc) · [龙书第 2 版 PDF](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%BA%90/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%28%E9%BE%99%E4%B9%A6%E7%AC%AC2%E7%89%88%29.pdf)
 
 ### 9.1 杭电期末实考 35 条专业名词英汉互译速背表
 
