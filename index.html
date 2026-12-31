@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HDU 期末与复习资料传送门</title>
   <meta name="description" content="杭州电子科技大学（HDU）期末试卷、历年真题、计算机学院课程与 GitHub 开源复习资料导航">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -13,6 +13,7 @@
       <a class="brand" href="#exams">HDU 资料传送门</a>
       <nav class="nav nav-desktop" id="nav-desktop" aria-label="主导航">
         <a href="#exams" data-tab="exams">期末试卷</a>
+        <a href="#review" data-tab="review">精排资料</a>
         <a href="#cs" data-tab="cs">计算机学院</a>
         <a href="#courses" data-tab="courses">按课程反查</a>
         <a href="#repos" data-tab="repos">全部仓库</a>
@@ -26,6 +27,7 @@
     </div>
     <nav class="nav nav-mobile" id="nav-mobile" aria-label="主导航">
       <a href="#exams" data-tab="exams">期末试卷</a>
+      <a href="#review" data-tab="review">精排资料</a>
       <a href="#cs" data-tab="cs">计算机学院</a>
       <a href="#courses" data-tab="courses">按课程反查</a>
       <a href="#repos" data-tab="repos">全部仓库</a>
@@ -58,7 +60,19 @@
             autocomplete="off"
           >
           <span class="match-count" id="match-count"></span>
+          <div class="search-nav" id="search-nav" hidden>
+            <button type="button" class="btn-clear" id="search-prev" title="上一处">↑</button>
+            <button type="button" class="btn-clear" id="search-next" title="下一处">↓</button>
+          </div>
           <button type="button" class="btn-clear" id="clear-filter" hidden>清空</button>
+        </div>
+        <div class="review-switcher" id="review-switcher" hidden>
+          <a href="#review" data-route="review">资料总览</a>
+          <a href="#review-os-guide" data-route="review-os-guide">OS 讲义</a>
+          <a href="#review-se-guide" data-route="review-se-guide">软工讲义</a>
+          <a href="#review-os-exams" data-route="review-os-exams">OS 真题(13)</a>
+          <a href="#review-se-exams" data-route="review-se-exams">软工真题(3)</a>
+          <a href="#review-compiler-exams" data-route="review-compiler-exams">编译真题(9)</a>
         </div>
         <div class="repo-controls" id="repo-controls" hidden>
           <div class="chips" id="category-chips"></div>
@@ -85,6 +99,12 @@
     </div>
   </footer>
 
-  <script src="assets/app.js?v=4"></script>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">×</button>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>

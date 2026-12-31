@@ -1,21 +1,29 @@
 (() => {
   const TABS = {
-    exams: { type: "md", path: "docs/exams.md", title: "期末试卷" },
-    cs: { type: "md", path: "docs/cs.md", title: "计算机学院" },
-    courses: { type: "md", path: "docs/courses.md", title: "按课程反查" },
-    repos: { type: "json", path: "data/catalog.json", title: "全部仓库" },
-    readme: { type: "md", path: "README.md", title: "总览" },
+    exams: { type: "md", path: "docs/exams.md", title: "期末试卷", navTab: "exams", baseDir: "docs/" },
+    review: { type: "md", path: "docs/review/index.md", title: "精排复习资料", navTab: "review", baseDir: "docs/review/", showSwitcher: true },
+    "review-os-guide": { type: "md", path: "docs/review/os-guide.md", title: "操作系统 0 基础复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-se-guide": { type: "md", path: "docs/review/se-guide.md", title: "软件工程 0 基础复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-os-exams": { type: "md", path: "docs/review/os-exams.md", title: "操作系统历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-se-exams": { type: "md", path: "docs/review/se-exams.md", title: "软件工程历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-compiler-exams": { type: "md", path: "docs/review/compiler-exams.md", title: "编译原理历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    cs: { type: "md", path: "docs/cs.md", title: "计算机学院", navTab: "cs", baseDir: "docs/" },
+    courses: { type: "md", path: "docs/courses.md", title: "按课程反查", navTab: "courses", baseDir: "docs/" },
+    repos: { type: "json", path: "data/catalog.json", title: "全部仓库", navTab: "repos", baseDir: "" },
+    readme: { type: "md", path: "README.md", title: "总览", navTab: "readme", baseDir: "" },
   };
 
   const MD_ROUTE_MAP = {
     "readme.md": "readme",
-    "../readme.md": "readme",
     "docs/exams.md": "exams",
-    "exams.md": "exams",
     "docs/cs.md": "cs",
-    "cs.md": "cs",
     "docs/courses.md": "courses",
-    "courses.md": "courses",
+    "docs/review/index.md": "review",
+    "docs/review/os-guide.md": "review-os-guide",
+    "docs/review/se-guide.md": "review-se-guide",
+    "docs/review/os-exams.md": "review-os-exams",
+    "docs/review/se-exams.md": "review-se-exams",
+    "docs/review/compiler-exams.md": "review-compiler-exams",
   };
 
   const META_HEADERS = new Set(["Star", "更新", "年份", "最新年份", "答案", "分类"]);
@@ -26,6 +34,8 @@
   let currentTab = "exams";
   let catalogData = null;
   let activeCategory = "全部";
+  let searchHits = [];
+  let activeHitIdx = -1;
 
   const $navLinks = document.querySelectorAll(".nav a[data-tab]");
   const $layout = document.querySelector(".layout");
@@ -38,11 +48,19 @@
   const $content = document.getElementById("content");
   const $input = document.getElementById("filter-input");
   const $matchCount = document.getElementById("match-count");
+  const $searchNav = document.getElementById("search-nav");
+  const $searchPrev = document.getElementById("search-prev");
+  const $searchNext = document.getElementById("search-next");
   const $clearBtn = document.getElementById("clear-filter");
+  const $reviewSwitcher = document.getElementById("review-switcher");
   const $repoControls = document.getElementById("repo-controls");
   const $chips = document.getElementById("category-chips");
   const $sortSelect = document.getElementById("sort-select");
   const $themeBtn = document.getElementById("theme-toggle");
+  const $lightbox = document.getElementById("lightbox");
+  const $lightboxImg = document.getElementById("lightbox-img");
+  const $lightboxCap = document.getElementById("lightbox-cap");
+  const $lightboxClose = document.getElementById("lightbox-close");
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -69,9 +87,31 @@
     document.body.style.overflow = "";
   }
 
+  function openLightbox(src, alt) {
+    $lightboxImg.src = src;
+    $lightboxImg.alt = alt || "";
+    $lightboxCap.textContent = alt || "";
+    $lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    if ($lightbox.hidden) return;
+    $lightbox.hidden = true;
+    $lightboxImg.src = "";
+    document.body.style.overflow = "";
+  }
+
   $mobileTocBtn.addEventListener("click", openDrawer);
   $drawerClose.addEventListener("click", closeDrawer);
   $backdrop.addEventListener("click", closeDrawer);
+  $lightboxClose.addEventListener("click", closeLightbox);
+  $lightbox.addEventListener("click", (e) => {
+    if (e.target === $lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
 
   function escHtml(s) {
     return s
@@ -81,74 +121,185 @@
       .replace(/"/g, "&quot;");
   }
 
+  function resolveRelative(baseDir, rel) {
+    const clean = rel.trim();
+    if (/^(?:https?:|mailto:|data:|#)/i.test(clean)) return clean;
+    const parts = (baseDir ? baseDir.replace(/\/+$/, "").split("/") : []).concat(clean.split("/"));
+    const stack = [];
+    for (const part of parts) {
+      if (!part || part === ".") continue;
+      if (part === "..") {
+        if (stack.length) stack.pop();
+      } else {
+        stack.push(part);
+      }
+    }
+    return stack.join("/");
+  }
+
   function slugify(title) {
     let out = "";
     for (const ch of title.trim().toLowerCase()) {
       if (/[a-z0-9 _\-\u4e00-\u9fff]/.test(ch)) out += ch;
     }
-    return out.replace(/ /g, "-");
+    return out.replace(/ /g, "-") || "sec";
   }
 
-  function renderInline(raw) {
-    const codes = [];
-    let s = raw.replace(/`([^`]+)`/g, (_, code) => {
-      codes.push(`<code>${escHtml(code)}</code>`);
-      return `\x00CODE${codes.length - 1}\x00`;
-    });
+  function dedentLines(lines) {
+    let minIndent = Infinity;
+    for (const ln of lines) {
+      if (!ln.trim()) continue;
+      const m = ln.match(/^(\s*)/);
+      if (m && m[1].length < minIndent) minIndent = m[1].length;
+    }
+    if (!Number.isFinite(minIndent) || minIndent === 0) return lines;
+    return lines.map((ln) => (ln.trim() ? ln.slice(minIndent) : ""));
+  }
 
+  function renderInline(raw, baseDir = "") {
+    const tokens = [];
+    const stash = (htmlStr) => {
+      tokens.push(htmlStr);
+      return `\x00TOK${tokens.length - 1}\x00`;
+    };
+
+    // 1. Inline code spans (atomic)
+    let s = raw.replace(/`([^`]+)`/g, (_, code) => stash(`<code>${escHtml(code)}</code>`));
+
+    // 2. Preserve <br> / <br/> in table cells & prose
+    s = s.replace(/<br\s*\/?>/gi, () => stash("<br>"));
+
+    // 3. Escaped markdown punctuation like \* \_ \|
+    s = s.replace(/\\([*_`|])/g, (_, ch) => stash(escHtml(ch)));
+
+    // 4. Escape HTML
     s = escHtml(s);
 
-    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-      const cleanHref = href.trim();
-      const lower = cleanHref.toLowerCase();
-      if (MD_ROUTE_MAP[lower]) {
-        return `<a href="#${MD_ROUTE_MAP[lower]}" data-route="${MD_ROUTE_MAP[lower]}">${label}</a>`;
-      }
-      if (cleanHref.startsWith("#")) {
-        return `<a href="${cleanHref}" data-anchor="1">${label}</a>`;
-      }
-      if (/^https?:\/\//i.test(cleanHref)) {
-        return `<a href="${cleanHref}" target="_blank" rel="noopener">${label}</a>`;
-      }
-      const ghUrl = `https://github.com/yangling-happy/hdu-tests/blob/main/${cleanHref.replace(/^\.\.\//, "")}`;
-      return `<a href="${ghUrl}" target="_blank" rel="noopener">${label}</a>`;
+    // 5. Inline images ![alt](src) BEFORE links
+    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, src) => {
+      const resolved = resolveRelative(baseDir, src);
+      return stash(`<img class="md-inline-img" src="${escHtml(resolved)}" alt="${alt}" loading="lazy">`);
     });
 
-    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    s = s.replace(/\x00CODE(\d+)\x00/g, (_, idx) => codes[Number(idx)]);
-    return s;
+    // 6. Links [label](href)
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
+      const cleanHref = href.trim();
+      if (cleanHref.startsWith("#")) {
+        return stash(`<a href="${cleanHref}" data-anchor="1">${label}</a>`);
+      }
+      if (/^https?:\/\//i.test(cleanHref)) {
+        return stash(`<a href="${cleanHref}" target="_blank" rel="noopener">${label}</a>`);
+      }
+      const resolved = resolveRelative(baseDir, cleanHref);
+      const lower = resolved.toLowerCase();
+      if (MD_ROUTE_MAP[lower]) {
+        return stash(`<a href="#${MD_ROUTE_MAP[lower]}" data-route="${MD_ROUTE_MAP[lower]}">${label}</a>`);
+      }
+      if (/\.docx$/i.test(resolved)) {
+        return stash(`<a href="${escHtml(resolved)}" download>${label}</a>`);
+      }
+      const ghUrl = `https://github.com/yangling-happy/hdu-tests/blob/main/${resolved}`;
+      return stash(`<a href="${escHtml(ghUrl)}" target="_blank" rel="noopener">${label}</a>`);
+    });
+
+    // 7. Bold **...** (works seamlessly even with stashed code/links inside!)
+    s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+
+    // 8. Italic *...* (only non-whitespace boundaries, skipping math like L=*R)
+    s = s.replace(/(^|[\s(（“])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?=[\s)）”，。；：,.;:!?]|$)/g, "$1<em>$2</em>");
+
+    // 9. Restore stashed tokens (run twice in case links contained code)
+    const restore = (str) => str.replace(/\x00TOK(\d+)\x00/g, (_, idx) => tokens[Number(idx)]);
+    return restore(restore(s));
   }
 
   function splitTableRow(line) {
-    const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
-    return trimmed.split("|").map((c) => c.trim());
+    let s = line.trim();
+    if (s.startsWith("|")) s = s.slice(1);
+    if (s.endsWith("|")) s = s.slice(0, -1);
+    const cells = [];
+    let buf = "";
+    let inCode = false;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === "\\" && i + 1 < s.length && s[i + 1] === "|") {
+        buf += "|";
+        i++;
+        continue;
+      }
+      if (ch === "`") {
+        inCode = !inCode;
+        buf += ch;
+        continue;
+      }
+      if (ch === "|" && !inCode) {
+        cells.push(buf.trim());
+        buf = "";
+        continue;
+      }
+      buf += ch;
+    }
+    cells.push(buf.trim());
+    return cells;
   }
 
-  function cellAttrs(headerText, alignCls) {
+  function cellAttrs(headerText, alignCls, reading) {
     const attrs = [];
     if (alignCls) attrs.push(`class="${alignCls}"`);
-    attrs.push(`data-label="${escHtml(headerText)}"`);
-    if (META_HEADERS.has(headerText)) attrs.push('data-meta="1"');
-    else if (TAG_HEADERS.has(headerText)) attrs.push('data-tags="1"');
-    else if (DESC_HEADERS.has(headerText)) attrs.push('data-desc="1"');
-    return " " + attrs.join(" ");
+    if (!reading) {
+      const cleanLabel = headerText.replace(/<br\s*\/?>/gi, " ").replace(/[`*]/g, "").trim();
+      attrs.push(`data-label="${escHtml(cleanLabel)}"`);
+      if (META_HEADERS.has(headerText)) attrs.push('data-meta="1"');
+      else if (TAG_HEADERS.has(headerText)) attrs.push('data-tags="1"');
+      else if (DESC_HEADERS.has(headerText)) attrs.push('data-desc="1"');
+    }
+    return attrs.length ? " " + attrs.join(" ") : "";
   }
 
-  function renderMarkdown(md) {
+  function computeTableAligns(sepCells, rows, reading) {
+    return sepCells.map((cell, colIdx) => {
+      if (cell.startsWith(":") && cell.endsWith(":")) return "center-col";
+      if (cell.endsWith(":")) return "num-col";
+      if (cell.startsWith(":")) return "";
+      if (!reading) return "";
+      // Consistent column-level auto alignment for reading tables without explicit colons
+      const vals = rows
+        .map((r) => (r[colIdx] || "").replace(/[`*]/g, "").trim())
+        .filter(Boolean);
+      if (!vals.length) return "center-col";
+      const hasLong = vals.some((v) => v.length > 22 || v.includes("。") || /<br/i.test(v));
+      const avg = vals.reduce((acc, v) => acc + v.length, 0) / vals.length;
+      return !hasLong && avg <= 12 ? "center-col" : "";
+    });
+  }
+
+  const TABLE_SEP_RE = /^\|?[\s:\-]+\|[\s:\-|]+$/;
+  const STANDALONE_IMG_RE = /^!\[([^\]]*)\]\(([^)]+)\)$/;
+
+  function renderMarkdown(md, baseDir = "", reading = false) {
     const lines = md.replace(/\r\n/g, "\n").split("\n");
     const html = [];
     const headings = [];
+    const slugCounts = {};
     let i = 0;
 
     while (i < lines.length) {
       const line = lines[i];
+      const trimmed = line.trim();
 
-      if (!line.trim()) {
+      if (!trimmed) {
         i++;
         continue;
       }
 
-      if (line.trim().startsWith("```")) {
+      // Skip HTML comments
+      if (/^<!--[\s\S]*-->$/.test(trimmed)) {
+        i++;
+        continue;
+      }
+
+      // Fenced code blocks (supports indented fences)
+      if (trimmed.startsWith("```")) {
         const buf = [];
         i++;
         while (i < lines.length && !lines[i].trim().startsWith("```")) {
@@ -156,68 +307,102 @@
           i++;
         }
         i++;
+        const cleanCode = dedentLines(buf).join("\n");
         html.push(
-          `<pre><button type="button" class="copy-btn">复制</button><code>${escHtml(buf.join("\n"))}</code></pre>`
+          `<pre><button type="button" class="copy-btn">复制</button><code>${escHtml(cleanCode)}</code></pre>`
         );
         continue;
       }
 
-      if (/^---+$/.test(line.trim())) {
+      // Horizontal rule
+      if (/^(?:---+|___+|\*\*\*+)$/.test(trimmed)) {
         html.push("<hr>");
         i++;
         continue;
       }
 
-      const hm = line.match(/^(#{1,4})\s+(.+)$/);
+      // Headings H1-H6
+      const hm = trimmed.match(/^(#{1,6})\s+(.+)$/);
       if (hm) {
         const level = hm[1].length;
         const text = hm[2].trim();
-        const id = slugify(text);
+        const baseSlug = slugify(text);
+        slugCounts[baseSlug] = (slugCounts[baseSlug] || 0) + 1;
+        const id = slugCounts[baseSlug] === 1 ? baseSlug : `${baseSlug}-${slugCounts[baseSlug]}`;
         if (level === 2 || level === 3) {
-          headings.push({ level, text, id });
+          headings.push({ level, text: text.replace(/[`*]/g, ""), id });
         }
-        html.push(`<h${level} id="${id}">${renderInline(text)}</h${level}>`);
+        html.push(`<h${level} id="${id}">${renderInline(text, baseDir)}</h${level}>`);
         i++;
         continue;
       }
 
-      if (line.startsWith(">")) {
-        const qbuf = [];
-        while (i < lines.length && lines[i].startsWith(">")) {
-          qbuf.push(lines[i].replace(/^>\s?/, ""));
-          i++;
-        }
-        html.push(`<blockquote><p>${qbuf.map(renderInline).join("<br>")}</p></blockquote>`);
+      // Standalone image figure
+      const im = trimmed.match(STANDALONE_IMG_RE);
+      if (im) {
+        const alt = im[1].trim();
+        const resolved = resolveRelative(baseDir, im[2]);
+        const capHtml = alt ? `<figcaption>${escHtml(alt)}</figcaption>` : "";
+        html.push(
+          `<figure class="md-figure"><img src="${escHtml(resolved)}" alt="${escHtml(alt)}" loading="lazy">${capHtml}</figure>`
+        );
+        i++;
         continue;
       }
 
-      if (
-        line.trim().startsWith("|") &&
-        i + 1 < lines.length &&
-        /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())
-      ) {
-        const headers = splitTableRow(line);
-        const aligns = splitTableRow(lines[i + 1]).map((cell) => {
-          if (cell.startsWith(":") && cell.endsWith(":")) return "center-col";
-          if (cell.endsWith(":")) return "num-col";
-          return "";
-        });
-        i += 2;
-        const rows = [];
-        while (i < lines.length && lines[i].trim().startsWith("|")) {
-          rows.push(splitTableRow(lines[i]));
+      // Blockquote
+      if (trimmed.startsWith(">")) {
+        const qbuf = [];
+        while (i < lines.length && lines[i].trim().startsWith(">")) {
+          qbuf.push(lines[i].trim().replace(/^>\s?/, ""));
           i++;
         }
+        // Split blockquote into paragraphs on empty '>' lines
+        const qParas = [];
+        let cur = [];
+        for (const ql of qbuf) {
+          if (!ql.trim()) {
+            if (cur.length) {
+              qParas.push(cur);
+              cur = [];
+            }
+          } else {
+            cur.push(ql);
+          }
+        }
+        if (cur.length) qParas.push(cur);
+        const inner = qParas
+          .map((qp) => `<p>${qp.map((x) => renderInline(x, baseDir)).join("<br>")}</p>`)
+          .join("");
+        html.push(`<blockquote>${inner}</blockquote>`);
+        continue;
+      }
+
+      // Table (supports indented tables too)
+      if (
+        trimmed.includes("|") &&
+        i + 1 < lines.length &&
+        TABLE_SEP_RE.test(lines[i + 1].trim())
+      ) {
+        const headers = splitTableRow(trimmed);
+        const sepCells = splitTableRow(lines[i + 1].trim());
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].trim().includes("|")) {
+          rows.push(splitTableRow(lines[i].trim()));
+          i++;
+        }
+        const aligns = computeTableAligns(sepCells, rows, reading);
         let t = '<div class="table-wrap"><table><thead><tr>';
         headers.forEach((h, idx) => {
           const cls = aligns[idx] ? ` class="${aligns[idx]}"` : "";
-          t += `<th${cls}>${renderInline(h)}</th>`;
+          t += `<th${cls}>${renderInline(h, baseDir)}</th>`;
         });
         t += "</tr></thead><tbody>";
         rows.forEach((row) => {
           t += "<tr>";
           headers.forEach((h, idx) => {
-            t += `<td${cellAttrs(h, aligns[idx])}>${renderInline(row[idx] || "")}</td>`;
+            t += `<td${cellAttrs(h, aligns[idx], reading)}>${renderInline(row[idx] || "", baseDir)}</td>`;
           });
           t += "</tr>";
         });
@@ -226,12 +411,13 @@
         continue;
       }
 
-      if (/^\s*-\s+/.test(line)) {
+      // Unordered list
+      if (/^\s*[-*+]\s+/.test(line)) {
         let u = "<ul>";
         let inSub = false;
-        while (i < lines.length && /^\s*-\s+/.test(lines[i])) {
-          const isSub = /^\s{2,}-\s+/.test(lines[i]);
-          const itemText = lines[i].replace(/^\s*-\s+/, "");
+        while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+          const isSub = /^\s{2,}[-*+]\s+/.test(lines[i]);
+          const itemText = lines[i].replace(/^\s*[-*+]\s+/, "");
           if (isSub && !inSub) {
             u += "<ul>";
             inSub = true;
@@ -239,7 +425,7 @@
             u += "</ul>";
             inSub = false;
           }
-          u += `<li>${renderInline(itemText)}</li>`;
+          u += `<li>${renderInline(itemText, baseDir)}</li>`;
           i++;
         }
         if (inSub) u += "</ul>";
@@ -248,32 +434,52 @@
         continue;
       }
 
-      if (/^\d+\.\s+/.test(line)) {
-        let o = "<ol>";
-        while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
-          o += `<li>${renderInline(lines[i].replace(/^\d+\.\s+/, ""))}</li>`;
+      // Ordered list (supports indented bullet sub-items like options A/B/C/D)
+      if (/^\s*\d+\.\s+/.test(line)) {
+        const startNum = Number((line.match(/^\s*(\d+)\./) || [])[1] || 1);
+        let o = startNum !== 1 ? `<ol start="${startNum}">` : "<ol>";
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          const itemText = lines[i].replace(/^\s*\d+\.\s+/, "");
           i++;
+          const subBullets = [];
+          while (i < lines.length && /^\s{2,}[-*+]\s+/.test(lines[i])) {
+            subBullets.push(lines[i].replace(/^\s*[-*+]\s+/, ""));
+            i++;
+          }
+          let liInner = renderInline(itemText, baseDir);
+          if (subBullets.length) {
+            liInner += "<ul>" + subBullets.map((sb) => `<li>${renderInline(sb, baseDir)}</li>`).join("") + "</ul>";
+          }
+          o += `<li>${liInner}</li>`;
         }
         o += "</ol>";
         html.push(o);
         continue;
       }
 
+      // Paragraph
       const pbuf = [];
       while (
         i < lines.length &&
         lines[i].trim() &&
         !lines[i].trim().startsWith("```") &&
-        !lines[i].startsWith("#") &&
-        !lines[i].startsWith(">") &&
-        !lines[i].trim().startsWith("|") &&
-        !/^\s*-\s+/.test(lines[i]) &&
-        !/^---+$/.test(lines[i].trim())
+        !/^#{1,6}\s+/.test(lines[i].trim()) &&
+        !lines[i].trim().startsWith(">") &&
+        !STANDALONE_IMG_RE.test(lines[i].trim()) &&
+        !(lines[i].trim().includes("|") && i + 1 < lines.length && TABLE_SEP_RE.test(lines[i + 1].trim())) &&
+        !/^\s*[-*+]\s+/.test(lines[i]) &&
+        !/^\s*\d+\.\s+/.test(lines[i]) &&
+        !/^(?:---+|___+|\*\*\*+)$/.test(lines[i].trim()) &&
+        !/^<!--[\s\S]*-->$/.test(lines[i].trim())
       ) {
         pbuf.push(lines[i].trim());
         i++;
       }
-      html.push(`<p>${pbuf.map(renderInline).join("<br>")}</p>`);
+      if (pbuf.length) {
+        html.push(`<p>${pbuf.map((x) => renderInline(x, baseDir)).join("<br>")}</p>`);
+      } else {
+        i++;
+      }
     }
 
     return { html: html.join("\n"), headings };
@@ -295,6 +501,80 @@
       .join("");
     $toc.innerHTML = html;
     $tocMobile.innerHTML = html;
+  }
+
+  function focusSearchHit(idx) {
+    if (!searchHits.length) return;
+    if (activeHitIdx >= 0 && searchHits[activeHitIdx]) {
+      searchHits[activeHitIdx].classList.remove("active-hit");
+    }
+    activeHitIdx = ((idx % searchHits.length) + searchHits.length) % searchHits.length;
+    const el = searchHits[activeHitIdx];
+    el.classList.add("active-hit");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    $matchCount.textContent = `${activeHitIdx + 1} / ${searchHits.length}`;
+  }
+
+  function applyReadingSearch(query) {
+    const q = query.trim();
+    $clearBtn.hidden = !q;
+    searchHits = [];
+    activeHitIdx = -1;
+
+    // Restore clean HTML from cache before highlighting
+    if (cache[currentTab]) {
+      $content.innerHTML = cache[currentTab].html;
+    }
+
+    if (!q) {
+      $matchCount.textContent = "";
+      $searchNav.hidden = true;
+      return;
+    }
+
+    const qLower = q.toLowerCase();
+    const walker = document.createTreeWalker($content, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p || p.closest("button, script, style")) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue && node.nodeValue.toLowerCase().includes(qLower)
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_SKIP;
+      },
+    });
+
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    const qLen = q.length;
+    for (const node of textNodes) {
+      const val = node.nodeValue;
+      const lower = val.toLowerCase();
+      let pos = 0;
+      let idx = lower.indexOf(qLower, pos);
+      if (idx === -1) continue;
+      const frag = document.createDocumentFragment();
+      while (idx !== -1) {
+        if (idx > pos) frag.appendChild(document.createTextNode(val.slice(pos, idx)));
+        const mark = document.createElement("mark");
+        mark.className = "search-hit";
+        mark.textContent = val.slice(idx, idx + qLen);
+        frag.appendChild(mark);
+        searchHits.push(mark);
+        pos = idx + qLen;
+        idx = lower.indexOf(qLower, pos);
+      }
+      if (pos < val.length) frag.appendChild(document.createTextNode(val.slice(pos)));
+      node.parentNode.replaceChild(frag, node);
+    }
+
+    if (searchHits.length > 0) {
+      $searchNav.hidden = false;
+      focusSearchHit(0);
+    } else {
+      $searchNav.hidden = true;
+      $matchCount.textContent = "无匹配结果";
+    }
   }
 
   function applyMarkdownFilter(query) {
@@ -495,15 +775,31 @@
     if (!TABS[tabKey]) tabKey = "exams";
     currentTab = tabKey;
     closeDrawer();
-
-    $navLinks.forEach((a) => {
-      a.classList.toggle("active", a.dataset.tab === tabKey);
-    });
+    closeLightbox();
+    searchHits = [];
+    activeHitIdx = -1;
 
     const spec = TABS[tabKey];
+    const activeNav = spec.navTab || tabKey;
+    $navLinks.forEach((a) => {
+      a.classList.toggle("active", a.dataset.tab === activeNav);
+    });
+
+    $reviewSwitcher.hidden = !spec.showSwitcher;
+    if (spec.showSwitcher) {
+      $reviewSwitcher.querySelectorAll("a[data-route]").forEach((a) => {
+        a.classList.toggle("active", a.dataset.route === tabKey);
+      });
+    }
+
+    $content.classList.toggle("reading-mode", Boolean(spec.reading));
     document.title = `${spec.title} - HDU 资料传送门`;
     $input.value = "";
+    $input.placeholder = spec.reading
+      ? "页内搜索关键词（回车跳转下一处），如：银行家、DFD、LR(0)"
+      : "筛选课程或关键词，如：操作系统、计组、高数、2024";
     $matchCount.textContent = "";
+    $searchNav.hidden = true;
     $clearBtn.hidden = true;
 
     if (spec.type === "json") {
@@ -528,7 +824,7 @@
         const resp = await fetch(spec.path);
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const md = await resp.text();
-        cache[tabKey] = renderMarkdown(md);
+        cache[tabKey] = renderMarkdown(md, spec.baseDir || "", Boolean(spec.reading));
       }
       const { html, headings } = cache[tabKey];
       $content.innerHTML = html;
@@ -551,17 +847,37 @@
     }
   }
 
+  let searchTimer = null;
   $input.addEventListener("input", () => {
+    const spec = TABS[currentTab] || {};
     if (currentTab === "repos") {
       renderReposView();
+    } else if (spec.reading) {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => applyReadingSearch($input.value), 160);
     } else {
       applyMarkdownFilter($input.value);
     }
   });
 
+  $input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (TABS[currentTab] || {}).reading && searchHits.length > 0) {
+      e.preventDefault();
+      focusSearchHit(e.shiftKey ? activeHitIdx - 1 : activeHitIdx + 1);
+    }
+  });
+
+  $searchPrev.addEventListener("click", () => focusSearchHit(activeHitIdx - 1));
+  $searchNext.addEventListener("click", () => focusSearchHit(activeHitIdx + 1));
+
   $clearBtn.addEventListener("click", () => {
     $input.value = "";
-    $input.dispatchEvent(new Event("input"));
+    const spec = TABS[currentTab] || {};
+    if (spec.reading) {
+      applyReadingSearch("");
+    } else {
+      $input.dispatchEvent(new Event("input"));
+    }
     $input.focus();
   });
 
@@ -587,12 +903,22 @@
       return;
     }
 
+    const figImg = e.target.closest(".md-figure img");
+    if (figImg) {
+      openLightbox(figImg.src, figImg.alt);
+      return;
+    }
+
     const link = e.target.closest("a");
     if (!link) return;
 
     if (link.dataset.route && TABS[link.dataset.route]) {
       e.preventDefault();
-      location.hash = `#${link.dataset.route}`;
+      if (location.hash === `#${link.dataset.route}`) {
+        loadTab(link.dataset.route);
+      } else {
+        location.hash = `#${link.dataset.route}`;
+      }
       return;
     }
 

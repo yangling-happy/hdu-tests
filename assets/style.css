@@ -818,3 +818,238 @@ a:hover {
     padding: 16px 14px;
   }
 }
+
+/* Review switcher & search nav */
+.search-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.review-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.review-switcher a {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.review-switcher a:hover {
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.review-switcher a.active {
+  border-color: var(--active-bg);
+  background: var(--active-bg);
+  color: var(--active-fg);
+  font-weight: 600;
+}
+
+/* Figures & B&W diagrams */
+.content .md-figure {
+  margin: 14px 0 18px;
+  text-align: center;
+}
+
+.content .md-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.content .md-figure figcaption {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.content h5,
+.content h6 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+/* Reading mode: preserve matrix/data table structure on desktop & mobile */
+.content.reading-mode .table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.content.reading-mode table {
+  font-size: 13.5px;
+}
+
+.content.reading-mode th,
+.content.reading-mode td {
+  padding: 7px 10px;
+  vertical-align: middle;
+}
+
+.content.reading-mode td:first-child {
+  max-width: none;
+}
+
+.content.reading-mode .center-col {
+  white-space: normal;
+  text-align: center;
+}
+
+.content.reading-mode th.center-col {
+  text-align: center;
+}
+
+.content.reading-mode blockquote {
+  border-left: 3px solid var(--text);
+  color: var(--text);
+}
+
+.content.reading-mode mark.search-hit {
+  background: #e2e2e2;
+  color: #111111;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.content.reading-mode mark.search-hit.active-hit {
+  background: #171717;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .content.reading-mode mark.search-hit {
+  background: #404040;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .content.reading-mode mark.search-hit.active-hit {
+  background: #ededed;
+  color: #121212;
+}
+
+/* Image lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 84vh;
+  background: #ffffff;
+  padding: 10px;
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+
+.lightbox-cap {
+  margin-top: 10px;
+  color: #e5e5e5;
+  font-size: 13px;
+  text-align: center;
+  max-width: 90vw;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .review-switcher {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .review-switcher::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-switcher a {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+  }
+
+  /* Keep study/exam tables as real scrollable tables on mobile */
+  .content.reading-mode .table-wrap {
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .content.reading-mode table {
+    display: table;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .content.reading-mode thead {
+    display: table-header-group;
+  }
+
+  .content.reading-mode tbody {
+    display: table-row-group;
+  }
+
+  .content.reading-mode tr {
+    display: table-row;
+    padding: 0;
+  }
+
+  .content.reading-mode th,
+  .content.reading-mode td {
+    display: table-cell;
+    width: auto;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .content.reading-mode td.center-col,
+  .content.reading-mode th.center-col {
+    text-align: center !important;
+  }
+
+  .content.reading-mode td:first-child {
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+}
