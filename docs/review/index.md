@@ -9,7 +9,7 @@
 | 科目 | 内容 | 在线 | 下载 |
 | :--- | :--- | :---: | :---: |
 | **操作系统** | 2025 大纲 + 6 章课件考点与例题 | [阅读](os-guide.md) | [DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
-| **软件工程** | 9 章考点、建模与测试例题 | [阅读](se-guide.md) | [DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
+| **软件工程** | 9 章课件考点、建模与测试例题 | [阅读](se-guide.md) | [DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
 | **编译原理** | 9 章考点、大题例题与英汉名词 | [阅读](compiler-guide.md) | [DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
 
 ## 历年真题（答案在末尾）
@@ -22,4 +22,4 @@
 
 ---
 
-原版课件：[操作系统 PPT](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) ｜ [编译原理复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
+原版课件：[操作系统 PPT](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) ｜ [软件工程 PPT 与思维导图](https://github.com/yangling-happy/hdu-tests/tree/main/docs/review/slides/se) ｜ [编译原理复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
