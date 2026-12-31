@@ -588,11 +588,15 @@ a:hover {
 
 @media (min-width: 961px) {
   body:has(.layout:not(.no-sidebar)) {
-    --max-width: 1240px;
+    --max-width: clamp(1240px, 96vw, 1840px);
+  }
+
+  body:has(.layout:not(.no-sidebar)) .footer-inner {
+    max-width: calc(var(--max-width) - 40px);
   }
 
   .layout {
-    grid-template-columns: min(26vw, 328px) minmax(0, 1fr);
+    grid-template-columns: min(26vw, 400px) minmax(0, 1fr);
     gap: 24px;
   }
 
