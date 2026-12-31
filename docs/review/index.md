@@ -10,7 +10,7 @@
 
 | 科目 | 说明 | 在线阅读 | Word 下载 |
 | --- | --- | :---: | :---: |
-| **操作系统 0 基础复习资料** | 7 章高频考点速通 + 22 道杭电真题例题 + 12 张黑白原理图 | [在线阅读](os-guide.md) | [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
+| **操作系统 0 基础复习资料** | 2025 版最新大纲 + 6 章原版课件考点全覆盖 + 真题与 PPT 核心例题（含 4 处原 PPT 勘误）+ 12 张黑白图 | [在线阅读](os-guide.md) | [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
 | **软件工程 0 基础复习资料** | 9 章考点 + DFD / PAD / 等价类 / 白盒 / UML / PERT + 15 道例题 + 16 张图 | [在线阅读](se-guide.md) | [下载 DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
 
 ## 历年真题卷合集（试题在前，答案置末对照）
@@ -27,3 +27,4 @@
 
 - **在线阅读**：支持左侧章节/试卷目录快速跳转、页内关键词定位检索、点击图片放大查看与深浅色模式切换。
 - **Word 打印版（DOCX）**：统一黑白高对比排版（中文黑体 + 英文 Times New Roman），无多余分页留白，适合双面打印或平板批注。
+- **原版课件传送门（备用对照）**：[杭电《操作系统》6 章原版 PPT/PPTX（HDU_Comm）](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) ｜ [同目录提纲与练习题](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99)（上述考点与重点例题已全部融入《操作系统 0 基础复习资料》，直接看精排资料即可完整复习）。
