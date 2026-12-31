@@ -36,6 +36,9 @@
   let activeCategory = "全部";
   let searchHits = [];
   let activeHitIdx = -1;
+  let tocHeadingEls = [];
+  let activeTocId = "";
+  let scrollSpyRaf = 0;
 
   const $navLinks = document.querySelectorAll(".nav a[data-tab]");
   const $layout = document.querySelector(".layout");
@@ -485,6 +488,44 @@
     return { html: html.join("\n"), headings };
   }
 
+  function updateActiveToc() {
+    scrollSpyRaf = 0;
+    if (!tocHeadingEls.length) return;
+    const offset = 96;
+    let curId = tocHeadingEls[0].id;
+    for (const el of tocHeadingEls) {
+      if (el.getBoundingClientRect().top <= offset) {
+        curId = el.id;
+      } else {
+        break;
+      }
+    }
+    if (curId === activeTocId) return;
+    activeTocId = curId;
+    const links = [$toc, $tocMobile].flatMap((c) => Array.from(c.querySelectorAll("a[data-anchor]")));
+    let activeDesktopLink = null;
+    for (const a of links) {
+      const isAct = a.getAttribute("href") === `#${curId}`;
+      a.classList.toggle("active", isAct);
+      if (isAct && a.parentElement === $toc) activeDesktopLink = a;
+    }
+    if (activeDesktopLink && $toc.parentElement) {
+      const box = $toc.parentElement.getBoundingClientRect();
+      const item = activeDesktopLink.getBoundingClientRect();
+      if (item.top < box.top + 36 || item.bottom > box.bottom - 12) {
+        activeDesktopLink.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  function initScrollSpy(items) {
+    tocHeadingEls = items
+      .map((h) => document.getElementById(h.id))
+      .filter(Boolean);
+    activeTocId = "";
+    updateActiveToc();
+  }
+
   function renderToc(headings) {
     const items = headings.filter((h) => h.text !== "快速导航" && h.text !== "快速目录");
     if (!items.length) {
@@ -492,6 +533,8 @@
       $toc.innerHTML = "";
       $tocMobile.innerHTML = "";
       $mobileTocBtn.hidden = true;
+      tocHeadingEls = [];
+      activeTocId = "";
       return;
     }
     $layout.classList.remove("no-sidebar");
@@ -501,6 +544,7 @@
       .join("");
     $toc.innerHTML = html;
     $tocMobile.innerHTML = html;
+    initScrollSpy(items);
   }
 
   function focusSearchHit(idx) {
@@ -686,6 +730,8 @@
     $toc.innerHTML = "";
     $tocMobile.innerHTML = "";
     $mobileTocBtn.hidden = true;
+    tocHeadingEls = [];
+    activeTocId = "";
     $repoControls.hidden = false;
 
     const repos = catalogData.repositories || [];
@@ -932,6 +978,16 @@
       }
     }
   });
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollSpyRaf && tocHeadingEls.length) {
+        scrollSpyRaf = window.requestAnimationFrame(updateActiveToc);
+      }
+    },
+    { passive: true }
+  );
 
   window.addEventListener("hashchange", () => {
     const h = location.hash.replace(/^#/, "");
