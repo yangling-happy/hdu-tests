@@ -144,7 +144,6 @@ a:hover {
   display: none;
 }
 
-.topbar-start,
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -611,17 +610,49 @@ a:hover {
 }
 
 @media (min-width: 961px) {
+  .sidebar,
   .desktop-toc-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 8px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    grid-area: 1 / 1;
+  }
+
+  .desktop-toc-btn {
+    position: sticky;
+    top: calc(50vh - 19px);
+    z-index: 2;
+    justify-self: end;
+    margin-right: -12px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 38px;
+    padding: 0;
+    color: var(--text-muted);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 6%);
+    cursor: pointer;
   }
 
   .desktop-toc-btn:hover {
+    color: var(--text);
     background: var(--surface);
+  }
+
+  .layout.toc-collapsed:not(.no-sidebar) {
+    padding-left: max(20px, 36px - (100vw - min(100vw, var(--max-width))) / 2);
+  }
+
+  .toc-collapsed .desktop-toc-btn {
+    position: fixed;
+    left: 0;
+    margin: 0;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .toc-collapsed .desktop-toc-btn svg {
+    transform: rotate(180deg);
   }
 
   body:has(.layout:not(.no-sidebar)) {

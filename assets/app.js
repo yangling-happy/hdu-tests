@@ -84,7 +84,8 @@
   function setTocCollapsed(collapsed) {
     $layout.classList.toggle("toc-collapsed", collapsed);
     $desktopTocBtn.setAttribute("aria-expanded", String(!collapsed));
-    $desktopTocBtn.querySelector("span").textContent = collapsed ? "展开目录" : "收起目录";
+    $desktopTocBtn.title = collapsed ? "展开目录" : "收起目录";
+    $desktopTocBtn.setAttribute("aria-label", $desktopTocBtn.title);
   }
 
   setTocCollapsed(localStorage.getItem("hdu-toc-collapsed") === "true");
