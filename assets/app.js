@@ -45,6 +45,7 @@
 
   const $navLinks = document.querySelectorAll(".nav a[data-tab]");
   const $layout = document.querySelector(".layout");
+  const $sidebar = document.getElementById("sidebar");
   const $toc = document.getElementById("toc");
   const $tocMobile = document.getElementById("toc-mobile");
   const $desktopTocBtn = document.getElementById("desktop-toc-btn");
@@ -81,6 +82,34 @@
     localStorage.setItem("hdu-theme", next);
     applyTheme(next);
   });
+
+  // Leave wheel and touch scrolling native. Capture only vertical mouse drags,
+  // so releasing after a drag doesn't also activate a chapter link.
+  let sidebarDrag = null;
+  $sidebar.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey || event.shiftKey ||
+        event.altKey || event.metaKey || $sidebar.scrollHeight <= $sidebar.clientHeight) return;
+    event.preventDefault();
+    sidebarDrag = { id: event.pointerId, y: event.clientY, top: $sidebar.scrollTop };
+  });
+  $sidebar.addEventListener("pointermove", (event) => {
+    if (sidebarDrag?.id !== event.pointerId) return;
+    const delta = sidebarDrag.y - event.clientY;
+    if (!$sidebar.hasPointerCapture(event.pointerId)) {
+      if (Math.abs(delta) < 5) return;
+      $sidebar.setPointerCapture(event.pointerId);
+      $sidebar.classList.add("is-dragging");
+    }
+    $sidebar.scrollTop = sidebarDrag.top + delta;
+  });
+  function endSidebarDrag(event) {
+    if (sidebarDrag?.id !== event.pointerId) return;
+    sidebarDrag = null;
+    $sidebar.classList.remove("is-dragging");
+  }
+  for (const type of ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"]) {
+    $sidebar.addEventListener(type, endSidebarDrag);
+  }
 
   function setTocCollapsed(collapsed) {
     $layout.classList.toggle("toc-collapsed", collapsed);
@@ -576,12 +605,15 @@
       else a.removeAttribute("aria-current");
       if (isAct && a.parentElement === $toc) activeDesktopLink = a;
     }
-    if (activeDesktopLink && $toc.offsetWidth) {
-      const sidebar = $toc.parentElement;
-      const box = sidebar.getBoundingClientRect();
+    if (activeDesktopLink && $toc.offsetWidth && !sidebarDrag && !$sidebar.matches(":hover")) {
+      const box = $sidebar.getBoundingClientRect();
       const item = activeDesktopLink.getBoundingClientRect();
-      if (item.top < box.top) sidebar.scrollTop += item.top - box.top;
-      else if (item.bottom > box.bottom) sidebar.scrollTop += item.bottom - box.bottom;
+      const top = box.top + $sidebar.querySelector(".sidebar-title").offsetHeight;
+      const margin = Math.min(100, (box.bottom - top) / 5);
+      // Leave room for the next few chapters when following the article.
+      if (item.top < top + margin || item.bottom > box.bottom - margin) {
+        $sidebar.scrollTop += (item.top + item.bottom - top - box.bottom) / 2;
+      }
     }
   }
 
@@ -1059,7 +1091,6 @@
   );
   window.addEventListener("resize", () => {
     tocJump = null;
-    activeTocId = "";
     updateActiveToc();
   });
 

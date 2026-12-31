@@ -229,14 +229,23 @@ a:hover {
 
 /* Sidebar TOC */
 .sidebar {
-  position: sticky;
-  top: calc(var(--header-h) + 16px);
-  align-self: start;
-  max-height: calc(100vh - var(--header-h) - 32px);
+  position: fixed;
+  top: var(--sidebar-top);
+  left: max(20px, (100% - var(--max-width)) / 2 + 20px);
+  width: var(--sidebar-width);
+  max-height: calc(100vh - var(--sidebar-top) - 16px);
+  max-height: calc(100dvh - var(--sidebar-top) - 16px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none;
+  background: var(--bg);
   padding-right: 12px;
   border-right: 1px solid var(--border);
+}
+
+.sidebar.is-dragging,
+.sidebar.is-dragging a {
+  cursor: grabbing;
 }
 
 .sidebar,
@@ -250,10 +259,13 @@ a:hover {
 }
 
 .sidebar-title {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 8px;
+  padding-bottom: 8px;
 }
 
 .toc {
@@ -609,14 +621,10 @@ a:hover {
 }
 
 @media (min-width: 961px) {
-  .sidebar,
   .desktop-toc-btn {
     grid-area: 1 / 1;
-  }
-
-  .desktop-toc-btn {
     position: sticky;
-    top: calc(var(--header-h) + 16px);
+    top: var(--sidebar-top);
     z-index: 2;
     justify-self: end;
     margin-right: -12px;
@@ -656,14 +664,20 @@ a:hover {
 
   :root {
     --max-width: clamp(1240px, 96vw, 1840px);
+    --sidebar-width: min(26vw, 400px);
+    --sidebar-top: calc(var(--header-h) + 24px);
   }
 
   .footer-inner {
     max-width: calc(var(--max-width) - 40px);
   }
 
+  .layout:not(.no-sidebar):not(.toc-collapsed) + .footer .footer-inner {
+    padding-left: calc(var(--sidebar-width) + 24px);
+  }
+
   .layout {
-    grid-template-columns: min(26vw, 400px) minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     gap: 24px;
   }
 
