@@ -617,7 +617,7 @@ a:hover {
 
   .desktop-toc-btn {
     position: sticky;
-    top: calc(50vh - 19px);
+    top: calc(var(--header-h) + 16px);
     z-index: 2;
     justify-self: end;
     margin-right: -12px;
