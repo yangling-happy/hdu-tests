@@ -144,6 +144,7 @@ a:hover {
   display: none;
 }
 
+.topbar-start,
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -167,6 +168,7 @@ a:hover {
   text-decoration: none;
 }
 
+.desktop-toc-btn,
 .mobile-toc-btn {
   display: none;
 }
@@ -216,11 +218,13 @@ a:hover {
   align-items: start;
 }
 
-.layout.no-sidebar {
+.layout.no-sidebar,
+.layout.toc-collapsed {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.layout.no-sidebar .sidebar {
+.layout.no-sidebar .sidebar,
+.layout.toc-collapsed .sidebar {
   display: none;
 }
 
@@ -234,6 +238,16 @@ a:hover {
   overscroll-behavior: contain;
   padding-right: 12px;
   border-right: 1px solid var(--border);
+}
+
+.sidebar,
+.mobile-drawer {
+  scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar,
+.mobile-drawer::-webkit-scrollbar {
+  display: none;
 }
 
 .sidebar-title {
@@ -597,6 +611,19 @@ a:hover {
 }
 
 @media (min-width: 961px) {
+  .desktop-toc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .desktop-toc-btn:hover {
+    background: var(--surface);
+  }
+
   body:has(.layout:not(.no-sidebar)) {
     --max-width: clamp(1240px, 96vw, 1840px);
   }

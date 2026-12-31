@@ -46,6 +46,7 @@
   const $layout = document.querySelector(".layout");
   const $toc = document.getElementById("toc");
   const $tocMobile = document.getElementById("toc-mobile");
+  const $desktopTocBtn = document.getElementById("desktop-toc-btn");
   const $mobileTocBtn = document.getElementById("mobile-toc-btn");
   const $drawer = document.getElementById("mobile-drawer");
   const $backdrop = document.getElementById("drawer-backdrop");
@@ -78,6 +79,31 @@
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     localStorage.setItem("hdu-theme", next);
     applyTheme(next);
+  });
+
+  function setTocCollapsed(collapsed) {
+    $layout.classList.toggle("toc-collapsed", collapsed);
+    $desktopTocBtn.setAttribute("aria-expanded", String(!collapsed));
+    $desktopTocBtn.querySelector("span").textContent = collapsed ? "展开目录" : "收起目录";
+  }
+
+  setTocCollapsed(localStorage.getItem("hdu-toc-collapsed") === "true");
+  $desktopTocBtn.addEventListener("click", () => {
+    // Keep the current paragraph or table row in view when the text reflows.
+    const box = $content.getBoundingClientRect();
+    const y = window.innerHeight / 3;
+    const hit = document.elementFromPoint(box.left + box.width / 2, y);
+    const anchor = hit?.closest("tr, li, #content > *") ||
+      Array.from($content.children).find(el => el.getBoundingClientRect().bottom >= y);
+    const top = anchor?.getBoundingClientRect().top;
+    const collapsed = !$layout.classList.contains("toc-collapsed");
+    setTocCollapsed(collapsed);
+    if (anchor && box.top < 0) {
+      window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+    }
+    activeTocId = "";
+    updateActiveToc();
+    localStorage.setItem("hdu-toc-collapsed", String(collapsed));
   });
 
   function openDrawer() {
@@ -511,7 +537,7 @@
       a.classList.toggle("active", isAct);
       if (isAct && a.parentElement === $toc) activeDesktopLink = a;
     }
-    if (activeDesktopLink && $toc.parentElement) {
+    if (activeDesktopLink && $toc.offsetWidth) {
       const box = $toc.parentElement.getBoundingClientRect();
       const item = activeDesktopLink.getBoundingClientRect();
       if (item.top < box.top + 36 || item.bottom > box.bottom - 12) {
@@ -530,17 +556,16 @@
 
   function renderToc(headings) {
     const items = headings.filter((h) => h.text !== "快速导航" && h.text !== "快速目录");
+    $desktopTocBtn.hidden = $mobileTocBtn.hidden = !items.length;
     if (!items.length) {
       $layout.classList.add("no-sidebar");
       $toc.innerHTML = "";
       $tocMobile.innerHTML = "";
-      $mobileTocBtn.hidden = true;
       tocHeadingEls = [];
       activeTocId = "";
       return;
     }
     $layout.classList.remove("no-sidebar");
-    $mobileTocBtn.hidden = false;
     const html = items
       .map((h) => `<a href="#${h.id}" class="toc-h${h.level}" data-anchor="1">${escHtml(h.text)}</a>`)
       .join("");
@@ -728,12 +753,7 @@
 
   function renderReposView() {
     if (!catalogData) return;
-    $layout.classList.add("no-sidebar");
-    $toc.innerHTML = "";
-    $tocMobile.innerHTML = "";
-    $mobileTocBtn.hidden = true;
-    tocHeadingEls = [];
-    activeTocId = "";
+    renderToc([]);
     $repoControls.hidden = false;
 
     const repos = catalogData.repositories || [];

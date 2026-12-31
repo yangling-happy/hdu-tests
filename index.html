@@ -5,12 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>HDU 期末与复习资料传送门</title>
   <meta name="description" content="杭州电子科技大学（HDU）期末试卷、历年真题、计算机学院课程与 GitHub 开源复习资料导航">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-row">
-      <a class="brand" href="#exams">HDU 资料传送门</a>
+      <div class="topbar-start">
+        <a class="brand" href="#exams">HDU 资料传送门</a>
+        <button type="button" class="btn-text desktop-toc-btn" id="desktop-toc-btn" aria-controls="sidebar" aria-expanded="true" hidden>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="1.75" y="2.75" width="16.5" height="14.5" rx="2"/>
+            <path d="M7 3v14"/>
+          </svg>
+          <span>收起目录</span>
+        </button>
+      </div>
       <nav class="nav nav-desktop" id="nav-desktop" aria-label="主导航">
         <a href="#exams" data-tab="exams">期末试卷</a>
         <a href="#review" data-tab="review">精排资料</a>
@@ -106,6 +115,6 @@
     <div class="lightbox-cap" id="lightbox-cap"></div>
   </div>
 
-  <script src="assets/app.js?v=7"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>
