@@ -2,17 +2,17 @@
 
 配套精排讲义：[软件工程复习资料](../../se-guide.md) ｜ [在线阅读](https://yangling-happy.github.io/hdu-tests/#review-se-guide)
 
-## 课件 PPT
+## 课件 PPT（9 章）
 
 - [01章 软件工程学概述2.ppt](01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt)
 - [02章 可行性研究2.ppt](02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt)
+- [03章 需求分析3.ppt](03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt)
 - [04章 形式化说明技术2.ppt](04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt)
 - [05章 总体设计2.ppt](05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt)
 - [06章 详细设计3.ppt](06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt)
 - [07章 实现2.ppt](07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt)
 - [08章 维护2.ppt](08%E7%AB%A0%20%E7%BB%B4%E6%8A%A42.ppt)
 - [13章 软件项目管理.pptx](13%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.pptx)
-- `03章 需求分析3.ppt`（待 GitHub 确认误报后补推，全部考点与例题已整合进精排讲义第 3 章）
 
 ## 章节思维导图（9 张）
 
