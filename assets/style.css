@@ -587,6 +587,25 @@ a:hover {
 }
 
 @media (min-width: 961px) {
+  body:has(.layout:not(.no-sidebar)) {
+    --max-width: 1240px;
+  }
+
+  .layout {
+    grid-template-columns: min(26vw, 328px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .sidebar .toc a {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .sidebar .toc-h2 {
+    color: var(--text);
+    font-weight: 600;
+  }
+
   .desktop-hide-toc {
     display: none;
   }
