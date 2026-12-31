@@ -1,6 +1,6 @@
 # 编译原理复习资料
 
-[返回目录](index.md) ｜ [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx)
+[返回目录](index.md) ｜ [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx) · [CZQ 复习 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0CZQ.pptx) · [9 张思维导图](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE) · [作业答案](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB) · [大纲与教材](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%BA%90)
 
 ---
 
