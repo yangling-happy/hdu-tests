@@ -1,31 +1,25 @@
-# 期末精排复习资料与历年真题（在线版 & DOCX 下载）
+# 精排复习资料与真题
 
-基于本仓库收录的杭电历年原卷、图片扫描卷与高星笔记整理，提供**网页在线直读（Markdown）**与**黑白应试打印版（DOCX）**双版本。图片与扫描原卷均已完成文字转录与黑白高清配图重绘，真题卷答案统一置于末尾对照。
-
-返回：[总传送门](../../README.md) ｜ [期末试卷索引](../exams.md) ｜ [计算机学院](../cs.md)
+返回：[总传送门](../../README.md) ｜ [期末试卷](../exams.md) ｜ [计算机学院](../cs.md)
 
 ---
 
-## 零基础应试复习讲义（含例题与黑白图解）
+## 复习讲义
 
-| 科目 | 说明 | 在线阅读 | Word 下载 |
-| --- | --- | :---: | :---: |
-| **操作系统 0 基础复习资料** | 2025 版最新大纲 + 6 章原版课件考点全覆盖 + 真题与 PPT 核心例题（含 4 处原 PPT 勘误）+ 12 张黑白图 | [在线阅读](os-guide.md) | [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
-| **软件工程 0 基础复习资料** | 9 章考点 + DFD / PAD / 等价类 / 白盒 / UML / PERT + 15 道例题 + 16 张图 | [在线阅读](se-guide.md) | [下载 DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
-| **编译原理 0 基础复习资料** | 9 章高频考点（对照王荣波期末复习 PPT）+ 自动机/LL(1)/SLR(1)/SDD/回填/活动记录/流图全套例题 + 35 条英汉名词 + 11 张黑白图 | [在线阅读](compiler-guide.md) | [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
+| 科目 | 内容 | 在线 | 下载 |
+| :--- | :--- | :---: | :---: |
+| **操作系统** | 2025 大纲 + 6 章课件考点与例题 | [阅读](os-guide.md) | [DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
+| **软件工程** | 9 章考点、建模与测试例题 | [阅读](se-guide.md) | [DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
+| **编译原理** | 9 章考点、大题例题与英汉名词 | [阅读](compiler-guide.md) | [DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) |
 
-## 历年真题卷合集（试题在前，答案置末对照）
+## 历年真题（答案在末尾）
 
-| 科目 | 收录范围 | 在线阅读 | Word 下载 |
-| --- | --- | :---: | :---: |
-| **操作系统历年真题卷合集** | 2017–2025 共 13 套真题（含拍照卷与乱码 PDF 视觉转录）+ 28 张原卷图 | [在线阅读](os-exams.md) | [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
-| **软件工程历年真题卷合集** | 2016 真题扫描卷 + 矢量 PDF 模拟卷 + 专项练习卷（共 3 套）+ 14 张图 | [在线阅读](se-exams.md) | [下载 DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
-| **编译原理历年真题卷合集** | 2016/2018 拍照卷 + 期末卷 1–4 + 官方样卷 1–3（共 9 套）+ 24 张图与语法树 | [在线阅读](compiler-exams.md) | [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
+| 科目 | 范围 | 在线 | 下载 |
+| :--- | :--- | :---: | :---: |
+| **操作系统** | 2017–2025，共 13 套 | [阅读](os-exams.md) | [DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
+| **软件工程** | 2016 真题 + 模拟卷 + 练习卷，共 3 套 | [阅读](se-exams.md) | [DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
+| **编译原理** | 2016/2018 真题 + 期末卷 1–4 + 样卷 1–3，共 9 套 | [阅读](compiler-exams.md) | [DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E5%8E%86%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%8D%B7%E5%90%88%E9%9B%86.docx) |
 
 ---
 
-## 使用说明
-
-- **在线阅读**：支持左侧章节/试卷目录快速跳转、页内关键词定位检索、点击图片放大查看与深浅色模式切换。
-- **Word 打印版（DOCX）**：统一黑白高对比排版（中文黑体 + 英文 Times New Roman），无多余分页留白，适合双面打印或平板批注。
-- **原版课件传送门（备用对照）**：[操作系统 6 章原版 PPT（HDU_Comm）](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) ｜ [编译原理期末复习 PPT（王荣波）](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)（核心考点与重点例题均已融入精排讲义，直接看精排资料即可完整复习）。
+原版课件：[操作系统 PPT](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) ｜ [编译原理复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx)
