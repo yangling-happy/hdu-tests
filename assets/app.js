@@ -40,6 +40,7 @@
   let activeHitIdx = -1;
   let tocHeadingEls = [];
   let activeTocId = "";
+  let tocJump = null;
   let scrollSpyRaf = 0;
 
   const $navLinks = document.querySelectorAll(".nav a[data-tab]");
@@ -90,6 +91,7 @@
 
   setTocCollapsed(localStorage.getItem("hdu-toc-collapsed") === "true");
   $desktopTocBtn.addEventListener("click", () => {
+    const destination = tocJump?.y === window.scrollY ? tocJump.heading : null;
     // Keep the current paragraph or table row in view when the text reflows.
     const box = $content.getBoundingClientRect();
     const y = window.innerHeight / 3;
@@ -99,11 +101,15 @@
     const top = anchor?.getBoundingClientRect().top;
     const collapsed = !$layout.classList.contains("toc-collapsed");
     setTocCollapsed(collapsed);
-    if (anchor && box.top < 0) {
-      window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
-    }
     activeTocId = "";
-    updateActiveToc();
+    if (destination) {
+      jumpToHeading(destination);
+    } else {
+      if (anchor && box.top < 0) {
+        window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
+      }
+      updateActiveToc();
+    }
     localStorage.setItem("hdu-toc-collapsed", String(collapsed));
   });
 
@@ -167,6 +173,16 @@
       }
     }
     return stack.join("/");
+  }
+
+  // Keep slide citations and image references in the article only.
+  function headingLabel(text) {
+    return text
+      .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+      .replace(/，?\[[^\]]+\]\([^)]+\.pptx?(?:[?#][^)]*)?\)/gi, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/（\s*）/g, "")
+      .trim();
   }
 
   function slugify(title) {
@@ -358,11 +374,12 @@
       if (hm) {
         const level = hm[1].length;
         const text = hm[2].trim();
-        const baseSlug = slugify(text);
+        const label = headingLabel(text);
+        const baseSlug = slugify(label);
         slugCounts[baseSlug] = (slugCounts[baseSlug] || 0) + 1;
         const id = slugCounts[baseSlug] === 1 ? baseSlug : `${baseSlug}-${slugCounts[baseSlug]}`;
-        if (level === 2 || level === 3) {
-          headings.push({ level, text: text.replace(/[`*]/g, ""), id });
+        if (label && (level === 2 || level === 3)) {
+          headings.push({ level, text: label.replace(/[`*]/g, ""), id });
         }
         html.push(`<h${level} id="${id}">${renderInline(text, baseDir)}</h${level}>`);
         i++;
@@ -517,16 +534,35 @@
     return { html: html.join("\n"), headings };
   }
 
+  function jumpToHeading(heading) {
+    heading.scrollIntoView({ behavior: "instant", block: "start" });
+    // Several headings can share the same scroll position near the page end.
+    tocJump = { heading, y: window.scrollY };
+    updateActiveToc();
+  }
+
+  // A lazy image above the destination can move it after navigation.
+  // Never pull the reader back once they have scrolled away.
+  $content.addEventListener("load", (event) => {
+    if (event.target.tagName !== "IMG" || !tocJump || window.scrollY !== tocJump.y) return;
+    if (event.target.compareDocumentPosition(tocJump.heading) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      jumpToHeading(tocJump.heading);
+    }
+  }, true);
+
   function updateActiveToc() {
     scrollSpyRaf = 0;
     if (!tocHeadingEls.length) return;
-    const offset = 96;
-    let curId = tocHeadingEls[0].id;
-    for (const el of tocHeadingEls) {
-      if (el.getBoundingClientRect().top <= offset) {
+    if (tocJump && window.scrollY !== tocJump.y) tocJump = null;
+    const root = document.documentElement;
+    const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+    const atEnd = window.scrollY > 0 && window.scrollY + root.clientHeight >= root.scrollHeight - 1;
+    let curId = tocJump?.heading.id;
+    if (!curId) {
+      for (const el of tocHeadingEls) {
+        if (!el.getClientRects().length) continue;
+        if (!atEnd && curId && el.getBoundingClientRect().top > offset) break;
         curId = el.id;
-      } else {
-        break;
       }
     }
     if (curId === activeTocId) return;
@@ -536,14 +572,16 @@
     for (const a of links) {
       const isAct = a.getAttribute("href") === `#${curId}`;
       a.classList.toggle("active", isAct);
+      if (isAct) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
       if (isAct && a.parentElement === $toc) activeDesktopLink = a;
     }
     if (activeDesktopLink && $toc.offsetWidth) {
-      const box = $toc.parentElement.getBoundingClientRect();
+      const sidebar = $toc.parentElement;
+      const box = sidebar.getBoundingClientRect();
       const item = activeDesktopLink.getBoundingClientRect();
-      if (item.top < box.top + 36 || item.bottom > box.bottom - 12) {
-        activeDesktopLink.scrollIntoView({ block: "nearest" });
-      }
+      if (item.top < box.top) sidebar.scrollTop += item.top - box.top;
+      else if (item.bottom > box.bottom) sidebar.scrollTop += item.bottom - box.bottom;
     }
   }
 
@@ -556,6 +594,7 @@
   }
 
   function renderToc(headings) {
+    tocJump = null;
     const items = headings.filter((h) => h.text !== "快速导航" && h.text !== "快速目录");
     $desktopTocBtn.hidden = $mobileTocBtn.hidden = !items.length;
     if (!items.length) {
@@ -577,6 +616,7 @@
 
   function focusSearchHit(idx) {
     if (!searchHits.length) return;
+    tocJump = null;
     if (activeHitIdx >= 0 && searchHits[activeHitIdx]) {
       searchHits[activeHitIdx].classList.remove("active-hit");
     }
@@ -590,13 +630,12 @@
   function applyReadingSearch(query) {
     const q = query.trim();
     $clearBtn.hidden = !q;
+    // Keep the headings tracked by the TOC and the loaded figures in place.
+    const parents = new Set(searchHits.map(mark => mark.parentNode));
+    for (const mark of searchHits) mark.replaceWith(mark.textContent);
+    for (const parent of parents) parent.normalize();
     searchHits = [];
     activeHitIdx = -1;
-
-    // Restore clean HTML from cache before highlighting
-    if (cache[currentTab]) {
-      $content.innerHTML = cache[currentTab].html;
-    }
 
     if (!q) {
       $matchCount.textContent = "";
@@ -842,6 +881,8 @@
 
   async function loadTab(tabKey) {
     if (!TABS[tabKey]) tabKey = "exams";
+    clearTimeout(searchTimer);
+    tocJump = null;
     currentTab = tabKey;
     closeDrawer();
     closeLightbox();
@@ -910,7 +951,7 @@
           nxt = nxt.nextElementSibling;
         }
       }
-      window.scrollTo({ top: 0 });
+      window.scrollTo({ top: 0, behavior: "instant" });
     } catch (err) {
       $content.innerHTML = `<p class="empty-state">加载失败：${escHtml(String(err))}</p>`;
     }
@@ -926,6 +967,8 @@
       searchTimer = setTimeout(() => applyReadingSearch($input.value), 160);
     } else {
       applyMarkdownFilter($input.value);
+      const headings = cache[currentTab]?.headings || [];
+      renderToc(headings.filter(h => document.getElementById(h.id)?.getClientRects().length));
     }
   });
 
@@ -940,6 +983,7 @@
   $searchNext.addEventListener("click", () => focusSearchHit(activeHitIdx + 1));
 
   $clearBtn.addEventListener("click", () => {
+    clearTimeout(searchTimer);
     $input.value = "";
     const spec = TABS[currentTab] || {};
     if (spec.reading) {
@@ -996,8 +1040,10 @@
       const targetEl = document.getElementById(targetId);
       if (targetEl) {
         e.preventDefault();
+        clearTimeout(searchTimer);
         closeDrawer();
-        targetEl.scrollIntoView({ behavior: "smooth" });
+        if (tocHeadingEls.includes(targetEl)) jumpToHeading(targetEl);
+        else targetEl.scrollIntoView({ behavior: "instant" });
       }
     }
   });
@@ -1011,6 +1057,11 @@
     },
     { passive: true }
   );
+  window.addEventListener("resize", () => {
+    tocJump = null;
+    activeTocId = "";
+    updateActiveToc();
+  });
 
   window.addEventListener("hashchange", () => {
     const h = location.hash.replace(/^#/, "");

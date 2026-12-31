@@ -273,7 +273,6 @@ a:hover {
 }
 
 .toc a:hover {
-  background: var(--surface);
   color: var(--text);
   text-decoration: none;
 }
