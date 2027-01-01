@@ -51,7 +51,7 @@
 | **虚拟（Virtual）** | 将一个物理实体映射为若干逻辑对应物 | 两类技术：**时分复用**（虚拟处理机）和**空分复用**（虚拟内存、SPOOLing 虚拟设备） |
 | **异步（Asynchronism）** | 多道环境下，进程推进速度不可预知（走走停停） | 又称不确定性；相同运行环境下，OS 必须保证**结果可再现** |
 
-> **简答真题要点：“虚拟”特征的三个典型应用（2024–2025 综合题 1，6 分）**
+> [!TIP] 简答真题要点：“虚拟”特征的三个典型应用（2024–2025 综合题 1，6 分）
 > 答题需点明“物理实体 → 逻辑对应物”及复用技术，任写 3 项即可：
 > 1. **虚拟处理机（多道/分时技术）**：利用时分复用在单核物理 CPU 上快速轮转切换，使每个进程认为自己独占一台逻辑 CPU。
 > 2. **虚拟存储器（请求分页/分段）**：结合主存与磁盘外存，逻辑上扩充主存容量，使进程拥有大于物理内存的独立地址空间。
@@ -88,7 +88,7 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
   3. 算术运算、压栈弹栈、普通函数调用。
 - **运行状态归属**：**命令解释程序（Shell，如 bash）**运行在**用户态**；缺页处理程序、进程调度程序、时钟中断处理程序运行在**内核态**。
 
-#### 2. 中断、异常、IDT 门与系统时钟（第 2 章 PPT 精要）
+#### 2. 中断、异常、IDT 门与系统时钟（[第 2 章 PPT 精要](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）
 
 中断是 CPU 从用户态切入内核态的唯一途径，按来源与是否自愿分为两类：
 - **外中断（狭义中断，异步、强迫性）**：来自 CPU 外部硬件信号，分**可屏蔽中断**（所有 I/O 设备、时钟，可通过关中断 `IF=0` 屏蔽）与**不可屏蔽中断 NMI**（掉电、硬件奇偶校验错误，不可屏蔽）。
@@ -106,7 +106,7 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
 - **中断处理 4 步流程**：① 关中断并保护现场（硬件自动压入 `PC` 和 `PSW`，再存通用寄存器）→ ② 查中断向量表转入中断服务程序（属**操作系统程序**，内核态）→ ③ 执行服务程序 → ④ 恢复现场并返回（**`ret` 仅弹 `CS:EIP`，`iret` 弹出 `CS:EIP` 与 `EFLAGS`**，跨特权级还恢复 `SS:ESP`）。
 - **Linux 中断上下文抢占与嵌套（[第 2 章 PPT P63](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）**：中断借用被中断进程的内核栈，**绝不能睡眠/阻塞（不可调用 `schedule()`），绝不会被任何进程抢占**；但开 `IF` 后可被其他中断抢占实现**中断嵌套**。
 
-> **易错辨析：中断 vs 子程序调用 & [第 1 章 PPT P91](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) 勘误**
+> [!WARNING] 易错辨析：中断 vs 子程序调用 & [第 1 章 PPT P91](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) 勘误
 > 1. 二者都保存返回地址 `PC`，但**中断处理必须保存 `PSW`，普通子程序调用不保存 `PSW`**（2024–2025 Q25）。
 > 2. **原 PPT 勘误避坑**：用户程序在目态下执行**特权指令**属于非法操作，触发**程序性中断（内中断/故障）**，而非访管中断（仅执行合法访管指令才触发访管中断；原课件[第 1 章 PPT P91](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) 答案误印为 D，应为 B）。
 
@@ -135,7 +135,7 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
 
 ### 1.6 第1章经典例题
 
-> **例题 1.1：多道批处理双作业最短完成时间与 CPU 利用率（2024–2025 真题同款）**
+> [!EXAMPLE] 例题 1.1：多道批处理双作业最短完成时间与 CPU 利用率（2024–2025 真题同款）
 > 多道批处理系统中仅有作业 P1 和 P2，P2 比 P1 晚 5ms 到达，操作序列如下（I/O 设备互不冲突，忽略切换开销）：
 > - P1：计算 60ms → I/O 80ms → 计算 20ms
 > - P2：计算 120ms → I/O 40ms → 计算 40ms
@@ -172,7 +172,7 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
 - **校验**：若 t=140ms 改让 P1 先跑 20ms（140～160），P2 160～200 算完后 200～240 做 I/O 时 CPU 空等 40ms，最终 280ms 完工 > 260ms。
 - **结论**：多道最短完成时间为 **260ms**，CPU 利用率 = `240 ÷ 260 ≈ 92.3%`。
 
-> **例题 1.2：系统调用、运行态与特权指令辨析（2023–2025 真题）**
+> [!EXAMPLE] 例题 1.2：系统调用、运行态与特权指令辨析（2023–2025 真题）
 > （1）系统调用执行完毕后，CPU 运行状态如何变化？
 > （2）运行在用户态的程序是：A. 命令解释程序  B. 缺页处理程序  C. 进程调度程序  D. 时钟中断处理程序
 > （3）非特权指令是：A. 启动 I/O  B. 设置中断屏蔽  C. 传送 PSW  D. 访管指令
@@ -184,7 +184,7 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
 - （3）**D**（访管指令供用户态陷入内核；A、B、C 直接控制硬件或状态字，为特权指令）。
 - （4）**操作系统程序**。
 
-> **例题 1.3：`fork()` 并发进程输出分析（2023–2025 连续考题）**
+> [!EXAMPLE] 例题 1.3：`fork()` 并发进程输出分析（2023–2025 连续考题）
 > 在 Linux 下运行以下 C 程序，可能出现的输出是：`Ⅰ. abcc  Ⅱ. bcac  Ⅲ. bacc  Ⅳ. acbc  Ⅴ. cabc  Ⅵ. abc`
 
 ```c
@@ -209,7 +209,7 @@ int main() {
    - `Ⅳ. acbc`：子 `a` → 子 `c` → 父 `b` → 父 `c`（合法）
 4. **结论**：可能出现的是 **`Ⅰ、Ⅱ、Ⅲ、Ⅳ`**。
 
-> **例题 1.4：PPT 高频补充——双外设并发轨迹、Cache 平均访存与 `fork/vfork/exec` 变体**
+> [!EXAMPLE] 例题 1.4：PPT 高频补充——双外设并发轨迹、Cache 平均访存与 `fork/vfork/exec` 变体
 > **（A）多道双外设并发等待（[第 1 章 PPT P32](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx)）**：1 台输入机、1 台打印机。A、B 同时进入（A 先运行）：A 轨迹为计算 50ms → 打印 100ms → 计算 50ms → 打印 100ms；B 轨迹为计算 50ms → 输入 80ms → 计算 100ms。求顺序与并发总耗时及各等待时段。
 > **（B）Cache-主存 EAT（[第 2 章 PPT P22](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) / [第 4 章 PPT P12](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**：Cache 访问周期 `Tc = 20ns`，主存 `Tm = 100μs`，不命中再访存，命中率 `95%`，求有效访存时间及提速倍数。
 > **（C）`fork()` / `vfork()` / `execlp()` 变体（[第 3 章 PPT P53、P55–58、P64](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：
@@ -245,6 +245,22 @@ printf("%d ", i);
   - ③ 无 `else` 时子打 `5` 后继续执行 `i += 5` 打 `10`，父打 `7`，共 3 种成功序列：`5, 10, 7`、`7, 5, 10`、`5, 7, 10`（加失败共 4 种）；加 `else` 后子只打 `5`、父只打 `7`，成功序列仅 `5, 7` 或 `7, 5`；
   - ④ `execlp` 成功后**彻底替换子进程映像且不再返回**，故 `b` 及子进程的 `c` 均不执行，仅输出父进程的 `c` 与子进程的 `a → d`（两者可穿插，但 `a` 必在 `d` 前）。
 
+> [!EXAMPLE] 例题 1.5：PPT 章节精选补充——引论概念、二级存储 EAT、局部性与中断抢占（[第 1 章 PPT P42、P91–92](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx)；[第 2 章 PPT P22、P47–49、P63](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）
+> **（A）引论课堂题（[第 1 章 PPT P42、P91–92](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx)）**：
+> 1. 多道程序设计中 CPU：（ ）A. 仅被一进程占用 B. 多进程同时占用 C. 多进程交替占用 D. OS 与另一进程同时占用；
+> 2. 填空：多用户交互为______；集中提交多作业批量处理为______；及时处理过程控制数据并响应为______；
+> 3. 判断：① 批处理作业必含作业控制信息；② 分时系统不一定有人机交互；③ 分时技术使用户独占硬件资源；④ 实时与分时响应时间差不多；
+> 4. 用户程序向显示器输出字符应使用 OS 提供的（ ）接口（A. 系统调用 B. 键盘命令 C. 原语 D. 子程序调用）；用户态执行特权指令引发（ ）。
+> **（B）二级存储有效存取时间（[第 2 章 PPT P22](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）**：一级含 1000 字、存取 `0.01μs`，二级含 100000 字、存取 `0.1μs`；不命中时先传至一级再由 CPU 读一级。若一级命中率 `95%`，求平均存取时间。
+> **（C）循环局部性分析（[第 2 章 PPT P47–49](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）**：对比 ① 一维向量求和 `sum += v[i]`、② 二维数组按行（步长 `1`）遍历、③ 按列（步长 `N`）遍历的数据引用局部性，并总结 3 条结论。
+> **（D）中断与进程抢占（[第 2 章 PPT P63](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx)）**：设中断 `A, B` 与进程 `C, D`，当 `C` 运行时发生中断 `A`，分析 `A, B, C, D` 之间的抢占与栈使用关系。
+
+**解答**：
+- **（A）**：1. **C**；2. **分时系统、批处理系统、实时系统**；3. **① ✓、② ✗、③ ✗（仅逻辑独占，物理共享）、④ ✗（实时截止时间更严苛）**；4. **A（系统调用）**；目态执行特权指令触发**程序性中断（内中断/故障）**（非访管中断）。
+- **（B）**：`EAT = 0.95 × 0.01 + 0.05 × (0.01 + 0.1) = 0.0095 + 0.0055 =` **`0.015μs`**（非常接近一级速度 `0.01μs`）。
+- **（C）**：① `sum` 反复引用→**良好时间局部性**、无空间局部性；`v[i]` 顺序读取→**良好空间局部性**、差时间局部性，整体良好；② 步长 `1` 行遍历空间局部性极好；③ 步长 `N` 列遍历空间局部性差。**3 条规律**：重复引用同变量→好时间局部性；步长 `k` 越小→空间局部性越好；循环体小且迭代多→取指令的双局部性好。
+- **（D）**：① `A` 抢占 `C` 并**借用 `C` 的内核栈**运行；② `A` **绝不会被进程 `C` 或 `D` 抢占**，且中断上下文**严禁睡眠/调用 `schedule()`**（否则连累 `C` 被阻塞并污染内核栈）；③ 若中断处理期间打开中断标志 `IF`，则 `A` 可被另一中断 `B` 抢占实现**中断嵌套**。
+
 ---
 
 ## 第2章 进程管理：进程、线程、同步互斥与调度
@@ -279,7 +295,7 @@ printf("%d ", i);
 
 ![进程五状态转换图](images/os_guide_bw/03_process_5states.png)
 
-> **易错辨析：状态转换与原语**
+> [!WARNING] 易错辨析：状态转换与原语
 > - **运行 → 就绪（被动）**：时间片用完、被高优先级进程抢占、主动让出 CPU（`yield`，2023–2024 Q17）。
 > - **运行 → 阻塞（主动）**：请求 I/O（如 `scanf()`）、申请资源失败、信号量 `wait()` 阻塞、缺页中断等待磁盘读页。
 > - **阻塞 → 就绪（被动）**：I/O 完成、其他进程 `signal()` 唤醒。
@@ -298,7 +314,7 @@ printf("%d ", i);
 
 ![进程虚拟地址空间布局图](images/os_guide_bw/04_memory_layout.png)
 
-> **随堂例题：变量与函数在进程地址空间中的归属（杭电复习课真题）**
+> [!EXAMPLE] 随堂例题：变量与函数在进程地址空间中的归属（杭电复习课真题）
 > 已知 C 代码：全局变量 `char *ptr;`；`main()` 内定义局部变量 `int length;`；依次调用 `scanf("%d", &length);`、`ptr = malloc(length);`、`printf(...)`。
 > 问：（1）PCB 位于何区？执行 `scanf()` 时进程处于什么状态？（2）`main()`、全局指针 `ptr`、局部变量 `length`、`malloc()` 函数代码及 `malloc()` 返回的内存块各在何区？（3）哪些函数会调用 I/O 驱动程序？
 
@@ -306,6 +322,12 @@ printf("%d ", i);
 - （1）PCB 位于**操作系统内核区**；执行 `scanf()` 等待键盘输入时由运行态转入**阻塞态**。
 - （2）`main()` 位于**只读代码段**；全局指针 `ptr` 位于**读/写数据段**；局部变量 `length` 位于**用户栈**；`malloc()` 库函数代码位于**共享库存储映射区**；`malloc()` 分配的内存位于**运行时堆区**。
 - （3）`scanf()` 和 `printf()` 访问键盘/屏幕，经系统调用进入内核调用 **I/O 驱动程序**。
+
+> [!TIP] PPT 课堂讨论：并发前驱、与时间有关的错误与进程状态变迁（[第 3 章 PPT P7–10、P24](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）
+> 1. **并发前驱判定（[第 3 章 PPT P7](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：`S1: A=5-X; S2: B=A*X; S3: C=4*X; S4: D=B+C; S5: E=D+3`。依赖链为 `S1→S2→S4→S5` 与 `S3→S4`，故仅 **`S3` 可与 `S1` 或 `S2` 并发**，其余均须顺序执行。
+> 2. **与时间有关的错误（[第 3 章 PPT P8](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：共享变量初值 `n = 10`，三语句 ① `n = n + 1`、② `print(n)`、③ `n = 0`。已知 ①②③ 印 `11` 终 `0`、②③① 印 `10` 终 `1`；若按 **②①③** 执行，则**打印 `10`，最终 `n = 0`**。
+> 3. **双程序交错求值（[第 3 章 PPT P9–10](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：程序 A 顺序执行 `(1) x=1; (2) y=0; (3) if(x>=1) y=y+1; (4) z=y;`，程序 B 顺序执行 `(a) x=0; (b) t=0; (c) if(x<1) t=t+2; (d) u=t;`。并发交错后 `(x, y, u)` 共 **4 种可能结果**：① 先 A 后 B `(1)-(4)-(a)-(d)` → **`(0, 1, 2)`**；② 先 B 后 A `(a)-(d)-(1)-(4)` → **`(1, 1, 2)`**；③ 交错 `(1)(a)(2)-(4)(b)-(d)` → **`(0, 0, 2)`**；④ 交错 `(a)(1)-(4)(b)-(d)` → **`(1, 1, 0)`**。
+> 4. **状态变迁联动（[第 3 章 PPT P24](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：三态图中变迁 `1`（运行→阻塞）、`2`（运行→就绪）、`3`（就绪→运行）、`4`（阻塞→就绪）。① 变迁 `1` **会**引起变迁 `3`，条件是**就绪队列非空**；② 变迁 `4` **可能**引起变迁 `3`，条件是**当前 CPU 空闲**，或采用**抢占式调度且被唤醒进程优先级更高**。
 
 ### 2.2 线程与管程
 
@@ -334,7 +356,7 @@ printf("%d ", i);
 
 #### 3. 管程（Monitor）与生产-消费实现
 
-> **概念要点（2023–2024 Q23 英文原题考点）**
+> [!NOTE] 概念要点（2023–2024 Q23 英文原题考点）
 > 原题描述：“*A high-level abstraction that provides a convenient and effective mechanism for process synchronization. Only one process may be active within it at a time.*”——对应 **管程（Monitor）**。
 > - **组成（4 部分）**：管程名、局部共享数据结构、操作该数据的一组过程、初始化代码。
 > - **特点**：外部只能通过管程过程访问共享数据；任意时刻**仅允许一个进程**在管程内活跃（由编译器保证互斥）；内部用**条件变量**的 `C.wait()` / `C.signal()` 阻塞与唤醒（执行 `C.signal()` 唤醒等待进程后如何保持管程仅 1 个活跃进程有 3 种策略：Hoare 让发信号者等待、Hansen 规定 `signal` 为过程末条语句、Mesa 折中让被唤醒者重排队）。
@@ -372,7 +394,7 @@ monitor PC {
 3. **有限等待**：等待进程须在有限时间内进入，防止饥饿。
 4. **让权等待**：无法进入时须主动释放 CPU 进入阻塞态，避免原地忙等。
 
-> **易错辨析：忙等 vs 让权等待、软硬件互斥演进与 Linux 同步机制**
+> [!WARNING] 易错辨析：忙等 vs 让权等待、软硬件互斥演进与 Linux 同步机制
 > - **存在忙等（不满足让权等待）**：关中断、硬件指令（`TSL` 测试并置位 / `Swap` 交换两字）、软件互斥（严格轮转违背空闲让进 → 先查后置违背忙则等待 → 先置后查死锁 → **Peterson 算法**与 **面包店算法**）、自旋锁（Spinlock，2024–2025 Q4）、**整型信号量**。
 > - **满足让权等待**：**记录型信号量**（2021–2022 Q8）、**AND 型/信号量集 `Swait(S1, t1, d1, ...)`**（一次原子申请全部所需资源防死锁；`Swait(S, 1, 0)` 作可控开关，`Swait(S, d, d)` 一次申 `d` 个）。
 > - **Linux 同步机制分类（2025 大纲 & PPT 3.4.5）**：
@@ -404,7 +426,7 @@ void signal(semaphore *S) {      // V(S)：释放资源
 }
 ```
 
-> **核心公式：`S.value` 物理意义与速算**
+> [!IMPORTANT] 核心公式：`S.value` 物理意义与速算
 > - `S.value > 0`：剩余可用资源数为 `S.value`，等待队列为空。
 > - `S.value == 0`：资源恰好分完，无等待进程。
 > - `S.value < 0`：资源耗尽，**`|S.value|` 等于当前阻塞等待该资源的进程数**。
@@ -425,7 +447,7 @@ void signal(semaphore *S) {      // V(S)：释放资源
 
 ### 2.5 经典同步问题与杭电真题
 
-> **例题 2.1：生产者-消费者问题（有限多缓冲容量 K）**
+> [!EXAMPLE] 例题 2.1：生产者-消费者问题（有限多缓冲容量 K）
 > 多生产者与多消费者共享容量为 `K` 的环形缓冲区，缓冲区互斥访问，满时生产者等、空时消费者等。用记录型信号量编写伪代码。（注：2024–2025 Q2 考查 7 生产者、6 消费者共享容量 5 的缓冲区，**互斥信号量 `mutex` 初值为 `1`**，空位信号量 `empty` 初值为 `5`。）
 
 **分析**：互斥锁 `mutex = 1`；空位数 `empty = K`；产品数 `full = 0`（无阻塞时 `empty + full = K`）。先同步 P 后互斥 P。
@@ -458,10 +480,10 @@ void Consumer() {
 }
 ```
 
-> **易错辨析：互换 `wait(empty)` 与 `wait(mutex)` 导致死锁**
+> [!WARNING] 易错辨析：互换 `wait(empty)` 与 `wait(mutex)` 导致死锁
 > 当缓冲区满（`empty = 0`）时，生产者先 `wait(mutex)` 成功拿锁，再 `wait(empty)` 阻塞且不释放 `mutex`；消费者取数据前执行 `wait(mutex)` 也被阻塞，形成循环等待死锁。
 
-> **例题 2.2：读者-写者与限流成绩查询（2024–2025 真题，12 分）**
+> [!EXAMPLE] 例题 2.2：读者-写者与限流成绩查询（2024–2025 真题，12 分）
 > 成绩管理系统中，教师向“成绩表”登记成绩（写者），学生查询成绩（读者）。要求：
 > 1. 教师写时，其他教师和学生均不能访问（写-写、写-读互斥）；
 > 2. 允许多个学生同时查询（读-读并发），但**同时查询人数上限为 1000**，满员时后续学生等待。
@@ -508,12 +530,12 @@ void Student() {             // 读者：查询成绩
 }
 ```
 
-> **延伸考点：写者饥饿、读写公平与狒狒过绳索（2023–2024 真题）**
+> [!TIP] 延伸考点：写者饥饿、读写公平与狒狒过绳索（2023–2024 真题）
 > - **写者饥饿**：上述为“读者优先”，若学生持续进入使 `read_count` 始终 `> 0`，教师将无限期等待。
 > - **读写公平改进**：增加排队信号量 `semaphore w = 1`。在 `Teacher` 的 `wait(rw)` 前后、以及 `Student` 进入计数器修改区（`wait(count_mutex)` 到 `signal(count_mutex)`）外层均加 `wait(w)` / `signal(w)`（学生更新 `read_count++` 后立即 `signal(w)`）。教师请求 `w` 后即可截断新学生进入，待在查学生退出即刻写入。
 > - **2023–2024 真题“峡谷狒狒过绳索”**：向东多只可并发、向西多只可并发、东西互斥，即**双侧对称读者-写者**：东行用 `east_count` + `mutex_e`，西行用 `west_count` + `mutex_w`，共享 `rope = 1`（各自首只 `wait(rope)`、末只 `signal(rope)`），另加 `fair = 1` 防饥饿。
 
-> **例题 2.3：甲乙丙合作种树（杭电复习课经典题）**
+> [!EXAMPLE] 例题 2.3：甲乙丙合作种树（杭电复习课经典题）
 > 甲挖坑，乙放树苗并填土，丙浇水。共有 **1 把铁锹** 和 **1 个水桶**。规则：
 > 1. 已挖未填的空树坑 `< 3` 时甲才可继续挖坑；
 > 2. 挖坑和填土均需铁锹，浇水需水桶。
@@ -559,11 +581,11 @@ void Bing() {           // 丙：浇水（水桶无竞争，无需信号量）
 }
 ```
 
-> **延伸考点：双信箱辩论（2021–2022 真题）**
+> [!TIP] 延伸考点：双信箱辩论（2021–2022 真题）
 > A、B 两人用各自信箱辩论，A 信箱容量 `M`（初有 `x` 封信），B 信箱容量 `N`（初有 `y` 封信）；每人从自己信箱取一封信回答后再向对方信箱放一封新信。
 > **解法（两对对称生产者-消费者）**：设 `Full_A = x, Empty_A = M - x, mutex_A = 1`；`Full_B = y, Empty_B = N - y, mutex_B = 1`。进程 A 执行 `P(Full_A) → P(mutex_A) → 取信 → V(mutex_A) → V(Empty_A) → 回答 → P(Empty_B) → P(mutex_B) → 放信 → V(mutex_B) → V(Full_B)`，进程 B 对称。
 
-> **例题 2.4（PPT 五大经典 PV 必背模板，[第 3 章 PPT P102–141](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**
+> [!EXAMPLE] 例题 2.4（PPT 五大经典 PV 必背模板，[第 3 章 PPT P102–141](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）
 > 2025 大纲与第 3 章课件重点同步题，考试极易直接改编：
 > - **1. 民航售票互斥防死锁坑（P102–104）**：多分支临界区（如 `if (R >= 1) {...} else {...}`）**必须在 `if` 和 `else` 两条出口都写 `V(mutex)`**，漏写 `else` 的释放将在售罄后令后续全部进程永久阻塞。
 > - **2. 前驱图转 PV 与司机-售票员（P110–112）**：前驱图每条有向边设初值 `0` 的信号量，起点末尾 `V`、终点开头 `P`（如 `S6` 有三条入边 `e, f, g` 则开头写 `P(e); P(f); P(g);`）。司机-售票员设 `drive = 0, cond = 0`：司机 `P(drive) → 启动/行车/停车 → V(cond)`；售票员 `关门 → V(drive) → 售票 → P(cond) → 开门`。
@@ -729,6 +751,56 @@ void OutP() {                   // 打印进程
 }
 ```
 
+**8. 超市限流与单出入口购物 PV（[第 3 章 PPT P105–106](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**
+超市最多容纳 `N` 人同时购物，入口取篮、出口结账还篮均禁止多人同时通过，且出入口不在同一处。设容量信号量 `S = N`，入口互斥 `mutex1 = 1`，出口互斥 `mutex2 = 1`：
+
+```c
+semaphore S      = N;           // 超市最大容纳人数
+semaphore mutex1 = 1;           // 入口互斥（一次仅 1 人进入取篮）
+semaphore mutex2 = 1;           // 出口互斥（一次仅 1 人结账还篮）
+
+void Shopper() {
+    wait(S);                    // ① 申请入店名额（先同步/限流 P）
+    wait(mutex1);               // ② 互斥通过入口
+        enter_and_take_basket();
+    signal(mutex1);
+
+    shopping();                 // 店内并发选购，无需持互斥锁
+
+    wait(mutex2);               // ③ 互斥通过出口
+        checkout_and_return_basket();
+    signal(mutex2);
+    leave_supermarket();
+    signal(S);                  // ④ 离店归还名额
+}
+```
+
+**9. 计算进程 `cp` 与打印进程 `op` 单缓冲同步 PV（[第 3 章 PPT P114–115](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**
+`cp` 不断计算并将结果放入单缓冲 `buf`（一次仅存 1 个数据），`op` 不断取出打印。因缓冲区容量为 `1`，`sa = 0`（有数据）与 `sb = 1`（有空位）天然互斥，无需额外 `mutex`：
+
+```c
+semaphore sa = 0;               // buf 中有无待打印数据
+semaphore sb = 1;               // buf 中有无空位
+
+void cp() {                     // 计算进程
+    while (computing_not_done) {
+        res = compute();
+        wait(sb);               // ① 等 buf 空
+        put_into_buf(res);      // ② 写入单缓冲
+        signal(sa);             // ③ 唤醒打印进程
+    }
+}
+
+void op() {                     // 打印进程
+    while (printing_not_done) {
+        wait(sa);               // ① 等 buf 有数据
+        x = take_from_buf();    // ② 取出数据
+        signal(sb);             // ③ 释放 buf 空位
+        print(x);
+    }
+}
+```
+
 ### 2.6 进程通信（IPC）
 
 | 通信方式 | 原理 | 核心考点 |
@@ -737,6 +809,9 @@ void OutP() {                   // 打印进程
 | **管道（Pipe）** | **无名管道 `pipe()`**（仅亲缘进程、纯内存固定大小缓冲）与**有名管道 `mkfifo()`**（任意进程、有磁盘文件名） | **半双工（单向）**，双向需建 2 条管道；允许多读多写（需同步互斥）；Linux **读端关闭后继续写会触发 `SIGPIPE` 终止进程**（2024–2025 Q3） |
 | **消息传递** | 以格式化消息为单位，经 `send` / `receive` 原语交互 | 直接通信（点名进程，可阻塞/非阻塞组合）与间接通信（**通过信箱数据结构**，非第三方进程转发；电子邮件属消息传递）；`send` 发送区在用户空间（2023–2024 Q21） |
 | **套接字（Socket）** | 跨网络不同主机间进程通信 | 网络与分布式系统基础 IPC |
+
+> [!TIP] PPT 进程通信课堂练习（[第 3 章 PPT P254](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）
+> 1. 一个管道可实现双向数据传输（**✗**，半双工单向）；2. 管道容量由系统文件大小决定（**✗**，固定大小内存缓冲区）；3. 一个管道只能有一读一写进程（**✗**，允许多读多写并配合同步互斥）；4. 间接通信由第三个进程转发信件（**✗**，通过内核**信箱**数据结构中转）；5. 电子邮件属于**消息传递通信**机制。
 
 ### 2.7 进程调度与经典调度算法
 
@@ -760,7 +835,7 @@ void OutP() {                   // 打印进程
 
 ![五大进程调度算法甘特图对照（FCFS / SJF / SRTF / HRRN / RR）](images/os_guide_bw/06_sched_gantt.png)
 
-> **例题 2.5：五种进程调度算法计算与对比**
+> [!EXAMPLE] 例题 2.5：五种进程调度算法计算与对比
 > 4 个进程到达与服务时间如下表。分别用 **① FCFS、② 非抢占 SJF、③ 抢占式 SJF（SRTF）、④ HRRN、⑤ RR（时间片 q = 2）** 求甘特图、各进程完成/周转/带权周转时间及平均值。
 
 | 进程 | 到达时间 | 服务时间 |
@@ -824,12 +899,40 @@ void OutP() {                   // 打印进程
 | **HRRN** | 8.00 | 2.56 | 兼顾短作业与长作业等待，无饥饿 | 每次调度前需重算响应比 |
 | **RR（q=2）** | 9.00 | 2.38 | **响应快、公平**，分时系统核心 | 时间片过小切换开销大，过大退化为 FCFS |
 
-> **速成视频补充练题（[视频 P5](https://www.bilibili.com/video/BV1qd4y177eA?p=5)）：5 进程 FCFS vs SJF**
+> [!TIP] 速成视频补充练题（[视频 P5](https://www.bilibili.com/video/BV1qd4y177eA?p=5)）：5 进程 FCFS vs SJF
 > 进程 `A(到达 0, 服务 4)`、`B(1, 3)`、`C(2, 5)`、`D(3, 2)`、`E(4, 4)`：
 > - **FCFS**：完成 `4, 7, 12, 14, 18`；周转 `4, 6, 10, 11, 14`（平均 **`9`**）；带权 `1, 2, 2, 5.5, 3.5`（平均 **`2.8`**）。
 > - **非抢占 SJF**：顺序 `A[0-4] → D[4-6] → B[6-9] → E[9-13] → C[13-18]`；周转 `A:4, B:8, C:16, D:3, E:9`（平均 **`8`**）；带权 `1, 8/3, 16/5, 3/2, 9/4`（平均 **`2.12`**）。
 
-> **延伸考点：调度时机陷阱、优先级、MLFQ、硬实时与 Linux CFS（2025 大纲 & PPT 3.5）**
+> [!EXAMPLE] 例题 2.6：PPT 章节调度全集——小数到达时间四算法、静态优先级与 RR vs SJF（[第 3 章 PPT P186–191、P195、P203、P206–207](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）
+> **（A）小数到达时间四算法对比（[第 3 章 PPT P186–191](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：作业 `A, B, C, D` 到达与运行时间见下表，分别用 **FCFS、非抢占 SJF、抢占 SRTF、HRRN** 求调度顺序、平均周转时间 `T` 与平均带权周转时间 `W`，并说明为何同时到达的 4 作业按 SJF 排序平均周转最小（[第 3 章 PPT P190](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）。
+> **（B）非抢占静态优先级（[第 3 章 PPT P195](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：5 进程同时依次入队 `P1(运行10, 优先级3)、P2(1, 1)、P3(2, 3)、P4(1, 4)、P5(5, 2)`（数小优先，同优先按入队顺序），求调度顺序与平均周转时间。
+> **（C）RR（`q = 20ms`）vs SJF（[第 3 章 PPT P203](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：4 进程依次进入，耗时 `P1=53ms, P2=17ms, P3=68ms, P4=24ms`，求两种算法的平均周转时间。
+> **（D）调度课堂客观题（[第 3 章 PPT P206–207](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：① 可设计为可抢占的算法（FCFS/HRRN/SJF/RR）；② 分别照顾短作业、紧急性、人机交互、全兼顾的算法；③ 同时到达 `J1(2h), J2(6h), J3(4h)` 最小平均周转顺序；④ 可调度时机与提升优先级合理时机。
+
+**题（A）已知作业表（题干给定）**：
+
+| 作业名 | 提交时间 | 要求执行时间 |
+| :---: | :---: | :---: |
+| A | 1.0 | 2.0 |
+| B | 1.2 | 3.0 |
+| C | 1.4 | 1.2 |
+| D | 1.5 | 0.3 |
+
+**解答**：
+- **（A）四算法手算**：
+  1. **FCFS**：顺序 `A[1.0-3.0] → B[3.0-6.0] → C[6.0-7.2] → D[7.2-7.5]`；周转 `2.0, 4.8, 5.8, 6.0`，平均周转 **`4.65`**；带权 `1.00, 1.60, 4.83, 20.00`，平均带权 **`6.86`**（PPT 将 `4.83` 约至 `4.8` 得 `6.85`）。
+  2. **非抢占 SJF**：`t=3.0` 时 `B, C, D` 均到达，按耗时升序选 `D → C → B` → 顺序 `A[1.0-3.0] → D[3.0-3.3] → C[3.3-4.5] → B[4.5-7.5]`；周转 `2.0, 1.8, 3.1, 6.3`，平均周转 **`3.30`**；带权 `1.00, 6.00, 2.58, 2.10`，平均带权 **`2.92`**（PPT 约至 `2.6` 得 `2.93`）。
+  3. **抢占 SRTF**：`[1.0-1.4] A(剩1.6)` → `t=1.4 C(1.2)<1.6` 抢占 `[1.4-1.5] C(剩1.1)` → `t=1.5 D(0.3)<1.1` 抢占 `[1.5-1.8] D完` → `[1.8-2.9] C完` → `[2.9-4.5] A完` → `[4.5-7.5] B完`；周转 `A:3.5, B:6.3, C:1.5, D:0.3`，平均周转 **`2.90`**；带权 `1.75, 2.10, 1.25, 1.00`，平均带权 **`1.53`**。
+  4. **HRRN（非抢占）**：`A[1.0-3.0]` 完后，`t=3.0` 算响应比 `Rp(B)=1.60, Rp(C)=2.33, Rp(D)=6.00` 选 `D[3.0-3.3]`；`t=3.3` 算 `Rp(B)=1.70, Rp(C)=2.58` 选 `C[3.3-4.5]`；最后 `B[4.5-7.5]`。顺序 `A → D → C → B`，平均周转 **`3.30`**，平均带权 **`2.92`（PPT 计 `2.93`）**。
+  5. **SJF 最优证明（P190）**：4 作业同时到达且耗时 `a ≤ b ≤ c ≤ d`，周转时间分别为 `a, a+b, a+b+c, a+b+c+d`，平均周转 **`(4a + 3b + 2c + d) ÷ 4`**；因系数递减，按短作业升序排布时加权和最小。
+- **（B）非抢占静态优先级**：顺序 **`P2 → P5 → P1 → P3 → P4`**，完成时间 `1, 6, 16, 18, 19`，平均周转 = `(1 + 6 + 16 + 18 + 19) ÷ 5 =` **`12`**。
+- **（C）RR vs SJF**：
+  - **RR（`q = 20ms`）**：甘特图 `P1[0-20] → P2[20-37](完) → P3[37-57] → P4[57-77] → P1[77-97] → P3[97-117] → P4[117-121](完) → P1[121-134](完) → P3[134-154] → P3[154-162](完)`；平均周转 = `(134 + 37 + 162 + 121) ÷ 4 =` **`113.5ms`**。
+  - **SJF**：顺序 `P2(17) → P4(41) → P1(94) → P3(162)`，平均周转 = `(17 + 41 + 94 + 162) ÷ 4 =` **`78.5ms`**。
+- **（D）客观题**：① 可抢占算法：**SJF（即 SRTF）、RR**；② 依次选 **SJF、抢占优先级、RR、多级反馈队列（MLFQ）**；③ 最小序列 **`J1 → J3 → J2`**（平均 `(2 + 6 + 12) ÷ 3 = 6.67h`）；④ 进程结束/创建新进程/系统调用返回用户态/处于普通用户临界区**均可调度**；合理提优时机：**刚完成 I/O、长期处于就绪队列（老化）、刚被 V 操作唤醒**。
+
+> [!TIP] 延伸考点：调度时机陷阱、优先级、MLFQ、硬实时与 Linux CFS（2025 大纲 & PPT 3.5）
 > - **可调度 vs 不可调度时机（PPT 经典陷阱）**：进程结束、创建新进程（抢占式）、系统调用返回用户态、**进程处于普通用户临界区时均可调度**；仅当处于**内核原子临界区（关中断/持自旋锁）、中断处理中、内核原语执行中**不可调度！
 > - **合理提升优先级的时机**：刚完成 I/O 转就绪、长期在就绪队列等待（**老化 Aging** 防饥饿）、刚被 V 操作唤醒（时间片耗尽应降级）。注意看清题目约定“**优先级数大优先还是数小优先**”！
 > - **时间片与 MLFQ**：分时响应时间近似 `T = N × q`；多级反馈队列（2023–2024 大题 7）由多条优先级递减、时间片递增的队列构成，新进程入 Q1，时间片用完降级，兼顾短作业快响应、长作业不饥饿且无需预估服务时间。
@@ -859,16 +962,17 @@ void OutP() {                   // 打印进程
 | **3. 不剥夺条件** | 进程已占资源在用完前不能被系统强行夺走，只能主动释放 |
 | **4. 循环等待条件** | 存在进程资源等待闭环：`P1 等 P2 → P2 等 P3 → … → Pn 等 P1` |
 
-> **核心公式：保证不死锁的最小资源数**
+> [!IMPORTANT] 核心公式：保证不死锁的最小资源数
 > 系统有 `n` 个并发进程竞争同类不可剥夺资源，每个最多需 `k` 个，系统共有 `M` 个。
 > - 最坏情况：每个进程各占 `k - 1` 个（共占 `n × (k - 1)` 个），全部等待最后 1 个而死锁。系统只要再多 1 个即可使某进程完工并归还全部资源，依次释放其余进程。
 > - **不死锁最小资源数**：**`M_min = n × (k - 1) + 1`**（需求不同时推广为 **`Σ(ki - 1) + 1`**）。
 > - **真题示例（2024–2025 Q5）**：`8` 台打印机，`K` 个进程各最多需 `3` 台，求**可能发生死锁的最小 `K`**。
 >   不死锁条件：`8 ≥ K × (3 - 1) + 1` → `K ≤ 3` 必然安全；`K = 4` 时 4 进程各占 2 台全等第 3 台即死锁，故最小 `K = 4`。
 > - **反证法证明 `ΣMaxNeed_i < m + n` 必无死锁（PPT 证明题）**：若发生死锁，则所有 `n` 个进程至少各差 1 个资源，故已分配总数 `ΣAlloc_i ≤ Σ(MaxNeed_i - 1) = ΣMaxNeed_i - n < (m + n) - n = m`，必有空闲资源可分配，矛盾。
-> - **PPT 死锁与饥饿辨析（[第 3 章 PPT P306–307](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：
->   1. 若进程请求失败时强行剥夺某阻塞进程已占资源，破坏了不剥夺条件故**不会死锁**，但会导致被剥夺进程**饥饿**；
->   2. `R1` 3 台、`R2` 4 台，4 进程均按 `申R1 → 申R2 → 申R1 → 放R1 → 放R2 → 放R1` 执行 → **会死锁**（当 3 个进程各占 1 台 `R1`、1 台 `R2` 后均申请第 2 台 `R1` 全阻塞，本质 `3 × (2 - 1) + 1 = 4 > 3`）。
+> - **PPT 死锁填空与辨析（[第 3 章 PPT P305–307](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：
+>   1. 5 个并发进程各需 4 个同类资源，不死锁最少资源数 = `5 × (4 - 1) + 1 =` **`16`**；11 台打印机每进程需 3 台，不死锁最大进程数 `2N + 1 ≤ 11` → **`N ≤ 5`**；
+>   2. 若进程请求失败时强行剥夺某阻塞进程已占资源，破坏了不剥夺条件故**不会死锁**，但会导致被剥夺进程**饥饿**；
+>   3. `R1` 3 台、`R2` 4 台，4 进程均按 `申R1 → 申R2 → 申R1 → 放R1 → 放R2 → 放R1` 执行 → **会死锁**（当 3 个进程各占 1 台 `R1`、1 台 `R2` 后均申请第 2 台 `R1` 全阻塞，本质 `3 × (2 - 1) + 1 = 4 > 3`）。
 
 ### 3.2 处理死锁的四种策略
 
@@ -901,11 +1005,12 @@ void OutP() {                   // 打印进程
    - 循环查找 `Finish[i] == false` 且 **`Need[i] ≤ Work`** 的进程 `Pi`；找到后更新 **`Work = Work + Allocation[i]`**，`Finish[i] = true`，记录入安全序列。
    - 若最终全部 `Finish == true`，系统安全，**正式批准分配**；否则系统进入不安全状态，**撤回第 3 步试探分配**，令 `Pi` 等待。
 
-> **例题 3.1：银行家算法全流程计算（安全性检查 + 批准 + 拒绝，同[速成视频 P6](https://www.bilibili.com/video/BV1qd4y177eA?p=6)）**
+> [!EXAMPLE] 例题 3.1：银行家算法全流程计算（安全性检查 + 批准 + 拒绝，同[速成视频 P6](https://www.bilibili.com/video/BV1qd4y177eA?p=6)）
 > 系统有 5 个进程 `P0～P4`，3 类资源总量 `A = 10, B = 5, C = 7`。T0 时刻状态见下表：
 > （1）求 `Need` 与 `Available`，判断 T0 是否安全并给出一个安全序列；
 > （2）若 `P1` 提出 `Request1 = (1, 0, 2)`，能否满足？
 > （3）在（2）分配后，若 `P0` 提出 `Request0 = (0, 2, 0)`，能否满足？
+> （4）在（2）分配后，若 `P4` 提出 `Request4 = (3, 3, 0)`（[第 3 章 PPT P295](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)），系统如何处理？
 
 **T0 时刻已知状态表（题干给定）**：
 
@@ -957,6 +1062,32 @@ void OutP() {                   // 打印进程
   - `P0(7, 2, 3)`、`P1(0, 2, 0)`（B=2>1）、`P2(6, 0, 0)`（A=6>2）、`P3(0, 1, 1)`（C=1>0）、`P4(4, 3, 1)` 均不满足 `Need ≤ Work`。
 - **结论**：无安全序列，将进入不安全状态；**拒绝 P0 请求，撤回试探分配（恢复 `Available = (2, 3, 0)`），令 P0 等待**。
 
+**（4）`P4` 请求 `Request4 = (3, 3, 0)`**：
+- ① `Request4(3, 3, 0) ≤ Need[P4](4, 3, 1)` 满足；② `Request4(3, 3, 0) ≤ Available(2, 3, 0)` **不满足**（A 类 `3 > 2`）→ **直接令 `P4` 阻塞等待**（无需试探分配和安全性检查）。
+
+> [!EXAMPLE] 例题 3.1B：PPT 章节补充——15 台磁带机安全/不安全转换 & 两类资源银行家（[第 3 章 PPT P283–284、P297](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）
+> **（A）安全状态向不安全状态转换（[第 3 章 PPT P283–284](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：系统共有 `15` 台磁带机，3 进程状态为 `P0(Max 12, Alloc 6)`、`P1(Max 5, Alloc 2)`、`P2(Max 10, Alloc 3)`，剩余 `Available = 4`。① 验证 T0 安全；② 若把剩余 4 台中 1 台分给 `P2`，说明为何进入不安全状态。
+> **（B）两类资源银行家与局限性（[第 3 章 PPT P297](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx)）**：系统有资源 `A = 10, B = 14`，当前分配见下表，① 求 `Need` 矩阵；② 判断系统是否安全并给安全序列；③ 简述银行家算法局限性。
+
+**题（B）已知状态表（题干给定，`Available = (2, 7)`）**：
+
+| 进程 | Allocation (A, B) | Max (A, B) |
+| :---: | :---: | :---: |
+| P0 | (2, 0) | (2, 4) |
+| P1 | (3, 2) | (10, 2) |
+| P2 | (1, 4) | (5, 4) |
+| P3 | (2, 1) | (3, 1) |
+| P4 | (0, 0) | (4, 2) |
+
+**解答**：
+- **（A）15 台磁带机**：
+  1. `Need`：`P0 = 6, P1 = 3, P2 = 7`；`Work = 4` → 选 `P1(3 ≤ 4)` 回收得 `6` → 选 `P0(6 ≤ 6)` 回收得 `12` → 选 `P2(7 ≤ 12)` 回收得 `15` → 安全序列 **`<P1, P0, P2>`**。
+  2. 给 `P2` 分配 1 台后：`Available = 3`，`P2` 变为 `Alloc 4, Need 6`。仅 `P1(Need 3 ≤ 3)` 可运行，回收后 `Work = 3 + 2 = 5`，既小于 `P0(Need 6)` 也小于 `P2(Need 6)`，无法找到安全序列 → **进入不安全状态**。
+- **（B）两类资源银行家**：
+  1. `Need = Max - Allocation`：`P0(0, 4)`、`P1(7, 0)`、`P2(4, 0)`、`P3(1, 0)`、`P4(4, 2)`。
+  2. 安全性检查（`Work = (2, 7)`）：`P0` 完 `Work=(4, 7)` → `P3` 完 `(6, 8)` → `P2` 完 `(7, 12)` → `P1` 完 `(10, 14)` → `P4` 完 `(10, 14)` → **安全**，安全序列 **`<P0, P3, P2, P1, P4>`**。
+  3. **银行家算法局限性**：① 要求进程预先声明各类资源最大需求 `Max`（实际难以预知）；② 假定进程总数与系统资源总量固定不变；③ 每次资源分配均需执行安全性检查，系统开销大、缺乏实用性。
+
 ### 3.4 资源分配图（RAG）与死锁定理
 
 ![资源分配图（RAG）化简对照：多实例无死锁 vs 单实例死锁](images/os_guide_bw/07_deadlock_rag.png)
@@ -969,7 +1100,7 @@ void OutP() {                   // 打印进程
   3. 重复直至无法消去。全部边消空（可完全简化）→ **无死锁**；残留边 → **存在死锁**（残留边连接的进程即死锁进程）。
 - **死锁检测矩阵算法（Coffman 算法，无需已知 `Max`）**：输入为当前 `Available`、`Allocation` 与实时请求 `Request`。初始化 `Work = Available`，对 `Allocation[i] == 0` 的进程置 `Finish[i] = true`（其余 `false`）；循环查找 `Finish[i] == false` 且 `Request[i] ≤ Work` 的进程，置 `Finish[i] = true` 并回收 `Work = Work + Allocation[i]`；循环结束后仍为 `Finish[i] == false` 的进程即为**死锁进程**。
 
-> **例题 3.2：资源分配图化简与死锁判定**
+> [!EXAMPLE] 例题 3.2：资源分配图化简与死锁判定
 > 判断以下两个系统是否死锁：
 > - **系统甲**：进程 `P1, P2, P3`，`R1` 有 1 个实例、`R2` 有 2 个实例；分配：`R1 → P1`，`R2 → P2`，`R2 → P3`；请求：`P1 → R2`，`P2 → R1`，`P3` 无请求边（存在环 `P1 → R2 → P2 → R1 → P1`）。
 > - **系统乙**：进程 `P1, P2`，`R1, R2` 各 1 个实例；`P1` 占 `R1` 申请 `R2`，`P2` 占 `R2` 申请 `R1`。
@@ -982,7 +1113,7 @@ void OutP() {                   // 打印进程
   4. 所有边消空，可完全简化 → **系统甲无死锁**。
 - **系统乙**：`R1, R2` 空闲数均为 0，`P1, P2` 均阻塞，无可消去节点 → 不可简化 → **系统乙死锁**。
 
-> **易错辨析：环路与死锁的充要关系**
+> [!WARNING] 易错辨析：环路与死锁的充要关系
 > - 图中**无环** → 一定无死锁。
 > - 图中**有环**：每类资源仅 **1 个实例**时，有环是死锁的**充要条件**；存在**多实例资源**时，有环仅是死锁的**必要非充分条件**，必须经化简判定。
 
@@ -1014,6 +1145,11 @@ void OutP() {                   // 打印进程
 - **基址寄存器 + 限长寄存器（最常用）**：基址存起始物理地址 `Base`，限长存逻辑长度 `Limit`。**顺序**：先用**逻辑地址 `LA`** 检查 `0 ≤ LA < Limit`，合法则计算 `PA = Base + LA`；若 `LA ≥ Limit`，触发**地址越界中断**。
 - **上界寄存器 + 下界寄存器**：存放物理起止边界，先算物理地址 `PA`，再判断 `PA` 是否落在 `[下界, 上界]` 内。
 
+> [!TIP] PPT 地址映射与碎片课堂题（[第 4 章 PPT P4、P6、P35](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）
+> 1. **判断（P4）**：多道下用户可用物理地址直接访存（**✗**）；逻辑地址与物理地址通常一致（**✗**）；虚地址即执行时访存的物理地址（**✗**）。目标程序对应**虚拟地址空间**；逻辑→物理称**地址映射**。
+> 2. **单选（P6）**：纯软件不需硬件支持的地址映射是**静态重定位**；基址+限长越界判别式为 **`0 ≤ 被访问的逻辑地址 < 限长寄存器的内容`**。
+> 3. **碎片与紧凑（P35）**：外部碎片指**未被使用、而又不容易满足用户大小要求的存储区**；当外部碎片总容量大于作业申请量时，**拼接（紧凑）后可分配**；装入时全部转换称**静态重定位**，执行时转换称**动态重定位**。
+
 ### 4.2 连续分配存储管理
 
 #### 1. 内部碎片 vs 外部碎片
@@ -1036,7 +1172,7 @@ void OutP() {                   // 打印进程
 3. 仅有下邻接：向下合并（首址改为回收区首址，长度增加） → **空闲区数不变**。
 4. 既有上邻接、又有下邻接：三块合一，删下邻接表项 → **空闲区数 -1**。
 
-> **例题 4.1：动态可变分区 FF/BF/WF 分配与回收合并**
+> [!EXAMPLE] 例题 4.1：动态可变分区 FF/BF/WF 分配与回收合并
 > 当前内存空闲分区按地址顺序为：`① 起始 100KB（200KB）`、`② 起始 400KB（500KB）`、`③ 起始 1000KB（300KB）`、`④ 起始 1400KB（100KB）`。
 > 依次申请 `J1 = 150KB`、`J2 = 250KB`、`J3 = 80KB`。
 > （1）分别列出 FF、BF、WF 为 `J1, J2, J3` 分配的分区；
@@ -1049,10 +1185,20 @@ void OutP() {                   // 打印进程
   - **WF**：`J1(150)` → ②（500→剩 350）；`J2(250)` → ②剩余区（350→剩 100）；`J3(80)` → ③（300→剩 220）。
 - **（2）分区回收**：`[300, 400)` 上下均邻接空闲区，三者合并为 **`[100KB, 900KB)`（起始 100KB，大小 800KB）**，删除原 `[400, 900)` 表项，**空闲分区数减 1**。
 
-> **速成视频补充练题（[视频 P2](https://www.bilibili.com/video/BV1qd4y177eA?p=2)）：动态分区 FF vs BF 求进程起始地址**
+> [!TIP] 速成视频补充练题（[视频 P2](https://www.bilibili.com/video/BV1qd4y177eA?p=2)）：动态分区 FF vs BF 求进程起始地址
 > 空闲分区表：`1:(10K, 100K)`、`2:(200K, 30K)`、`3:(250K, 50K)`、`4:(320K, 150K)`、`5:(500K, 300K)`、`6:(850K, 220K)`，依次分配 `P0(200K)`、`P1(15K)`、`P2(100K)`、`P3(80K)`、`P4(20K)`（从低址切分）：
 > - **首次适应（FF）**：`P0 → 500K`（5 号剩 `700K/100K`）、`P1 → 10K`（1 号剩 `25K/85K`）、`P2 → 320K`（4 号剩 `420K/50K`）、`P3 → 25K`（1 号剩 `105K/5K`）、`P4 → 200K`（2 号剩 `220K/10K`）。
 > - **最佳适应（BF）**：`P0 → 850K`（6 号剩 `1050K/20K`）、`P1 → 1050K`（6 号剩 `1070K/5K`）、`P2 → 10K`（1 号用完）、`P3 → 320K`（4 号剩 `400K/70K`）、`P4 → 200K`（2 号剩 `220K/10K`）。
+
+> [!TIP] PPT 动态分区课堂两题：FF / BF / WF 对比（[第 4 章 PPT P46、P48、P50、P58](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）
+> 1. **经典装入成败对比（P46/P48/P50）**：按地址顺序有 4 个空闲区 `30K, 20K, 5K, 46K`，依次装入 `A=18K, B=25K, C=30K`：
+>    - **FF**：`A → 30K(剩 12K)`、`B → 46K(剩 21K)`，剩余 `12, 20, 5, 21K` 均 `< 30K` → **`C` 分配失败**；
+>    - **BF**（按大小 `5, 20, 30, 46K`）：`A → 20K(剩 2K)`、`B → 30K(剩 5K)`、`C → 46K(剩 16K)` → **三作业全部装入**（剩 `5, 2, 5, 16K`）；
+>    - **WF**（按大小 `46, 30, 20, 5K`）：`A → 46K(剩 28K)`、`B → 30K(剩 5K)`，最大仅剩 `28K < 30K` → **`C` 分配失败**。
+> 2. **小组讨论空闲链变化（P58）**：按地址空闲分区 `10, 4, 20, 18, 7, 9, 12, 15 (KB)`，依次请求 `12KB, 10KB, 9KB`：
+>    - **FF**：`12K → 20K(剩 8K)`、`10K → 10K(用完)`、`9K → 18K(剩 9K)` → 剩余链（按址）`4, 8, 9, 7, 9, 12, 15`；
+>    - **BF**：`12K → 12K`、`10K → 10K`、`9K → 9K`（全部精确匹配）→ 剩余链（递增）`4, 7, 15, 18, 20`；
+>    - **WF**：`12K → 20K(剩 8K)`、`10K → 18K(剩 8K)`、`9K → 15K(剩 6K)` → 剩余链（递减）`12, 10, 9, 8, 8, 7, 6, 4`。
 
 #### 3. 伙伴系统（Buddy System，2025 大纲第 4 章重点）
 
@@ -1081,7 +1227,7 @@ void OutP() {                   // 打印进程
 | **十进制 `LA`**（页长 `L`） | ① `P = ⌊LA ÷ L⌋`，`d = LA mod L`<br>② 校验 `P < 页表长度`（否则越界中断），查页表得块号 `F`<br>③ `PA = F × L + d` |
 | **十六进制 `LA`**（页长 `L = 2^m`） | ① 按 1 位十六进制 = 4 位二进制拆位：`L = 4KB = 2¹²` 时低 **3 位**十六进制即 `d`，高位即 `P`；`L = 1KB = 2¹⁰` 时展开为二进制，从右取 `10` 位为 `d`，左侧为 `P`<br>② 越界检查与缺页检查，查页表得块号 `F`<br>③ 用 `F` 的二进制替换原 `P` 位，**低 `m` 位 `d` 原样保留**，每 4 位合并回十六进制得 `PA` |
 
-> **例题 4.2：十六进制逻辑地址转换（正常 / 缺页 / 越界）**
+> [!EXAMPLE] 例题 4.2：十六进制逻辑地址转换（正常 / 缺页 / 越界）
 > 某虚拟存储器用户空间 32 页，每页 `1KB`，主存 `16KB`。用户第 `0, 1, 2, 3` 页物理块号分别为 `5, 10, 4, 7`，作业实际长度 `6` 页（第 `4, 5` 页未装入内存）。将十六进制虚地址 `0A5CH`、`103CH`、`1A5CH` 转为物理地址。
 
 **解答**：每页 `1KB = 2¹⁰ B` → 低 10 位为偏移 `d`，高位为页号 `P`；合法页号为 `0～5`。
@@ -1098,12 +1244,14 @@ void OutP() {                   // 打印进程
    - 二进制 `0001 1010 0101 1100` → 高 6 位 `000110` → **`P = 6`**。
    - 作业仅 6 页（合法 `0～5`），`P = 6 ≥ 6` → **触发地址越界中断**（越界检查先于缺页检查）。
 
-> **PPT 与视频补充快题：1KB vs 4KB 同址变换（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）与位域反推（[第 4 章 PPT P74](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**
+> [!TIP] PPT 与视频补充快题：1KB vs 4KB 同址变换（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）与位域反推（[第 4 章 PPT P74](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）
 > 1. **1KB vs 4KB 同一逻辑地址对比（[速成视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）**：页表 `0～7` 依次为 `03, 07, 0B, 11, 1A, 1D, 20, 22`，求逻辑地址 `134DH`（二进制 **`0001 0011 0100 1101`**，注意视频板书误将 `3` 写为 `0110`，正确应为 `0011`）在页面 `1KB` 和 `4KB` 时的物理地址：
 >    - **`1KB = 2¹⁰`**（低 10 位偏移 `d = 34DH`，高 6 位页号 `P = 000100₂ = 4`）→ 查页表得块号 `1AH`（`011010₂`）→ 拼接 `0110 1011 0100 1101₂ =` **`6B4DH`**；
 >    - **`4KB = 2¹²`**（低 12 位偏移 `d = 34DH`，高 4 位页号 `P = 0001₂ = 1`）→ 查页表得块号 `07H` → 拼接得 **`734DH`**（`0734DH`）。
 > 2. 18 位逻辑地址（`11～17` 位页号、`0～10` 位偏移），作业 3 页装 `2, 3, 7` 块 → 最大逻辑空间 `2¹⁸ B = 256KB`，`2⁷ = 128` 页，页长 `2¹¹ B = 2KB`；`LA = 1500` 得 `P = 0, d = 1500` → `PA = 2 × 2048 + 1500 = 5596`；`LA = 10000` 得 `P = 4 ≥ 3` → 越界中断。
 > 3. 8 页逻辑空间、每页 `1024B`、映射 `32` 块物理内存 → 逻辑地址有效位 **`3 + 10 = 13`** 位，物理地址至少 **`5 + 10 = 15`** 位。
+> 4. **十进制页式映射（[第 4 章 PPT P73](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**：主存 `64KB`、页长 `1KB`，4 页作业装 `2, 4, 6, 7` 块 → `1023`（`P=0, d=1023 → PA = 2×1024+1023 =` **`3071`**）；`2500`（`P=2, d=452 → PA = 6×1024+452 =` **`6596`**）；`4500`（`P=4 ≥ 4 →` **越界中断**）。
+> 5. **大页表计算与 64 位多级页表（[第 4 章 PPT P80、P86](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**：① `200MB` 程序、页长 `4KB`、页表项 `4B` → 共 `50K` 页，页表占 **`200KB`**（大页表 2 解法：**对页表离散存储/多级页表** + **按需仅将当前所需页表调入内存**）；② `2⁶⁴` 地址空间、页长 `4KB`、表项 `8B`、最高级页表占 1 块 → 每页 `2⁹` 项，至少需 **`⌈(64 - 12) ÷ 9⌉ = 6` 级页表**。
 
 #### 3. 多级页表级数与 TLB 有效访存时间（EAT）
 
@@ -1116,7 +1264,7 @@ void OutP() {                   // 打印进程
   - 命中耗时：`t_TLB + t_mem`；未命中耗时：`t_TLB + (L + 1) × t_mem`。
   - **`EAT = p × (t_TLB + t_mem) + (1 - p) × [t_TLB + (L + 1) × t_mem]`**（单级页表取 `L = 1`）。
 
-> **例题 4.3：多级页表、TLB 有效访存时间与段页式（2024–2025 大题 7，12 分）**
+> [!EXAMPLE] 例题 4.3：多级页表、TLB 有效访存时间与段页式（2024–2025 大题 7，12 分）
 > 某系统 32 位实地址、**48 位虚地址**，页面 **4KB**，页表项 **8B**。求：
 > （1）纯页式存储且最高级页表占 1 页时，需几级页表？页内偏移几位？
 > （2）TLB 命中率 `95%`，查 TLB 耗时 `10ns`，访存 `100ns`（TLB 失败后再访存，忽略更新 TLB），求平均访存时间 EAT；
@@ -1134,7 +1282,13 @@ void OutP() {                   // 打印进程
   - 每段最大 `4GB = 2³² B` → 段内地址 32 位；段号 = `48 - 32 = 16` 位 → 最多 **`2¹⁶ = 65536`（64K）个段**。
   - 段内分页：页内偏移 12 位，段内页号 = `32 - 12 = 20` 位；每级 9 位 → **`⌈20 ÷ 9⌉ = 3` 级页表**（最高级占 2 位，仅 4 项）。
 
-> **解题要点：二级页表物理地址计算（2023–2024 / 2021–2022 大题）**
+> [!TIP] PPT 延伸变体：1 级 vs 2 级页表 TLB 与反求最小命中率（[第 4 章 PPT P144](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）
+> 同上参数（`t_TLB = 10ns, t_mem = 100ns`，TLB 未命中再访存），当 TLB 命中率为 **`98%`** 时：
+> - **一级页表**：`EAT = 0.98 × (10 + 100) + 0.02 × (10 + 2 × 100) = 107.8 + 4.2 =` **`112ns`**；
+> - **二级页表**：`EAT = 0.98 × (10 + 100) + 0.02 × (10 + 3 × 100) = 107.8 + 6.2 =` **`114ns`**；
+> - **二级页表反求最小命中率**（要求 `EAT ≤ 120ns`）：`p × 110 + (1 - p) × 310 ≤ 120` → `310 - 200p ≤ 120` → **`p ≥ 95%`**。
+
+> [!TIP] 解题要点：二级页表物理地址计算（2023–2024 / 2021–2022 大题）
 > 32 位虚地址 `[ P1(10位) | P2(10位) | d(12位) ]`，页表项 `4B`，已知逻辑地址 `LA` 与外部页表始址 `Base1`：
 > 1. 拆位：`P1 = LA >> 22`，`P2 = (LA >> 12) & 0x3FF`，`d = LA & 0xFFF`。
 > 2. 外部页表项物理地址 = `Base1 + P1 × 4`。
@@ -1161,7 +1315,7 @@ void OutP() {                   // 打印进程
   - **共享段表与环保护**：多进程共享同一段时，公用信息含共享计数 `count`，各进程私用段表可用不同段号和权限访问；4 级环保护（0 环内核→3 环应用）遵循**数据“内访外”**（低号环可访高号环数据）、**调用“外调内”**（外环通过门调用内核服务）。
 - **段页式**：先分段，每段再分页；逻辑地址 `[ 段号 S | 段内页号 P | 页内偏移 d ]`。无快表需 **3 次访存**（查段表校验 `S` 得页表始址与长度 → 查该段页表校验 `P` 得块号 `F` → 拼 `F` 与 `d` 访存）。仅在**各段末页**产生少量**内部碎片**，无外部碎片。
 
-> **例题 4.4：段式越权/越界（[第 4 章 PPT P94–96](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）与段页式物理地址计算**
+> [!EXAMPLE] 例题 4.4：段式越权/越界（[第 4 章 PPT P94–96](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）与段页式物理地址计算
 > **（A）段式越权与越界（PPT 原题）**：段表 `0:(基址500, 长100, RW)`、`1:(1000, 30, R)`、`2:(3000, 200, E)`、`3:(8000, 80, R)`。求 4 条指令地址转换：① `STORE R1, [0, 70]`；② `STORE R1, [1, 20]`；③ `LOAD R1, [3, 100]`；④ `JMP [2, 100]`。
 > **（B）段页式计算**：页长 `4KB`，进程 1 号段对应页表 1（页表长 4），第 0～3 页块号分别为 `3, 8, 12, 6`。求 `(段号 = 1, 偏移 = 7000)` 和 `(1, 20000)`。
 
@@ -1199,7 +1353,7 @@ void OutP() {                   // 打印进程
 | **LFU（最近最少使用）** | 淘汰过去一段时间内**访问次数最少**的页 | 按累计频次而非最后访问时间；无 Belady 异常 |
 | **Clock / 改进型 Clock** | 环形指针扫描：简单 Clock 看访问位 `A`（遇 1 清 0 跳过，遇 0 淘汰）；改进型看 `(A, M)` | 改进型优先淘汰未修改页以减少写盘；**淘汰优先级：`(0,0) → (0,1) → (1,0) → (1,1)`**（2024–2025 Q21） |
 
-> **例题 4.5：OPT、FIFO、LRU 手算对比、Belady 异常与改进型 Clock**
+> [!EXAMPLE] 例题 4.5：OPT、FIFO、LRU 手算对比、Belady 异常与改进型 Clock
 > 进程分配 **`m = 3` 个物理块**（初始空），页面访问序列（20 次）：
 > `7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1`
 > 分别用 **OPT、FIFO、LRU** 求每步内存状态、缺页次数、置换次数与缺页率。
@@ -1241,7 +1395,7 @@ void OutP() {                   // 打印进程
   3. 更新页 4 页表项：块号 `31`，`P = 1, A = 1`，`M = 0`（写操作置 1），更新引用时间。
   4. 恢复现场，重新执行缺页指令。
 
-> **例题 4.5B（[第 4 章 PPT P130、P141–143](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）：简单 Clock 手算演练 & 缺页率上限反推**
+> [!EXAMPLE] 例题 4.5B（[第 4 章 PPT P130、P141–143](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）：简单 Clock 手算演练 & 缺页率上限反推
 > **（A）简单 Clock 手算**：`m = 3`，序列 `2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2`（12 次），求简单 Clock 缺页次数与缺页率（对比 FIFO=9、OPT=6、LRU=7）。
 > **（B）缺页率上限反推**：内存访问 `100ns = 0.1μs`，缺页处理 `25ms = 25000μs`，要求性能下降（有效访问时间延长）不超过 `10%`，求缺页率 `p` 上限。
 
@@ -1256,9 +1410,22 @@ void OutP() {                   // 打印进程
   - **结论**：简单 Clock 缺页 **`8` 次（`66.7%`）**；同序列（亦为[速成视频 P3](https://www.bilibili.com/video/BV1qd4y177eA?p=3) 例题）下 **FIFO = `9` 次、LRU = `7` 次、OPT = `6` 次**（注：原[视频 P3](https://www.bilibili.com/video/BV1qd4y177eA?p=3) 末尾汇总页把 FIFO/LRU 误数成了 `8/6`，按逐列替换过程实算确为 `9` 次和 `7` 次）。（另 `m = 4`、序列 `1,4,3,1,2,5,1,4,2,1,4,5` 时，LRU 缺页 6 次、简单 Clock 缺页 7 次。）
 - **（B）缺页率上限**：`EAT = (1 - p) × 0.1 + p × 25000 = 0.1 + 24999.9p (μs)`；令 `0.1 + 24999.9p ≤ 0.1 × 1.1` → **`p ≤ 0.01 ÷ 24999.9 ≈ 4 × 10⁻⁷`**（每 250 万次访存最多缺页 1 次）。
 
+> [!EXAMPLE] 例题 4.5C（[第 4 章 PPT P136–139、P149–151](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）：页面缓冲算法 PBA 双链表演算 & 页面调入策略设计
+> **（A）PBA 双链表演算（P136–139）**：系统共 10 块内存（`0～9`），进程 P1 分得 `0, 1, 2, 3` 块并装入 `0, 1, 2, 3` 页（空闲页面链表剩 `4～9`，已修改页面链表为空）；P1 访问后 `0` 页被修改（`M = 1`）、`1, 2` 页未改（`M = 0`）。随后 P1 依次“写第 5 页”“读第 6 页”（FIFO 淘汰），最后再次“读第 1 页”。说明两链表变化及为何减少磁盘 I/O。
+> **（B）页面调入策略综合设计（P149–151）**：从“何时调入”和“从何处调入”两方面设计调页策略，兼顾低缺页率、少磁盘 I/O、高内存利用率与高调入速度。
+
+**解答**：
+- **（A）PBA 演算**：
+  1. 写第 5 页缺页，FIFO 淘汰 `0` 页（`M = 1`）→ **暂不写盘**，将 `0` 号块挂入**已修改页面链表**，从空闲链队头取 `4` 号块装入第 5 页（`M = 1`）；
+  2. 读第 6 页缺页，FIFO 淘汰 `1` 页（`M = 0`）→ 将 `1` 号块挂入**空闲页面链表**队尾，从空闲链队头取 `5` 号块装入第 6 页；
+  3. 再次读第 1 页时，发现其仍在**空闲页面链表**中未被覆盖 → **直接从链表取回复用，0 次磁盘 I/O**（而已修改链表满阈值后才成批写盘，大幅减少磁盘启动次数）。
+- **（B）调页策略设计**：
+  1. **何时调入（请求调页 + 预调页结合）**：发生缺页时按需调入所缺页（避免无用页占内存），同时利用**空间局部性**顺带预调其邻近若干页（如 8 页），降低后续缺页率与 I/O 次数；
+  2. **从何处调入**：对换区充足时，进程启动前将页面连续拷入对换区以加快调页；对换区不足时，仅将可修改页放对换区、只读/代码页留文件区（未修改淘汰页直接丢弃不写盘，需要时再从文件区读），并结合 PBA 缓冲延长淘汰页在内存的驻留时间。
+
 #### 3. 二维数组按行 vs 按列访问缺页计算
 
-> **例题 4.6：二维数组按行与按列遍历缺页次数对比（2024–2025 大题 5，12 分）**
+> [!EXAMPLE] 例题 4.6：二维数组按行与按列遍历缺页次数对比（2024–2025 大题 5，12 分）
 > 虚拟存储系统采用 LRU，进程共有 **3 页内存**，每页存 **200 个整数**；**第 1 页常驻程序**，其余放数据。`int A[100][100]` 按行优先连续存储。分别运行程序 A（按行）和程序 B（按列）：
 > （1）求两程序缺页次数；（2）分析原因；（3）给出两种改进内存有效访问时间的方法。
 
@@ -1356,7 +1523,7 @@ Buf1 灌满进入拷贝 `M` 与计算 `C` 时，磁盘同时向 Buf2 读入下�
   - `T ≥ M + C` 时：`N × T + M + C`；`T < M + C` 时：`T + N × (M + C)`。
   - **统一公式**：**`T + (N - 1) × max(T, M + C) + M + C`**。
 
-> **例题 5.1：单缓冲与双缓冲总时间计算（2021–A 真题）**
+> [!EXAMPLE] 例题 5.1：单缓冲与双缓冲总时间计算（2021–A 真题）
 > 进程从磁盘读入 `10KB` 数据，盘块与缓冲区均为 `1KB`（`N = 10` 块）。磁盘到系统缓冲区速率 `100KB/s`，系统缓冲区到用户区速率 `1MB/s`（按 `1000KB/s` 计），CPU 处理每块耗时 `3ms`。求：
 > （1）每块的 `T、M、C`；（2）单缓冲单块平均时间与总时间；（3）双缓冲单块平均时间与总时间；（4）改用 3 个缓冲区总时间是否缩短？
 
@@ -1373,7 +1540,7 @@ Buf1 灌满进入拷贝 `M` 与计算 `C` 时，磁盘同时向 Buf2 读入下�
 - **通信场景补充**：两机通信配**单缓冲**仅支持**半双工（单向）**；配**双缓冲**（一发一收）支持**全双工（双向同时传输）**。
 - **缓冲池与 UNIX 块高速缓存（[第 5 章 PPT P41–46、P49–53](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）**：多进程并发 I/O 常用**缓冲池（设在主存）**，含 3 条队列（`emq` 空、`inq` 输入、`outq` 输出）与 4 类工作缓冲（收容/提取输入、收容/提取输出）；UNIX 块高速缓存用 **`b` 链**（设备缓冲链）+ **`av` 链**（空闲链，LRU 队头取、释放插队尾）并支持**延迟写 `DELWR`**。
 
-> **例题 5.2（[第 5 章 PPT P34、P36](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）：时钟中断 CPU 占比 & 100kb/s 通信三级缓冲对比**
+> [!EXAMPLE] 例题 5.2（[第 5 章 PPT P34、P36](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）：时钟中断 CPU 占比 & 100kb/s 通信三级缓冲对比
 > **（A）时钟中断开销**：时钟中断每次处理 `2ms`（含切换），频率 `60Hz`，求 CPU 用于时钟中断的时间占比。
 > **（B）远程通信缓冲对比**：远程终端发来数据速率 `100kb/s`（每 bit `10μs`），分别比较 ① 1 位缓冲、② 单 8 位缓冲、③ 双 8 位缓冲（移位+数据缓冲）的 CPU 中断频率与允许的最大中断响应时间。
 
@@ -1384,13 +1551,25 @@ Buf1 灌满进入拷贝 `M` 与计算 `C` 时，磁盘同时向 Buf2 读入下�
   - ② **单 8 位缓冲**：每 8 bit 中断 1 次 → 频率降至 **`12.5K 次/s`**，但下 1 bit 10μs 后就会覆盖移位区，最大响应时间仍为 **`10μs`**；
   - ③ **双 8 位缓冲**：频率 **`12.5K 次/s`**，收满 1 字节后转入数据缓冲，允许响应时间放宽至接收下一字节的时间 **`80μs`**。
 
+> [!EXAMPLE] 例题 5.3：PPT 章节课堂题集——单/双缓冲计算、DMA/通道与 I/O 软件分层（[第 5 章 PPT P32–33、P54–56、P67–68](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）
+> **（A）单缓冲单块平均耗时（P55）**：磁盘到缓冲区 `T = 80μs`，缓冲区到用户区 `M = 40μs`，CPU 处理 `C = 30μs`，求多块处理时单缓冲处理一块数据的总时间。
+> **（B）10 块文件单/双缓冲总时间对比（P56）**：文件占 `10` 块，`T = 100μs, M = 50μs, C = 50μs`，分别求单缓冲与双缓冲读入并处理完该文件的总时间。
+> **（C）课堂客观题与分层归属（P32–33、P54、P67–68）**：① 磁盘与打印机的主要 I/O 控制方式；② DMA 与通道分别在何者间建通路？不属于 DMA 控制器的是哪项？③ 引入缓冲的首要目的、并发进程最佳缓冲及缓冲区位置；④ 判断以下 5 项分别归属哪层软件：(1) 向设备寄存器写命令、(2) 检查用户是否有权用设备、(3) 二进制整数转 ASCII 打印、(4) 缓冲管理、(5) 为文件分配磁盘存储空间。
+
+**解答**：
+- **（A）**：单缓冲中下块 `T` 与上块 `C` 并行，单块平均 = `max(80, 30) + 40 =` **`120μs`**。
+- **（B）**：
+  - **单缓冲**：`T + C + M + 9 × (max(T, C) + M) = 200 + 9 × 150 =` **`1550μs`**（前 10 块每块送出耗 `150μs`，末块加处理 `50μs`）；
+  - **双缓冲**：`T + 9 × max(T, M + C) + (M + C) = 100 + 9 × 100 + 100 =` **`1100μs`**。
+- **（C）**：① 磁盘用 **DMA**、打印机用 **中断驱动**；② DMA 在 **I/O 设备与主存**间建直连通路，通道在 **内存与外设**间传输；不属于 DMA 控制器的是 **堆栈指针寄存器**；③ 缓冲首要目的是**改善 CPU 与 I/O 速度不匹配**，并发进程宜用**缓冲池**，缓冲区设在**主存**；④ 分层归属：`(1)` **设备驱动程序**、`(2)(4)` **设备独立性软件**、`(3)` **用户层 I/O 软件**、`(5)` **文件系统**（不属于 I/O 软件！）。
+
 ### 5.4 SPOOLing 假脱机技术
 
 SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟**输入井/输出井**，将物理独占慢速设备（如打印机）虚拟为多台逻辑共享设备：进程请求打印时，数据写入磁盘输出井并生成打印请求表，进程立即返回；后台输出进程依次从输出井取出送往打印机。
 
 **四大组成**：① 磁盘上的**输入井/输出井**（虚拟设备的物理实体）；② 内存中的**输入/输出缓冲区**；③ 后台**输入/输出进程**；④ **井管理程序与 I/O 请求队列**。
 
-> **易错辨析：SPOOLing 打印时不分配物理打印机（2024–2025 Q12）**
+> [!WARNING] 易错辨析：SPOOLing 打印时不分配物理打印机（2024–2025 Q12）
 > 进程申请 SPOOLing 打印时，系统将待打印数据存入磁盘**输出井**、生成**打印请求表**挂入队列，由输出进程在打印机空闲时打印；系统**不会把物理打印机分配给请求进程**。
 
 ---
@@ -1424,7 +1603,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 3. FAT 表总大小 = `总盘块数 × 单表项字节数`。
 4. FAT32 目录项文件长度字段占 `4B`，单文件上限 `2³² B = 4GB`。
 
-> **例题 6.1：FAT 表大小与未缓存在内存时的访盘次数（2024–2025 大题 3(1)）**
+> [!EXAMPLE] 例题 6.1：FAT 表大小与未缓存在内存时的访盘次数（2024–2025 大题 3(1)）
 > **（A）**磁盘分区 `200GB`，盘块 `4KB`，FAT 表项取半字节整数倍，求 FAT 表总大小。
 > **（B）**FAT32 盘块号 `4B`，盘块 `4KB`，**FAT 表连续存于磁盘（不在内存）**，所有 FCB 已在内存。读取 `4GB` 文件的最后一个盘块，不考虑多块缓存，求**最少**和**最多**访盘次数。
 
@@ -1439,9 +1618,10 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   2. **最少访盘次数**（文件盘块物理连续，表项顺序落入连续 1024 个 FAT 盘块）：顺读 `1024` 个 FAT 盘块找到末块号 + 读末数据块 `1` 次 = **`1025` 次**。
   3. **最多访盘次数**（盘块极度分散，每查下一块均跨不同 FAT 盘块）：从第 1 块找至第 `2²⁰` 块共查 `2²⁰ - 1` 次后继（每次读 1 次 FAT 块）+ 读末数据块 `1` 次 = **`(2²⁰ - 1) + 1 = 2²⁰` 次（`1,048,576` 次）**。
 
-> **速成视频补充练题（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）：540MB vs 1.2GB 硬盘 FAT 表大小（盘块 `1KB`）**
+> [!TIP] 速成视频补充练题（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）：540MB vs 1.2GB 硬盘 FAT 表大小（盘块 `1KB`）
 > - **540MB 硬盘**：总块数 `540M ÷ 1K = 540K`；因 `512K (2¹⁹) < 540K < 1024K (2²⁰)`，每表项需 `20 bit = 2.5B` → `FAT = 2.5B × 540K =` **`1350KB`**。
 > - **1.2GB 硬盘**：总块数 `1.2G ÷ 1K = 1.2M`；因 `1M (2²⁰) < 1.2M < 2M (2²¹)`，需 `21 bit`，向上按半字节对齐为 `24 bit = 3B` → `FAT = 3B × 1.2M =` **`3.6MB`**。
+> - **[第 6 章 PPT P33](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) 两题**：① `20GB` 分区、`1KB` 块 → `20M` 块（`25 bit → 3.5B`）→ FAT 占 **`70MB`**；② `10GB` 分区、`4KB` 块 → `2.5M` 块（`2²¹ < 2.5M < 2²²`，`22 bit → 3B`）→ FAT 占 **`7.5MB`**。
 
 #### 2. UNIX / Ext2 混合索引结构
 
@@ -1451,7 +1631,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 - **常见配置**：UNIX System V 教材常为 **10 直接** + 1 一级 + 1 二级 + 1 三级（13 项）；Linux Ext2/Ext3 常为 **12 直接** + 1 一级 + 1 二级 + 1 三级（15 项，2023–2024 大题 2）。做题始终以题干给定项数为准（如 2024–2025 Q15 曾考“10 直接 + 3 一级 + 1 四级”）。
 
-> **例题 6.2：UNIX / Ext2 混合索引综合计算（2024–2025 大题 3 同款）**
+> [!EXAMPLE] 例题 6.2：UNIX / Ext2 混合索引综合计算（2024–2025 大题 3 同款）
 > 盘块 `4KB`，盘块号 `4B`，inode 含 **10 直接 + 1 一级间接 + 1 二级间接 + 1 三级间接**，inode 已在内存。求：
 > （1）**最大单文件长度**与**最大可管理磁盘空间**；
 > （2）访问逻辑偏移 **`500KB`** 处走哪级索引、查第几项、访盘几次？
@@ -1483,10 +1663,10 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   - 二级索引块下标 = `⌊3062 ÷ 1024⌋ = 2`；对应一级索引块下标 = `3062 mod 1024 = 1014`；总访盘 **3 次**。
 - **（5）逻辑索引表位置**：放**文件头部**。头部块对应直接与一级间接索引，访盘仅需 **1～2 次**；中部与尾部多落入二、三级间接索引，需 **3～4 次**。高频检索的逻辑索引表放头部可显著减少 I/O。
 
-> **延伸考点：文件数双瓶颈计算（2023–2024 大题 2(2)）**
+> [!TIP] 延伸考点：文件数双瓶颈计算（2023–2024 大题 2(2)）
 > 每个文件同时消耗**数据块**和 **1 个 inode**。例如磁盘有 `1M` 个 inode 盘块（每块 `4KB ÷ 64B = 64` 个 inode → 最多 `64M` 个文件），`512M` 个数据盘块存 `6000B` 文件（每个占 `⌈6000 ÷ 4096⌉ = 2` 块 → 数据区最多存 `256M` 个），最多存放文件数 = `min(64M, 256M) = 64M` 个（受限于 inode 数）。
 
-> **例题 6.2B（[第 6 章 PPT P52–57](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：非整除索引、5 种结构偏移 6300 与间接盘块数**
+> [!EXAMPLE] 例题 6.2B（[第 6 章 PPT P52–57](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：非整除索引、5 种结构偏移 6300 与间接盘块数
 > **（A）非整除索引上限（[第 6 章 PPT P52–53](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)，含勘误）**：盘块 `512B`，块号 `3B`，求 1/2/3 级索引最大文件及最大磁盘空间。
 > **（B）5 种物理结构转换字节偏移 `6300`（[第 6 章 PPT P57](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：盘块 `1KB`，块号 `4B`，求逻辑块号、块内偏移及各结构定位方式。
 > **（C）UNIX 混合索引“间接盘块数”计算（HDUHomework [第 6 章 PPT P125](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：10 直接 + 1/2/3 级，盘块 `512B`，块号 `4B`，求 `1MB` 与 `20MB` 文件各占多少**间接盘块**？
@@ -1503,6 +1683,24 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   - `20MB = 40960` 块：扣 `10 + 128 + 128²(16384) = 16522` 块，剩 `24438` 块走三级 → `1`（三级）+ `(1 + ⌈24438 ÷ 16384⌉ = 3)`（二级）+ `(1 + 128 + ⌈24438 ÷ 128⌉ = 320)`（一级）= **`324` 个间接盘块**。
 - **（D）**：越界检查 `0 ≤ b < 块数` → 算第 `k = ⌊b ÷ 511⌋` 个索引块与块内下标 `r = b mod 511` → 从首索引块顺末字指针读盘 `k + 1` 次，取第 `r` 项即物理块号。
 
+> [!EXAMPLE] 例题 6.2C（[第 6 章 PPT P13–15、P49–51、P58–59](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：物理结构客观题 6 例 & 6 直接+2 一级+1 二级混合索引
+> **（A）物理结构经典 6 题（P49–51）**：
+> 1. 经常随机存取且长度动态增长宜选（ ）；
+> 2. 1000 个逻辑记录（1 记录 = 1 块），每块存 10 个索引表目，最高级占 1 块，至少建（ ）级索引；
+> 3. 二级索引文件目录已在内存，存取某盘块通常访盘（ ）次；
+> 4. 100 块文件索引信息全在内存，哪种操作**不需任何磁盘 I/O**？（将末块移到文件头部：A. 连续 B. 单级索引 C. 隐式链接）；
+> 5. CD-ROM 视频快速随机播放性能最好的是（ ）结构；
+> 6. 物理结构选型：① 快速访问、少更新、常随机；② 快速、常更新、常顺序；③ 快速、常更新、常随机。
+> **（B）混合索引小组讨论（P58–59）**：盘块 `1KB`，块号 `4B`，inode 含 **6 直接 + 2 一级间接 + 1 二级间接**。求：① 最大文件长度；② 最大磁盘空间；③ 两者分别由哪些因素决定；④ inode 在内存时访问第 `500000` 字节需读盘几次？
+
+**解答**：
+- **（A）**：1. **索引分配**；2. `10³ = 1000` → **`3` 级索引**；3. **`3` 次**（2 级 + 1 级 + 数据块）；4. **B（单级索引，仅调整内存索引表表项顺序）**；5. **连续结构**；6. 依次选 **连续结构、链接结构、索引结构**。（另 P13–15 要点：不便于扩充 = 连续文件；不具直接随机读写 = 链接结构；磁盘顺序文件改内容不一定复制整文件，插入新记录须复制整文件。）
+- **（B）混合索引**：每索引块存 `1KB ÷ 4B = 256` 项。
+  1. **最大文件** = `(6 + 2 × 256 + 256²) × 1KB = (6 + 512 + 65536) KB =` **`66054KB ≈ 64.5MB`**；
+  2. **最大磁盘** = `2³² × 1KB =` **`4TB`**；
+  3. **决定因素**：最大文件取决于**盘块大小、块号长度与索引级数/项数配置**；最大磁盘取决于**盘块号位数与盘块大小**；
+  4. **第 `500000` 字节**：`500000 ÷ 1024 = 488 余 288`，落在第 2 个一级索引块内（直接占 `0～5`，第 1 一级占 `6～261`，第 2 一级占 `262～517`）→ inode 已在内存，需读盘 **`2` 次**（1 次一级索引块 + 1 次数据块）。
+
 ### 6.2 目录、inode、共享链接与权限
 
 #### 1. FCB 与索引节点（inode）
@@ -1511,11 +1709,11 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 1. **目录项**：仅存 `(文件名, inode 编号)`（如 `16B`）；
 2. **inode**：存放文件其余全部属性与物理块指针。
 
-收益：原 `64B` FCB 每 `4KB` 盘块仅装 64 项；拆为 `16B` 目录项后每块装 256 项，目录块数缩为 `1/4`，顺序查找平均访盘次数 `(N + 1) ÷ 2` 降为原来的 `1/4`（如 PPT 经典题：512B 盘块、254 个 64B FCB 占 32 块，分解前平均 `(1+32)÷2 = 16.5` 次；拆为 10B 符号目录项 + 56B 基本目录项后占 5 块，平均 `(1+5)÷2 + 1 = 4` 次）。
+收益：原 `64B` FCB 每 `4KB` 盘块仅装 64 项；拆为 `16B` 目录项后每块装 256 项，目录块数缩为 `1/4`，顺序查找平均访盘次数 `(N + 1) ÷ 2` 降为原来的 `1/4`（**[第 6 章 PPT P73](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) 例题**：512B 盘块、256 个 64B FCB [文件名 8B、inode 号 2B]：引入前占 `64 × 256 ÷ 512 = 32` 块，平均 `(32 + 1) ÷ 2 =` **`16.5` 次**；引入后符号目录项 10B 占 `10 × 256 ÷ 512 = 5` 块，平均 `(5 + 1) ÷ 2 + 1 =` **`4` 次**）。
 - **磁盘 inode vs 内存 inode**：内存 inode 在磁盘 inode 基础上额外增加**状态位（上锁/修改）、访问计数、逻辑设备号、链接指针**。
 - **双进程共享同一文件的偏移量辨析（PPT 重点）**：内核仅维护 **1 个内存 inode**；若两进程**各自 `open()`**，各建 1 条系统打开文件表项（`struct file`），**读写偏移各自独立**；若经 **`fork()` 继承**文件描述符，则指向同一 `struct file`，**读写偏移共享且同步变化**。
 
-> **例题 6.3：多级绝对路径与单级目录访盘次数（2024–2025 大题 4 / 2021–2022 大题 7）**
+> [!EXAMPLE] 例题 6.3：多级绝对路径与单级目录访盘次数（2024–2025 大题 4 / 2021–2022 大题 7）
 > 树形多级目录采用 inode，**根目录盘块已常驻内存**，各子目录目录项均占 **1 块**。求：
 > （1）打开 `/home/user/test.pak`（将目标文件 inode 读入内存）的步骤与访盘次数；
 > （2）若已缓存 `/home/user` 目录块，继续打开并读取 `/home/user/work.pak` 某数据块（物理结构为**纯 3 级索引**），再访盘几次？
@@ -1533,7 +1731,21 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 - **（3）单级目录平均访盘**：
   - 查 2 个目录块平均 `(1 + 2) ÷ 2 = 1.5` 次 + 读 FCB 1 次 = **`2.5` 次**。（若用 HASH 查找遇到冲突，采用拉链法或开放定址法并比对完整文件名。）
 
-> **易错辨析：`open` vs `close`（2024–2025 Q20 / 2023–2024 Q19）**
+> [!EXAMPLE] 例题 6.3B（[第 6 章 PPT P82–87](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：隐式链接多级目录 `/A/D/G/I/K`、树形目录访盘与文件系统选型
+> **（A）隐式链接多级目录（P83–84）**：盘块 `1KB`，块号 `4B`，根目录常驻内存，目录采用隐式链接，每目录最多 40 项（每块 10 项 → 最多 4 块；图中子目录 `A` 仅 1 块、`D/G/I` 最多 4 块）。求：① UNIX 混合索引（10 直接 + 1 一级 + 1 二级）读 `/A/D/G/I/K` 第 `10000` 块最少、最多访盘次数；② 普通文件隐式链接读第 `200` 块最少、最多访盘次数。
+> **（B）树形目录串联 vs 连续（P85–86，华科真题）**：盘块 `512B`，文件 `A` 含 `590` 个逻辑记录（每记录 `255B`，每块 2 条），目录项 `127B`（每块 4 项），根目录常驻内存，路径 `/root/usr/user1/mytext/A`（`usr` 4 项、`user1` 3 项、`mytext` 2 项）。① 串联结构将 `A` 全读入内存至少访盘几次？② 连续结构读逻辑记录号 `480` 至少访盘几次？
+> **（C）目录思考与文件系统设计（P82、P87）**：① 单级目录用 `/` 拼接路径模拟多级目录，若文件名限长 10 字符最多模拟几级？② 需频繁随机访问与修改、中小文件为主偶有大文件、且检索快，应选何种物理结构与目录结构？
+
+**解答**：
+- **（A）`/A/D/G/I/K`**：先查 `K` 的 FCB——最少每次在首块命中，读 `A, D, G, I` 各 1 块 = **`4` 次**；最多读 `A` 首块 + `D, G, I` 各 4 块 = `1 + 4 × 3 =` **`13` 次**（若 `A` 亦满 4 块则为 `16` 次）。
+  1. UNIX 每块 `256` 项，第 `10000` 块 `> 10 + 256` 走二级索引（读 2 级 + 1 级 + 数据块 = `3` 次）→ 最少 `4 + 3 =` **`7` 次**，最多 `13 + 3 =` **`16` 次**；
+  2. 隐式链接顺链读第 `200` 块需 `200` 次 → 最少 `4 + 200 =` **`204` 次**，最多 `13 + 200 =` **`213` 次**。
+- **（B）`/root/usr/user1/mytext/A`**：`usr, user1, mytext` 均 `≤ 4` 项各占 1 块，寻得文件 `A` 的 FCB 需读盘 **`3` 次**。
+  1. 串联结构：`590 ÷ 2 = 295` 块 → 至少 `3 + 295 =` **`298` 次**；
+  2. 连续结构：得首块 `S` 后直算目标块 `S + ⌊480 ÷ 2⌋ = S + 240`，读 1 次数据块 → 至少 `3 + 1 =` **`4` 次**。
+- **（C）**：① 每级至少 2 字符（如 `/a`），10 字符最多模拟 **`5` 级**（`/a/b/c/d/e`）；② 物理结构选 **UNIX 混合索引**（兼顾小文件直接访问速度、大文件容量与动态修改），目录结构选 **树形多级目录 + inode 分解（符号目录项）+ 当前工作目录/内存目录缓存**。
+
+> [!WARNING] 易错辨析：`open` vs `close`（2024–2025 Q20 / 2023–2024 Q19）
 > `open` 检查权限、将外存 inode 读入内存并在打开文件表建项；`close` 仅释放**内存**打开文件表项与内存 inode，**不删除外存目录项、外存 inode，也不减链接计数 `count`**（删除链接是 `unlink`/`rm` 的操作）。
 
 #### 2. 硬链接 vs 软链接（符号链接）
@@ -1547,6 +1759,11 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 - **inode `count` 计数规律（2023–2024 大题 6）**：`touch f1` → `count = 1`；`ln f1 f2` → `f1` 计数 `+1`；`ln -s f1 f3` → `f1` 计数不变，`f3` 计数 `1`；`mkdir dir1` → 空目录计数为 **`2`**（父目录项 + 自身 `.`）；新建子目录 `mkdir dir1/dir2` → `dir2` 计数 `2`，因其 `..` 指向 `dir1`，**`dir1` 计数增至 `3`**。
 - **文件保护与一致性检查**：访问控制矩阵按**列**划分 = **访问控制表（ACL，按文件存）**，按**行**划分 = **用户权限表/能力表（按用户存）**；备份分全量转储与增量转储；一致性检查若 `count > 实际目录项数` 则文件无法回收浪费空间，若 `count < 实际目录项数` 则提前删除产生悬空指针。
+
+> [!TIP] PPT 目录与文件保护课堂题（[第 6 章 PPT P62–64、P108–109](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）
+> 1. **目录客观题（P62–64）**：目录最主要作用 = **按名存取**；UNIX 目录项存 **文件名 + inode 指针**（inode 中**不含文件名**）；绝对路径从**根目录**起，相对路径从**当前目录**起；二级/三级/多级目录均可解决命名冲突。
+> 2. **保护判断与填空（P108）**：文件保护机制包括**增量转存、多级目录、ACL**（成组链接是空闲空间管理）；共享 inode 防悬空指针靠**链接计数 `count`**；权限由用户访问表+目录权限+文件属性共同决定（**✓**）；文件与目录项一一对应（**✗**，硬链接多对一）；符号链接创建新文件（**✓**）。
+> 3. **保护机制三场景选型（P109）**：① 仅甲的同事可访 → **RWX 同组权限（或 ACL）**；② 乙、丙共享秘密文件 → **存取控制表 ACL**；③ 丁公开文件 → **RWX `other` 读权限**。
 
 #### 3. Linux VFS、Ext2/Ext4 与文件权限（2025 大纲第 6 章重点/难点）
 
@@ -1571,24 +1788,24 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 | **位示图法** | 1 bit 对应 1 盘块（如 `0` 空闲、`1` 已分配） | 查找快、易找连续块；Linux 用于管理 inode（2021–2022 Q16） |
 | **成组链接法** | 每 100 块为一组，每组首块记下组空闲块号；当前第一组栈存于内存**超级块** | **分配时弹出栈顶**（若 `S_nfree == 1`，先把该组长块内下一组信息读入超级块再分配它；若栈底为 `0` 则无空闲块）；**回收时压入栈顶**（若栈已满 100 块，先把栈内 100 个块号写入新回收块 `b`，再重置 `S_nfree = 1, S_free[0] = b`） |
 
-> **例题 6.4：位示图 + 磁盘三维编址（LBA ↔ CHS）双向换算 & 成组链接栈（PPT 必刷）**
+> [!EXAMPLE] 例题 6.4：位示图 + 磁盘三维编址（LBA ↔ CHS）双向换算 & 成组链接栈（PPT 必刷）
 > **（A）位示图与 LBA ↔ CHS 公式**：
 > - 位示图每行 `n` 位：从 0 计 `i = ⌊b ÷ n⌋, j = b mod n, b = i × n + j`；从 1 计 `i = ⌊(b - 1) ÷ n⌋ + 1, j = (b - 1) mod n + 1, b = (i - 1) × n + j`。
 > - 磁盘 `L` 柱面、`M` 磁头、`N` 扇区/道（柱面/磁头从 0 计）：
 >   - **扇区从 0 计**：`b = i × (M × N) + j × N + k`；反推 `i = ⌊b ÷ (MN)⌋`，`j = ⌊(b mod MN) ÷ N⌋`，`k = b mod N`。
 >   - **扇区从 1 计（标准 CHS）**：`b = i × (M × N) + j × N + (k - 1)`，反推时 `k` 末尾 `+ 1`。
 >
-> **（B）PPT 综合计算（[第 6 章 PPT P134–135](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：100 柱面、8 磁头、4 扇区/道（均从 0 编号），16 位字长 × 200 字位示图（从 0 编号）。① 分配第 `15` 字第 `7` 位对应哪一物理位置？② 回收 `(56 柱面, 6 磁头, 3 扇区)` 应将位示图哪一位置 0？③ `256GB` 磁盘、`4KB` 盘块，位示图占几 MB？
-> **（C）成组链接栈演变（[第 6 章 PPT P97–105](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) & 期末练习题）**：超级块栈现有 `S_nfree = 98`（栈顶三项自下而上为 `... 145, 151, 201`），依次释放 `156#, 160#, 220#` 3 块后，再申请分配 5 块，求栈变化与分配块号。
+> **（B）PPT 综合计算（[第 6 章 PPT P95、P134–135](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：① 32 位字长位示图（从 0 编号）分配 `4195` 号物理块，应改哪一字哪一位？② 100 柱面、8 磁头、4 扇区/道（均从 0 编号），16 位字长 × 200 字位示图（从 0 编号）：分配第 `15` 字第 `7` 位对应哪一物理位置？回收 `(56 柱面, 6 磁头, 3 扇区)` 应将哪一位置 0？③ `256GB` 磁盘、`4KB` 盘块，位示图占几 MB？
+> **（C）成组链接栈演变（[第 6 章 PPT P103–105](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：超级块栈现有 `S_nfree = 98`（自底向上 `120, 121, 122, ..., 499, 500`），① 依次释放 `600#, 601#, 602#, 201#` 4 块；② 再申请分配 5 块，求栈变化与分配块号。
 
 **解答**：
-- **（B）**：每柱面 `M × N = 8 × 4 = 32` 块。
-  1. `b = 15 × 16 + 7 = 247` → 柱面 `⌊247 ÷ 32⌋ = 7`，余 `23` → 磁头 `⌊23 ÷ 4⌋ = 5`，扇区 `23 mod 4 = 3` → **`(7 柱面, 5 磁头, 3 扇区)`**；
-  2. `b = 56 × 32 + 6 × 4 + 3 = 1819` → 字号 `⌊1819 ÷ 16⌋ = 113`，位号 `1819 mod 16 = 11` → **第 `113` 字第 `11` 位置 `0`**；
+- **（B）**：
+  1. `4195 ÷ 32 = 131 余 3` → **第 `131` 字第 `3` 位置 `1`**；
+  2. 每柱面 `M × N = 8 × 4 = 32` 块：`b = 15 × 16 + 7 = 247` → 柱面 `⌊247 ÷ 32⌋ = 7`，余 `23` → 磁头 `⌊23 ÷ 4⌋ = 5`，扇区 `23 mod 4 = 3` → **`(7 柱面, 5 磁头, 3 扇区)`**；回收 `b = 56 × 32 + 6 × 4 + 3 = 1819` → 字号 `⌊1819 ÷ 16⌋ = 113`，位号 `1819 mod 16 = 11` → **第 `113` 字第 `11` 位置 `0`**；
   3. `256GB ÷ 4KB = 64M` 块 → `64M bit ÷ 8 =` **`8MB`**。
 - **（C）成组链接栈**：
-  - 释放 `156#`（`S_nfree = 99`）、释放 `160#`（`S_nfree = 100`，栈满！）→ 释放 `220#` 时把栈内全部 100 块号写入 `220#` 盘块，栈重置为 **`S_nfree = 1, S_free[0] = 220`**；
-  - 申请分配 5 块（LIFO 弹出）：① 遇 `S_nfree == 1` 先将 `220#` 内容读回栈（恢复 `100` 块）并分配 **`220#`**；② 依次弹出栈顶分配 **`160#, 156#, 201#, 151#`**，最终剩 `S_nfree = 96`（栈顶 `145`）。
+  - ① 依次释放：放 `600#` → `S_nfree = 99`（顶 `600`）；放 `601#` → `S_nfree = 100`（栈满！顶 `601`）；放 `602#` → 把栈内 100 块号写入 `602#` 盘块，栈重置为 `S_nfree = 1, [602]`；放 `201#` → **`S_nfree = 2, [602, 201]`**。
+  - ② 再分配 5 块（严格 LIFO 出栈）：先弹 **`201#`** → 剩 `S_nfree = 1` 时先将 `602#` 内原 100 块读回超级块栈并分配 **`602#`** → 再依次弹栈顶 **`601#, 600#, 500#`**（共分得 `201#, 602#, 601#, 600#, 500#`），最终栈剩 **`S_nfree = 97`**（`120, ..., 499`）。
 
 ### 6.4 磁盘访问时间与移臂调度
 
@@ -1611,7 +1828,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 ![磁盘移臂调度算法轨迹对比图](images/os_guide_bw/12_disk_scan_compare.png)
 
-> **例题 6.5：磁盘访问时间与四种移臂调度对比**
+> [!EXAMPLE] 例题 6.5：磁盘访问时间与四种移臂调度对比
 > **（A）**磁盘转速 `6000 RPM`，每道 `10` 块，磁臂启动 `2ms`，跨 1 道 `0.5ms`。磁头在 `50` 号道，求读 `80` 号道 1 块的平均访问时间。
 > **（B）**磁道 `0～199`，磁头现位于 **`53` 号道**并向**增大方向**移动，请求队列：`98, 183, 37, 122, 14, 124, 65, 67`（8 个）。按“至最远请求即折返”约定，求 **FCFS、SSTF、SCAN、C-SCAN** 的访问顺序、总寻道与平均寻道长度。
 
@@ -1630,14 +1847,29 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   4. **C-SCAN**：`53 → 65 → 67 → 98 → 122 → 124 → 183 → 14 → 37`
      - 总寻道 = `(183 - 53) + (183 - 14) + (37 - 14) = 130 + 169 + 23 = 322` 道；平均 = `322 ÷ 8 = 40.25` 道。
 
-> **易错辨析：SCAN / C-SCAN 折返边界约定与“隐含方向”判法（[视频 P4](https://www.bilibili.com/video/BV1qd4y177eA?p=4)）**
+> [!WARNING] 易错辨析：SCAN / C-SCAN 折返边界约定与“隐含方向”判法（[视频 P4](https://www.bilibili.com/video/BV1qd4y177eA?p=4)）
 > - 杭电历年参考答案默认采用**至最远请求即折返**（LOOK / C-LOOK 风格）；仅当题干明确要求移至最外/最内物理边界（`0` 或 `199`）时，才计入到边界的寻道距离。
 > - **[速成视频 P4](https://www.bilibili.com/video/BV1qd4y177eA?p=4) 高频练题（由历史磁道判方向）**：磁道 `0～8191`，**刚完成 `1250`、当前在 `3500`**（说明磁头正沿**增大方向**移动），请求队列 `1000, 4000, 3300, 5600, 1300, 6000, 1200, 2500`：
 >   - **FCFS**：总寻道 `2500 + 3000 + 700 + 2300 + 4300 + 4700 + 4800 + 1300 = 23600`，平均 **`2950`**；
 >   - **SSTF**：`3500 → 3300 → 4000 → 2500 → 1300 → 1200 → 1000 → 5600 → 6000`，总寻道 `8900`，平均 **`1112.5`**；
 >   - **SCAN**：先递增 `3500 → 4000 → 5600 → 6000`，再折返 `3300 → 2500 → 1300 → 1200 → 1000`，总寻道 `(6000 - 3500) + (6000 - 1000) = 7500`，平均 **`937.5`**。
 
-> **例题 6.6（[第 6 章 PPT P138–139、P151–154](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：单磁道交叉优化、移臂+旋转调度、FAT+磁盘总耗时**
+> [!EXAMPLE] 例题 6.5B（[第 6 章 PPT P148–150](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：磁头 100 号道 9 请求六算法全对比（含 N-Step-SCAN N=4 与 FSCAN）
+> 当前磁头在 **`100`** 号磁道并向**增大方向**移动，请求队列：`23, 376, 205, 132, 61, 190, 29, 4, 40`（9 个），分别求 **FCFS、SSTF、SCAN、C-SCAN、N-Step-SCAN（`N = 4`）、FSCAN** 的调度顺序、总寻道距离与平均寻道距离。
+
+**解答**：
+- **FCFS**：`23, 376, 205, 132, 61, 190, 29, 4, 40` → 总 **`1096`**，平均 **`121.78`**。
+- **SSTF**：`132, 190, 205, 61, 40, 29, 23, 4, 376` → 总 **`678`**，平均 **`75.33`**。
+- **SCAN**：`132, 190, 205, 376, 61, 40, 29, 23, 4` → 总 **`648`**，平均 **`72.00`**。
+- **C-SCAN**：`132, 190, 205, 376, 4, 23, 29, 40, 61` → 总 **`705`**，平均 **`78.33`**。
+- **N-Step-SCAN（`N = 4`）**：按到达切为 3 个子队列 `[23, 376, 205, 132]`、`[61, 190, 29, 40]`、`[4]`，**队列间 FCFS、队列内 SCAN**：
+  - 组 1（从 100 向大）：`132 → 205 → 376 → 23`（走 `32 + 73 + 171 + 353 = 629`，结束于 23 并折返向大）；
+  - 组 2（从 23 向大）：`29 → 40 → 61 → 190`（走 `6 + 11 + 21 + 129 = 167`）；
+  - 组 3（从 190 赴 4）：`4`（走 `186`）；
+  - 顺序 **`132, 205, 376, 23, 29, 40, 61, 190, 4`** → 总 **`982`**，平均 **`109.11`**。
+- **FSCAN**：本题无扫描期间新到达请求，全部 9 项均在首队列，结果与 **SCAN** 一致（总 **`648`**，平均 **`72.00`**）。
+
+> [!EXAMPLE] 例题 6.6（[第 6 章 PPT P138–139、P151–154](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：单磁道交叉优化、移臂+旋转调度、FAT+磁盘总耗时
 > **（A）单磁道交叉存放优化（[第 6 章 PPT P138–139](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：5 个记录 `A, B, C, D, E` 存于同一磁道（每道恰存 5 记录），转速 `30ms/转`，每读 1 记录后 CPU 处理 `6ms`。求顺序存放总耗时及优化排布与最短时间。
 > **（B）移臂 + 旋转调度综合排序（[第 6 章 PPT P151–152](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：存取臂现处 `6#` 柱面，6 个请求 `(序号: 柱面, 磁头, 块号)` 为 `1:(7,6,3), 2:(5,5,6), 3:(15,10,6), 4:(7,4,4), 5:(20,9,5), 6:(5,15,2)`，求最省时间顺序。
 > **（C）FAT（未驻内存）+ 磁盘访问总耗时（[第 6 章 PPT P153–154](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：FAT 表项 `4B`，20KB 文件存于 `50, 1500, 80, 300, 1800` 号磁道（`4KB`/块，1 道 = 1 块）；磁头现处 `100#`，跨道 `1ms`，转速 `7200 RPM`，读速 `100MB/s`；FAT 从 `0#` 块起且不在内存，FIFO 调度。求随机读文件 `12KB` 起 `8KB`（即第 3 块 `300#` 与第 4 块 `1800#`）总耗时。
