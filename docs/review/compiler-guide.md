@@ -1,6 +1,6 @@
 # 编译原理复习资料
 
-[返回目录](index.md) ｜ [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%860%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx) · [CZQ 复习 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0CZQ.pptx) · [9 张思维导图](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE) · [作业答案](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB) · [大纲与教材](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%BA%90)
+[返回目录](index.md) ｜ [下载 DOCX](docx/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[王荣波复习 PPT](https://github.com/HDU-Course/HDU-FinalExamPaper/blob/main/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0-2021-2-%E7%8E%8B%E8%8D%A3%E6%B3%A2.pptx) · [CZQ 复习 PPT](https://github.com/xiao-jay/HDU_data/blob/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0CZQ.pptx) · [9 张思维导图](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%80%9D%E7%BB%B4%E5%AF%BC%E5%9B%BE) · [作业答案](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E6%9C%9F%E6%9C%AB) · [大纲与教材](https://github.com/xiao-jay/HDU_data/tree/master/Honor_College/%E5%A4%A7%E4%BA%8C/%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E8%AF%BE%E7%A8%8B%E8%B5%84%E6%BA%90)
 
 ---
 
@@ -202,7 +202,7 @@
 
 ![乔姆斯基四型文法包含关系与句型T+T*F+id语法树短语句柄图解](images/compiler_guide_bw/02_chomsky_and_parse_tree.png)
 
-| 核心概念 | 形式化定义 | 画树秒杀判法（0 基础直接读树） | 易错点提示 |
+| 核心概念 | 形式化定义 | 画树判法 | 易错点提示 |
 | :--- | :--- | :--- | :--- |
 | **短语（Phrase）** | `S ⇒* αAδ` 且 `A ⇒⁺ β`，称 `β` 是相对于 `A` 的短语 | 找树中**每一个内部节点 `A`**（至少展开 1 步，非叶节点），把以 `A` 为根的整棵子树所有叶子从左到右拼起来 | 1. 整个句型自身恒为相对于 `S` 的短语；<br>2. 单链推导（如 `T→F→id`）会导致同一子串相对多个非终结符都是短语，考题要求注明括号内非终结符 |
 | **直接短语（简单短语）** | `S ⇒* αAδ` 且 **`A ⇒ β`**（恰好一步推导） | 找树中**高度恰好为 1** 的子树（该内部节点的直接子节点**全都是叶子**），拼出叶子串 | 一个句型可以有**多个**直接短语（2016 判断 Q3 错！） |

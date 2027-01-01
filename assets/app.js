@@ -2,9 +2,9 @@
   const TABS = {
     exams: { type: "md", path: "docs/exams.md", title: "期末试卷", navTab: "exams", baseDir: "docs/" },
     review: { type: "md", path: "docs/review/index.md", title: "精排复习资料", navTab: "review", baseDir: "docs/review/", showSwitcher: true },
-    "review-os-guide": { type: "md", path: "docs/review/os-guide.md", title: "操作系统 0 基础复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
-    "review-se-guide": { type: "md", path: "docs/review/se-guide.md", title: "软件工程 0 基础复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
-    "review-compiler-guide": { type: "md", path: "docs/review/compiler-guide.md", title: "编译原理 0 基础复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-os-guide": { type: "md", path: "docs/review/os-guide.md", title: "操作系统复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-se-guide": { type: "md", path: "docs/review/se-guide.md", title: "软件工程复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
+    "review-compiler-guide": { type: "md", path: "docs/review/compiler-guide.md", title: "编译原理复习资料", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
     "review-os-exams": { type: "md", path: "docs/review/os-exams.md", title: "操作系统历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
     "review-se-exams": { type: "md", path: "docs/review/se-exams.md", title: "软件工程历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
     "review-compiler-exams": { type: "md", path: "docs/review/compiler-exams.md", title: "编译原理历年真题卷合集", navTab: "review", baseDir: "docs/review/", reading: true, showSwitcher: true },
