@@ -1,6 +1,6 @@
 # 操作系统复习资料
 
-[返回目录](index.md) ｜ [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) · [第 1 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) · [第 2 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) · [第 3 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [第 4 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [第 5 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt) · [第 6 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) ｜ 补充：[专题 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/tree/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99) · [提纲与习题](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2)
+[返回目录](index.md) ｜ [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) · [第 1 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) · [第 2 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) · [第 3 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [第 4 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [第 5 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt) · [第 6 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) ｜ 补充：[概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [专题 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/tree/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99) · [提纲与习题](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2)
 
 ---
 
@@ -29,13 +29,14 @@
 
 ### 1.1 操作系统的定义与功能
 
-操作系统（Operating System, OS）位于计算机硬件与应用程序之间，承担两项核心任务：管理并分配 CPU、内存、外设和文件资源，同时屏蔽硬件细节，向上提供统一接口。
+操作系统（Operating System, OS）是控制和管理计算机硬件与软件资源、合理组织计算机工作流程、并方便用户使用的一组程序集合，位于硬件与应用程序之间。
 
-- **用户观点**：OS 是用户与硬件的接口，分为三类：
-  1. **联机命令接口**：交互式键盘命令与 Shell（如 bash），逐条解释执行；
-  2. **脱机命令接口**：批处理系统使用**作业控制语言（JCL）**编写**作业说明书**（含**基本情况、控制描述、资源要求**三要素）；
-  3. **程序接口**：**系统调用（System Call）**，供应用程序请求内核服务（另含图形接口 GUI）。
-- **资源管理观点**：OS 包含四大资源管理功能——**处理器管理（核心内层）、存储器管理、设备管理、文件管理**。
+- **用户观点**：OS 是用户与硬件的接口，分为两类——**操作接口**（含**联机命令接口**如 Shell、**脱机命令接口**用作业控制语言 JCL 编作业说明书[含基本情况/控制描述/资源要求三要素]、以及**图形接口 GUI**）与**程序接口**（**系统调用 System Call**，供程序请求内核服务）。
+- **资源管理观点**：OS 包含四大核心功能：
+  1. **处理机管理**：进程控制、进程同步、进程通信与调度（核心内层）；
+  2. **存储器管理**：内存分配、内存保护、**内存扩充（虚存）**与地址转换；
+  3. **设备管理**：缓冲区管理、设备分配与回收、设备驱动；
+  4. **文件与磁盘存储管理**：目录管理、文件读写、**存取控制（保护）**、磁盘空间分配与空闲空间管理。
 - **虚拟机观点**：无软件的硬件称为“裸机”；OS 覆盖在裸机之上，将其扩充为功能更强、易于使用的**虚拟机**。
 - **Linux 系统初启 4 阶段（[第 1 章 PPT P63–66](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx)）**：① 加电复位（`CS:IP → FFFF:0000`）→ ② BIOS 自检并读入 0 柱面 0 磁道 1 扇区 **MBR** → ③ **Boot Loader（如 GRUB）**载入内核映像 → ④ 内核初始化（`setup.s` 建 IDT/GDT 切保护模式 → 页表初始化 → `start_kernel()` 初始化调度/内存/文件系统并创建 1 号 `init` 进程 → `getty/login`）。
 
@@ -67,8 +68,8 @@ OS 的演进主线是缓解“高速 CPU 与慢速人工操作/I/O 设备之间�
 | **单道批处理** | 内存每次只装入 1 道作业，监督程序自动衔接 | 减少人工干预 | 作业 I/O 期间 CPU 仍完全空闲 |
 | **多道批处理** | 内存同时驻留多道作业；一道等 I/O 时 CPU 立即切换执行另一道 | **资源利用率高、系统吞吐量大**（设计首要目标） | **平均周转时间长、无交互能力**；引入前提之一是**硬件具备中断功能**（单核即可，不需多 CPU） |
 | **分时 OS** | 借助**时钟中断（定时器）**划分短时间片（如 10ms），轮流服务各终端 | **多路性、独立性、及时性、交互性（最关键）** | 不满足严格截止时间；用于解决多道批处理**人机交互差**的问题（如 UNIX/Linux/Windows） |
-| **实时 OS（RTOS）** | 在**规定截止时间内**完成外部事件响应并处理 | **高及时性、高可靠性**（交互性弱于分时） | 截止时间分**开始截止时间**与**完成截止时间**；硬实时（飞控、导弹，超时失效）；软实时（**机票订购、银行财务**）；批处理作业必含作业控制信息 |
-| **网络/分布式/嵌入式** | 网络 OS 强调资源共享；分布式 OS 多机透明协作如单机；嵌入式面向专用硬件 | 各有侧重 | 嵌入式代表：RT-Thread、FreeRTOS、鸿蒙 LiteOS |
+| **实时 OS（RTOS）** | 分**实时控制系统**与**实时信息处理系统**，在**规定截止时间内**完成外部事件响应并处理 | **高及时性、高可靠性**（另具多路性、独立性、交互性，交互性弱于分时） | 截止时间分**开始截止时间**与**完成截止时间**；硬实时（飞控、导弹，超时失效）；软实时（**机票订购、银行财务**）；批处理作业必含作业控制信息 |
+| **其它类型 OS** | **微机 OS**（个人电脑）、**网络 OS**（强调资源共享）、**分布式 OS**（多机透明协作如单机）、**嵌入式 OS**（专用硬件） | 各有侧重 | 嵌入式代表：RT-Thread、FreeRTOS、鸿蒙 LiteOS |
 
 ### 1.4 硬件基础：内核态/用户态、特权指令、中断与系统调用
 
@@ -261,7 +262,7 @@ printf("%d ", i);
 | **本质与寿命** | 静态文件，永久保存（不删除则一直存在） | 动态执行过程，有创建和撤销的生命周期 |
 | **组成结构** | 代码 + 静态数据 | **程序段 + 数据段 + 进程控制块（PCB）** |
 | **对应关系** | 一程序可对应多进程 | 一进程也可顺序执行多程序 |
-| **基本特征** | 顺序性、封闭性、可再现性 | **动态性（最基本）、并发性、独立性、异步性** |
+| **基本特征** | 顺序性、封闭性、可再现性 | **动态性（最基本）、并发性、独立性、异步性、结构性**（由程序与 PCB 组成） |
 
 #### 2. 进程控制块（PCB）
 
@@ -694,7 +695,7 @@ void Customer() {
 #### 1. 三级调度与抢占方式
 
 - **高级调度（作业调度）**：外存后备队列 → 内存就绪队列，建立 PCB，频率最低。
-- **中级调度（内存/对换调度）**：外存对换区 ↔ 内存就绪队列，挂起/激活进程以提高内存利用率与吞吐量。
+- **中级调度（内存/对换/交换调度）**：外存交换区 ↔ 内存就绪队列，把非执行进程换出外存、按需换入内存，以提高内存利用率与吞吐量。
 - **低级调度（进程调度）**：内存就绪队列 → CPU，频率最高（毫秒级），所有现代 OS 必备。
 - **非抢占式**：CPU 分配后一直运行到结束或阻塞，开销小但不适于分时/实时；**抢占式**：高优先级/更短进程到达或时间片用完时强行剥夺 CPU，响应快但切换开销大。
 
@@ -966,7 +967,8 @@ void Customer() {
 
 | 算法 | 空闲分区链排序 | 分配策略 | 特点 |
 | --- | --- | --- | --- |
-| **首次适应（FF）** | 按**地址由低到高** | 顺序找**第一个**能装下的空闲区 | 保留高地址大空闲区，综合性能常最好；低地址易碎 |
+| **首次适应（FF）** | 按**地址由低到高** | 每次从链首找**第一个**能装下的空闲区 | 保留高地址大空闲区，综合性能常最好；低地址易碎 |
+| **循环首次适应（NF）** | 按**地址由低到高**（循环链） | 从**上一次划分分区的下一个空闲区**开始循环查找 | 空闲分区分布更均匀、查找开销小，但缺乏大空闲区 |
 | **最佳适应（BF）** | 按**容量由小到大** | 找能装下且**容量最小**的空闲区 | 易切出大量极小不可用的外部碎片 |
 | **最坏适应（WF）** | 按**容量由大到小** | 总是切**最大**的空闲区 | 剩余块较大，但迅速消耗大空闲区，不利后续大作业 |
 
@@ -1107,7 +1109,8 @@ void Customer() {
 
 基于**程序局部性原理**（**时间局部性**：刚访问的指令/数据短期会再用；**空间局部性**：刚访问地址的相邻地址很快会用），OS 仅将当前工作所需页面装入内存，其余留存外存，访存缺失时触发缺页中断动态调入。
 
-- **三大特征**：**多次性、对换性、虚拟性**。虚拟地址空间最大容量受限于 **`min(CPU 地址总线寻址空间, 内存 + 外存)`**，并非仅由内存加硬盘决定（2023–2024 Q18）。
+- **三大特征与实现方式**：**多次性、对换性、虚拟性**；具**请求调入与置换（交换）**功能，由软硬件配合实现，主要实现方式为**请求分页**与**请求分段**（及请求段页式）。
+- **虚存容量辨析**：实际可用容量取决于**内存容量与外存交换空间容量**，最大容量受限于 **`min(CPU 地址总线寻址空间, 内存 + 外存)`**，并非仅由内存加硬盘决定（2023–2024 Q18）。
 - **请求分页页表项**：物理块号 + **存在位 P**（0 不在内存，1 在内存）+ **访问位 A** + **修改位 M**（脏位：1 淘汰须写回磁盘，0 直接丢弃）+ **外存地址**。
 - **缺页中断两特点（2021–2022 Q12）**：
   1. 属于**内中断（故障 Fault）**，在一条指令**执行期间**触发（单条指令可引发多次缺页——**[第 4 章 PPT P117](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) 例题**：按字节编址时，一条 16 位双操作数指令自身 2B 可跨 2 页，2 个 16 位操作数各可跨 2 页，单条指令最多触发 **`2 + 2 + 2 = 6` 次**缺页中断；按 16 位字编址则不跨页，最多 3 次）。
@@ -1263,9 +1266,9 @@ for (int j = 0; j < 100; j++)
 - **DMA 控制器 4 个内部寄存器（[第 5 章 PPT P26–32](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）**：**内存地址寄存器 MAR、字节计数器 DC、数据寄存器 DR、命令/状态寄存器 CR/SR**（**不含堆栈指针寄存器**）；传送过程窃取总线周期逐字/字节传送（`DC--`, `MAR++`），`DC == 0` 才中断 CPU。
 - **3 类 I/O 通道与三字（[第 5 章 PPT P18、P30](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt)）**：**字节多路通道**（分时控多台低/中速设备）、**数组选择通道**（独占控高速设备）、**数组多路通道**（分时控多台高速设备）；三字为 **通道地址字 CAW**（类似 PC）、**通道命令字 CCW**（类似 IR）、**通道状态字 CSW**（状态/出错）。
 
-### 5.3 缓冲管理：单缓冲 vs 双缓冲
+### 5.3 缓冲管理：四类缓冲与单/双缓冲计算
 
-引入缓冲区的 3 个目的：① **缓和 CPU 与 I/O 设备速度不匹配**（首要）；② **减少 CPU 中断频率**（2021–2022 Q25）；③ 解决数据粒度不匹配，提高 CPU 与 I/O 并行性。
+引入缓冲区的 3 个目的：① **缓和 CPU 与 I/O 设备速度不匹配**（首要）；② **减少 CPU 中断频率**（2021–2022 Q25）；③ 解决数据粒度不匹配，提高 CPU 与 I/O 并行性。按组织方式分为 4 类：**单缓冲、双缓冲、循环缓冲**（多个大小相等缓冲区连成循环队列，含 `Nextg`/`Nexti` 指针）与**缓冲池**。
 
 ![单缓冲与双缓冲流水线时间对比图（T=10, M=1, C=2）](images/os_guide_bw/10_single_double_buf.png)
 
@@ -1335,6 +1338,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 **逻辑结构与物理结构相互独立**（2024–2025 Q17、2021–2022 Q19）：逻辑连续的顺序文件在磁盘上可以离散存储（链接或索引）。
 
 - **逻辑结构**：**无结构文件（流式文件）**（字节流，如 `.txt`/`.c`）；**有结构文件（记录式文件）**（顺序文件 [串结构 vs 顺序结构，定长记录随机地址 `Ai = i × L`]、索引文件、索引顺序文件）。
+- **按存取控制（保护）划分**：**只读文件、可读写文件、可执行文件**。
 - **磁盘布局速记（Ch6 PPT）**：FAT 布局为 `引导区 | FAT1 | FAT2 | 根目录区 | 数据区`；UNIX S5FS 布局为 `引导块 | 超级块 | i节点表 | 数据区`。
 - **物理结构（磁盘块组织方式）**：
 
@@ -1577,7 +1581,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 ## 第7章 核心公式、PPT 勘误、Linux 命令与国产操作系统
 
-课件传送门：[操作系统复习提纲 DOC](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc) · [期末练习题与答案](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2) · [知识笔记 MD](https://github.com/imba-tjd/HDUHomework/blob/master/OperatingSystem/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86%E7%AC%94%E8%AE%B0.md)
+课件传送门：[核心概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [34 题在线版](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.md) · [操作系统复习提纲 DOC](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc) · [期末练习题与答案](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2) · [知识笔记 MD](https://github.com/imba-tjd/HDUHomework/blob/master/OperatingSystem/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86%E7%AC%94%E8%AE%B0.md)
 
 ### 7.1 核心公式速查表（25 条）
 
@@ -1667,7 +1671,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 | **华为鸿蒙（HarmonyOS / OpenHarmony）** | 华为 / 开放原子开源基金会 | **微内核架构**（HarmonyOS NEXT 全栈自研内核，去除 Linux 与 AOSP）：高可靠高安全、弹性可扩展（KB 到 GB 设备）、**分布式软总线**跨终端协同（2023–2024 Q15） | 手机、平板、穿戴、智慧屏、智能座舱、物联网 |
 | **华为欧拉（openEuler）** | 华为捐赠开放原子开源基金会 | 面向数字基础设施的开源 Linux 服务器系统，支持 x86/ARM(鲲鹏)/RISC-V 多样性算力；进程与文件管理针对多核高并发深度优化；支持**标准大页与大页池（HugePages）**，减少页表项和 TLB 缺失率，优化**大规模连续内存分配与访问**（2024–2025 Q24 & 2025 大纲第 3/4 章重点） | 云计算、运营商核心网、高并发数据库、AI 智算、边缘计算 |
 
-#### 2. 国产操作系统简答题（5 分）答题框架
+#### 3. 国产操作系统简答题（5 分）答题框架
 
 遇到发展自主可控国产操作系统的意义、挑战与思考类题目，按四点组织：
 1. **战略地位**：操作系统连接芯片硬件与上层应用，直接关系金融、电力、通信、国防等关键基础设施的供应链安全与信息安全。
