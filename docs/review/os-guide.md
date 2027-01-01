@@ -1,6 +1,6 @@
 # 操作系统复习资料
 
-[返回目录](index.md) ｜ [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) · [第 1 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) · [第 2 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) · [第 3 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [第 4 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [第 5 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt) · [第 6 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) ｜ 补充：[概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [专题 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/tree/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99) · [提纲与习题](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2)
+[返回目录](index.md) ｜ [下载 DOCX](docx/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F0%E5%9F%BA%E7%A1%80%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6) · [第 1 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%80%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%BC%95%E8%AE%BA.pptx) · [第 2 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%8C%E7%AB%A0%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80_812889356a9dbfbafbd21ec1a65767d4.pptx) · [第 3 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [第 4 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [第 5 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%BA%94%E7%AB%A0%20%20%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86.ppt) · [第 6 章](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) ｜ 补充：[B站大题速成 8P](https://www.bilibili.com/video/BV1qd4y177eA) · [概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [专题 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/tree/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99) · [提纲与习题](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2)
 
 ---
 
@@ -249,7 +249,7 @@ printf("%d ", i);
 
 ## 第2章 进程管理：进程、线程、同步互斥与调度
 
-课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [考点 4 互斥与同步 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B94%20%E4%BA%92%E6%96%A5%E4%B8%8E%E5%90%8C%E6%AD%A5.pdf) · [考点 5 调度 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B95%20%E8%B0%83%E5%BA%A6.pdf) · [考点 6 线程与管程 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B96%20%E7%BA%BF%E7%A8%8B_%E8%BF%9B%E7%A8%8B_%E7%AE%A1%E7%A8%8B.pdf)
+课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [视频 P5 调度](https://www.bilibili.com/video/BV1qd4y177eA?p=5) · [视频 P7 PV 操作](https://www.bilibili.com/video/BV1qd4y177eA?p=7) · [考点 4 互斥与同步 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B94%20%E4%BA%92%E6%96%A5%E4%B8%8E%E5%90%8C%E6%AD%A5.pdf) · [考点 5 调度 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B95%20%E8%B0%83%E5%BA%A6.pdf) · [考点 6 线程与管程 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B96%20%E7%BA%BF%E7%A8%8B_%E8%BF%9B%E7%A8%8B_%E7%AE%A1%E7%A8%8B.pdf)
 
 ### 2.1 进程概念、PCB 与地址空间布局
 
@@ -681,6 +681,54 @@ void Customer() {
 }
 ```
 
+**7. 三进程两缓冲区流水线 PV（[速成视频 P7](https://www.bilibili.com/video/BV1qd4y177eA?p=7)：`InP → buffer1 → CalP → buffer2 → OutP`）**
+输入进程 `InP` 接收数据放入 `buffer1`，计算进程 `CalP` 从 `buffer1` 取数计算后放入 `buffer2`，打印进程 `OutP` 从 `buffer2` 取数打印。本质为**两段串联的生产者-消费者**（单缓冲容量为 `1` 时 `empty = 1` 天然互斥，保留 `mutex1/mutex2` 可直接兼容容量为 `N` 的多缓冲写法；**务必先同步 `wait(empty/full)` 后互斥 `wait(mutex)`**）：
+
+```c
+semaphore empty1 = 1, full1 = 0, mutex1 = 1;  // buffer1 同步与互斥
+semaphore empty2 = 1, full2 = 0, mutex2 = 1;  // buffer2 同步与互斥
+
+void InP() {                    // 输入进程
+    while (true) {
+        data = input_from_keyboard();
+        wait(empty1);           // ① 同步 P：等 buffer1 有空位
+        wait(mutex1);           // ② 互斥 P：独占 buffer1
+        put_into(buffer1, data);
+        signal(mutex1);
+        signal(full1);          // ③ 唤醒计算进程
+    }
+}
+
+void CalP() {                   // 计算进程（先消费 buffer1，再生产 buffer2）
+    while (true) {
+        wait(full1);            // ① 等 buffer1 有数据
+        wait(mutex1);
+        x = take_from(buffer1);
+        signal(mutex1);
+        signal(empty1);         // ② 归还 buffer1 空位给输入进程
+
+        res = calculate(x);
+
+        wait(empty2);           // ③ 等 buffer2 有空位
+        wait(mutex2);
+        put_into(buffer2, res);
+        signal(mutex2);
+        signal(full2);          // ④ 唤醒打印进程
+    }
+}
+
+void OutP() {                   // 打印进程
+    while (true) {
+        wait(full2);            // ① 等 buffer2 有结果
+        wait(mutex2);
+        y = take_from(buffer2);
+        signal(mutex2);
+        signal(empty2);         // ② 归还 buffer2 空位给计算进程
+        print(y);
+    }
+}
+```
+
 ### 2.6 进程通信（IPC）
 
 | 通信方式 | 原理 | 核心考点 |
@@ -774,6 +822,11 @@ void Customer() {
 | **HRRN** | 8.00 | 2.56 | 兼顾短作业与长作业等待，无饥饿 | 每次调度前需重算响应比 |
 | **RR（q=2）** | 9.00 | 2.38 | **响应快、公平**，分时系统核心 | 时间片过小切换开销大，过大退化为 FCFS |
 
+> **速成视频补充练题（[视频 P5](https://www.bilibili.com/video/BV1qd4y177eA?p=5)）：5 进程 FCFS vs SJF**
+> 进程 `A(到达 0, 服务 4)`、`B(1, 3)`、`C(2, 5)`、`D(3, 2)`、`E(4, 4)`：
+> - **FCFS**：完成 `4, 7, 12, 14, 18`；周转 `4, 6, 10, 11, 14`（平均 **`9`**）；带权 `1, 2, 2, 5.5, 3.5`（平均 **`2.8`**）。
+> - **非抢占 SJF**：顺序 `A[0-4] → D[4-6] → B[6-9] → E[9-13] → C[13-18]`；周转 `A:4, B:8, C:16, D:3, E:9`（平均 **`8`**）；带权 `1, 8/3, 16/5, 3/2, 9/4`（平均 **`2.12`**）。
+
 > **延伸考点：调度时机陷阱、优先级、MLFQ、硬实时与 Linux CFS（2025 大纲 & PPT 3.5）**
 > - **可调度 vs 不可调度时机（PPT 经典陷阱）**：进程结束、创建新进程（抢占式）、系统调用返回用户态、**进程处于普通用户临界区时均可调度**；仅当处于**内核原子临界区（关中断/持自旋锁）、中断处理中、内核原语执行中**不可调度！
 > - **合理提升优先级的时机**：刚完成 I/O 转就绪、长期在就绪队列等待（**老化 Aging** 防饥饿）、刚被 V 操作唤醒（时间片耗尽应降级）。注意看清题目约定“**优先级数大优先还是数小优先**”！
@@ -787,7 +840,7 @@ void Customer() {
 
 ## 第3章 死锁与银行家算法
 
-课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [考点 7 死锁与银行家 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B97%20%E6%AD%BB%E9%94%81_%E9%93%B6%E8%A1%8C%E5%AE%B6%E7%AE%97%E6%B3%95.pdf)
+课件传送门：[第 3 章 进程管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E4%B8%89%E7%AB%A0%20%E8%BF%9B%E7%A8%8B%E7%AE%A1%E7%90%86.pptx) · [视频 P6 银行家算法](https://www.bilibili.com/video/BV1qd4y177eA?p=6) · [考点 7 死锁与银行家 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B97%20%E6%AD%BB%E9%94%81_%E9%93%B6%E8%A1%8C%E5%AE%B6%E7%AE%97%E6%B3%95.pdf)
 
 ### 3.1 死锁定义、四个必要条件与最小资源数公式
 
@@ -846,7 +899,7 @@ void Customer() {
    - 循环查找 `Finish[i] == false` 且 **`Need[i] ≤ Work`** 的进程 `Pi`；找到后更新 **`Work = Work + Allocation[i]`**，`Finish[i] = true`，记录入安全序列。
    - 若最终全部 `Finish == true`，系统安全，**正式批准分配**；否则系统进入不安全状态，**撤回第 3 步试探分配**，令 `Pi` 等待。
 
-> **例题 3.1：银行家算法全流程计算（安全性检查 + 批准 + 拒绝）**
+> **例题 3.1：银行家算法全流程计算（安全性检查 + 批准 + 拒绝，同[速成视频 P6](https://www.bilibili.com/video/BV1qd4y177eA?p=6)）**
 > 系统有 5 个进程 `P0～P4`，3 类资源总量 `A = 10, B = 5, C = 7`。T0 时刻状态见下表：
 > （1）求 `Need` 与 `Available`，判断 T0 是否安全并给出一个安全序列；
 > （2）若 `P1` 提出 `Request1 = (1, 0, 2)`，能否满足？
@@ -932,7 +985,7 @@ void Customer() {
 
 ## 第4章 存储器管理与虚拟内存
 
-课件传送门：[第 4 章 存储器管理.ppt](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [考点 8-1 内存管理 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-1%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf) · [考点 8-2 内存管理 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-2%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf)
+课件传送门：[第 4 章 存储器管理.ppt](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt) · [视频 P1 地址变换](https://www.bilibili.com/video/BV1qd4y177eA?p=1) · [视频 P2 分区分配](https://www.bilibili.com/video/BV1qd4y177eA?p=2) · [视频 P3 页面置换](https://www.bilibili.com/video/BV1qd4y177eA?p=3) · [考点 8-1 内存 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-1%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf) · [考点 8-2 内存 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B98-2%20%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86.pdf)
 
 ### 4.1 地址映射、重定位与存储保护
 
@@ -991,6 +1044,11 @@ void Customer() {
   - **WF**：`J1(150)` → ②（500→剩 350）；`J2(250)` → ②剩余区（350→剩 100）；`J3(80)` → ③（300→剩 220）。
 - **（2）分区回收**：`[300, 400)` 上下均邻接空闲区，三者合并为 **`[100KB, 900KB)`（起始 100KB，大小 800KB）**，删除原 `[400, 900)` 表项，**空闲分区数减 1**。
 
+> **速成视频补充练题（[视频 P2](https://www.bilibili.com/video/BV1qd4y177eA?p=2)）：动态分区 FF vs BF 求进程起始地址**
+> 空闲分区表：`1:(10K, 100K)`、`2:(200K, 30K)`、`3:(250K, 50K)`、`4:(320K, 150K)`、`5:(500K, 300K)`、`6:(850K, 220K)`，依次分配 `P0(200K)`、`P1(15K)`、`P2(100K)`、`P3(80K)`、`P4(20K)`（从低址切分）：
+> - **首次适应（FF）**：`P0 → 500K`（5 号剩 `700K/100K`）、`P1 → 10K`（1 号剩 `25K/85K`）、`P2 → 320K`（4 号剩 `420K/50K`）、`P3 → 25K`（1 号剩 `105K/5K`）、`P4 → 200K`（2 号剩 `220K/10K`）。
+> - **最佳适应（BF）**：`P0 → 850K`（6 号剩 `1050K/20K`）、`P1 → 1050K`（6 号剩 `1070K/5K`）、`P2 → 10K`（1 号用完）、`P3 → 320K`（4 号剩 `400K/70K`）、`P4 → 200K`（2 号剩 `220K/10K`）。
+
 #### 3. 伙伴系统（Buddy System，2025 大纲第 4 章重点）
 
 - **结构**：空闲块大小均为 `2^k` 页（`k = 0, 1, ..., m`），按大小挂在 `free_area[k]` 链表中（Linux 物理页框分配核心机制）。
@@ -1035,9 +1093,12 @@ void Customer() {
    - 二进制 `0001 1010 0101 1100` → 高 6 位 `000110` → **`P = 6`**。
    - 作业仅 6 页（合法 `0～5`），`P = 6 ≥ 6` → **触发地址越界中断**（越界检查先于缺页检查）。
 
-> **PPT 补充快题：位域反推与逻辑/物理位数（[第 4 章 PPT P74](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**
-> 1. 18 位逻辑地址（`11～17` 位页号、`0～10` 位偏移），作业 3 页装 `2, 3, 7` 块 → 最大逻辑空间 `2¹⁸ B = 256KB`，`2⁷ = 128` 页，页长 `2¹¹ B = 2KB`；`LA = 1500` 得 `P = 0, d = 1500` → `PA = 2 × 2048 + 1500 = 5596`；`LA = 10000` 得 `P = 4 ≥ 3` → 越界中断。
-> 2. 8 页逻辑空间、每页 `1024B`、映射 `32` 块物理内存 → 逻辑地址有效位 **`3 + 10 = 13`** 位，物理地址至少 **`5 + 10 = 15`** 位。
+> **PPT 与视频补充快题：1KB vs 4KB 同址变换（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）与位域反推（[第 4 章 PPT P74](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%9B%9B%E7%AB%A0%20%E5%AD%98%E5%82%A8%E5%99%A8%E7%AE%A1%E7%90%86.ppt)）**
+> 1. **1KB vs 4KB 同一逻辑地址对比（[速成视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）**：页表 `0～7` 依次为 `03, 07, 0B, 11, 1A, 1D, 20, 22`，求逻辑地址 `134DH`（二进制 **`0001 0011 0100 1101`**，注意视频板书误将 `3` 写为 `0110`，正确应为 `0011`）在页面 `1KB` 和 `4KB` 时的物理地址：
+>    - **`1KB = 2¹⁰`**（低 10 位偏移 `d = 34DH`，高 6 位页号 `P = 000100₂ = 4`）→ 查页表得块号 `1AH`（`011010₂`）→ 拼接 `0110 1011 0100 1101₂ =` **`6B4DH`**；
+>    - **`4KB = 2¹²`**（低 12 位偏移 `d = 34DH`，高 4 位页号 `P = 0001₂ = 1`）→ 查页表得块号 `07H` → 拼接得 **`734DH`**（`0734DH`）。
+> 2. 18 位逻辑地址（`11～17` 位页号、`0～10` 位偏移），作业 3 页装 `2, 3, 7` 块 → 最大逻辑空间 `2¹⁸ B = 256KB`，`2⁷ = 128` 页，页长 `2¹¹ B = 2KB`；`LA = 1500` 得 `P = 0, d = 1500` → `PA = 2 × 2048 + 1500 = 5596`；`LA = 10000` 得 `P = 4 ≥ 3` → 越界中断。
+> 3. 8 页逻辑空间、每页 `1024B`、映射 `32` 块物理内存 → 逻辑地址有效位 **`3 + 10 = 13`** 位，物理地址至少 **`5 + 10 = 15`** 位。
 
 #### 3. 多级页表级数与 TLB 有效访存时间（EAT）
 
@@ -1187,7 +1248,7 @@ void Customer() {
   - 步 7 访 `4`：位 2 `A=0` 直接换 `1` → `[(5,1), (2,1), (4,1)], ptr = 0`（缺 6）；
   - 步 8 访 `5` 命中；步 9 访 `3` 全清 0 后换 `5` → `[(3,1), (2,0), (4,0)], ptr = 1`（缺 7）；
   - 步 10 访 `2` 命中置 `(2,1)`；步 11 访 `5` 清位 1 为 0 后换位 2 `4` → `[(3,1), (2,0), (5,1)], ptr = 0`（缺 8）；步 12 访 `2` 命中。
-  - **结论**：简单 Clock 缺页 **`8` 次（`66.7%`）**。（另 `m = 4`、序列 `1,4,3,1,2,5,1,4,2,1,4,5` 时，LRU 缺页 6 次、简单 Clock 缺页 7 次。）
+  - **结论**：简单 Clock 缺页 **`8` 次（`66.7%`）**；同序列（亦为[速成视频 P3](https://www.bilibili.com/video/BV1qd4y177eA?p=3) 例题）下 **FIFO = `9` 次、LRU = `7` 次、OPT = `6` 次**（注：原[视频 P3](https://www.bilibili.com/video/BV1qd4y177eA?p=3) 末尾汇总页把 FIFO/LRU 误数成了 `8/6`，按逐列替换过程实算确为 `9` 次和 `7` 次）。（另 `m = 4`、序列 `1,4,3,1,2,5,1,4,2,1,4,5` 时，LRU 缺页 6 次、简单 Clock 缺页 7 次。）
 - **（B）缺页率上限**：`EAT = (1 - p) × 0.1 + p × 25000 = 0.1 + 24999.9p (μs)`；令 `0.1 + 24999.9p ≤ 0.1 × 1.1` → **`p ≤ 0.01 ÷ 24999.9 ≈ 4 × 10⁻⁷`**（每 250 万次访存最多缺页 1 次）。
 
 #### 3. 二维数组按行 vs 按列访问缺页计算
@@ -1331,7 +1392,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 ## 第6章 文件系统与磁盘调度
 
-课件传送门：[第 6 章 文件管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) · [考点 9 文件系统 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B99%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.pdf)
+课件传送门：[第 6 章 文件管理.pptx](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx) · [视频 P1 FAT 表](https://www.bilibili.com/video/BV1qd4y177eA?p=1) · [视频 P4 磁盘调度](https://www.bilibili.com/video/BV1qd4y177eA?p=4) · [考点 9 文件系统 PDF](https://github.com/windpupil/HDU-DigitalMediaTechnology/blob/main/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%80%83%E7%82%B99%20%E6%96%87%E4%BB%B6%E7%B3%BB%E7%BB%9F.pdf)
 
 ### 6.1 文件的逻辑结构与物理结构
 
@@ -1372,6 +1433,10 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   1. 文件总数据块 = `4GB ÷ 4KB = 2³² ÷ 2¹² = 2²⁰ = 1M` 块；每 FAT 盘块装 `4KB ÷ 4B = 1024 = 2¹⁰` 项 → 文件的 `2²⁰` 条表项最少占 `2²⁰ ÷ 2¹⁰ = 1024` 个 FAT 盘块。
   2. **最少访盘次数**（文件盘块物理连续，表项顺序落入连续 1024 个 FAT 盘块）：顺读 `1024` 个 FAT 盘块找到末块号 + 读末数据块 `1` 次 = **`1025` 次**。
   3. **最多访盘次数**（盘块极度分散，每查下一块均跨不同 FAT 盘块）：从第 1 块找至第 `2²⁰` 块共查 `2²⁰ - 1` 次后继（每次读 1 次 FAT 块）+ 读末数据块 `1` 次 = **`(2²⁰ - 1) + 1 = 2²⁰` 次（`1,048,576` 次）**。
+
+> **速成视频补充练题（[视频 P1](https://www.bilibili.com/video/BV1qd4y177eA?p=1)）：540MB vs 1.2GB 硬盘 FAT 表大小（盘块 `1KB`）**
+> - **540MB 硬盘**：总块数 `540M ÷ 1K = 540K`；因 `512K (2¹⁹) < 540K < 1024K (2²⁰)`，每表项需 `20 bit = 2.5B` → `FAT = 2.5B × 540K =` **`1350KB`**。
+> - **1.2GB 硬盘**：总块数 `1.2G ÷ 1K = 1.2M`；因 `1M (2²⁰) < 1.2M < 2M (2²¹)`，需 `21 bit`，向上按半字节对齐为 `24 bit = 3B` → `FAT = 3B × 1.2M =` **`3.6MB`**。
 
 #### 2. UNIX / Ext2 混合索引结构
 
@@ -1560,8 +1625,12 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
   4. **C-SCAN**：`53 → 65 → 67 → 98 → 122 → 124 → 183 → 14 → 37`
      - 总寻道 = `(183 - 53) + (183 - 14) + (37 - 14) = 130 + 169 + 23 = 322` 道；平均 = `322 ÷ 8 = 40.25` 道。
 
-> **易错辨析：SCAN / C-SCAN 折返边界约定**
-> 杭电历年参考答案默认采用**至最远请求即折返**（LOOK / C-LOOK 风格）；仅当题干明确要求移至最外/最内物理边界（`0` 或 `199`）时，才计入到边界的寻道距离。
+> **易错辨析：SCAN / C-SCAN 折返边界约定与“隐含方向”判法（[视频 P4](https://www.bilibili.com/video/BV1qd4y177eA?p=4)）**
+> - 杭电历年参考答案默认采用**至最远请求即折返**（LOOK / C-LOOK 风格）；仅当题干明确要求移至最外/最内物理边界（`0` 或 `199`）时，才计入到边界的寻道距离。
+> - **[速成视频 P4](https://www.bilibili.com/video/BV1qd4y177eA?p=4) 高频练题（由历史磁道判方向）**：磁道 `0～8191`，**刚完成 `1250`、当前在 `3500`**（说明磁头正沿**增大方向**移动），请求队列 `1000, 4000, 3300, 5600, 1300, 6000, 1200, 2500`：
+>   - **FCFS**：总寻道 `2500 + 3000 + 700 + 2300 + 4300 + 4700 + 4800 + 1300 = 23600`，平均 **`2950`**；
+>   - **SSTF**：`3500 → 3300 → 4000 → 2500 → 1300 → 1200 → 1000 → 5600 → 6000`，总寻道 `8900`，平均 **`1112.5`**；
+>   - **SCAN**：先递增 `3500 → 4000 → 5600 → 6000`，再折返 `3300 → 2500 → 1300 → 1200 → 1000`，总寻道 `(6000 - 3500) + (6000 - 1000) = 7500`，平均 **`937.5`**。
 
 > **例题 6.6（[第 6 章 PPT P138–139、P151–154](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）：单磁道交叉优化、移臂+旋转调度、FAT+磁盘总耗时**
 > **（A）单磁道交叉存放优化（[第 6 章 PPT P138–139](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AF%BE%E4%BB%B6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86.pptx)）**：5 个记录 `A, B, C, D, E` 存于同一磁道（每道恰存 5 记录），转速 `30ms/转`，每读 1 记录后 CPU 处理 `6ms`。求顺序存放总耗时及优化排布与最短时间。
@@ -1581,7 +1650,7 @@ SPOOLing（Simultaneous Peripheral Operations On-Line）在高速磁盘上开辟
 
 ## 第7章 核心公式、PPT 勘误、Linux 命令与国产操作系统
 
-课件传送门：[核心概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [34 题在线版](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.md) · [操作系统复习提纲 DOC](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc) · [期末练习题与答案](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2) · [知识笔记 MD](https://github.com/imba-tjd/HDUHomework/blob/master/OperatingSystem/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86%E7%AC%94%E8%AE%B0.md)
+课件传送门：[核心概念简答 34 题 PDF](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.pdf) · [34 题在线版](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/os/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E7%AE%80%E7%AD%9434%E9%A2%98.md) · [视频 P8 知识点](https://www.bilibili.com/video/BV1qd4y177eA?p=8) · [操作系统复习提纲 DOC](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/blob/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E6%8F%90%E7%BA%B2.doc) · [期末练习题与答案](https://github.com/HDU-Course/HDU_Communication_Engineering_Learning_Materials/tree/main/%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB%E7%BB%83%E4%B9%A0%E9%A2%98%E5%92%8C%E6%8F%90%E7%BA%B2) · [知识笔记 MD](https://github.com/imba-tjd/HDUHomework/blob/master/OperatingSystem/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86%E7%AC%94%E8%AE%B0.md)
 
 ### 7.1 核心公式速查表（25 条）
 
