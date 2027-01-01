@@ -84,6 +84,9 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
 
 .brand {

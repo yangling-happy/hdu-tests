@@ -43,6 +43,8 @@
   let tocJump = null;
   let scrollSpyRaf = 0;
 
+  const $topbar = document.querySelector(".topbar");
+  const $brand = document.querySelector(".topbar-row .brand");
   const $navLinks = document.querySelectorAll(".nav a[data-tab]");
   const $layout = document.querySelector(".layout");
   const $sidebar = document.getElementById("sidebar");
@@ -82,6 +84,114 @@
     localStorage.setItem("hdu-theme", next);
     applyTheme(next);
   });
+
+  // Silent double-click / double-tap on the top title bar row to scroll smoothly to top.
+  const DOUBLE_TAP_MS = 320;
+  let brandNavTimer = null;
+  let topbarTouchStart = null;
+  let topbarLastTap = null;
+  let topbarLastTouchEnd = 0;
+
+  function isTopbarScrollTarget(target) {
+    if (!target || target.closest(".nav-mobile") || target.closest("button")) return false;
+    const link = target.closest("a");
+    if (!link) return true;
+    if (link === $brand) return true;
+    return link.closest(".nav-desktop") !== null && link.getAttribute("href") === `#${currentTab}`;
+  }
+
+  function scrollPageToTop() {
+    clearTimeout(brandNavTimer);
+    brandNavTimer = null;
+    tocJump = null;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  if ($brand) {
+    $brand.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      if (e.detail >= 2) {
+        clearTimeout(brandNavTimer);
+        brandNavTimer = null;
+        return;
+      }
+      clearTimeout(brandNavTimer);
+      brandNavTimer = setTimeout(() => {
+        brandNavTimer = null;
+        if (location.hash !== "#exams") {
+          location.hash = "#exams";
+        }
+      }, DOUBLE_TAP_MS + 20);
+    });
+  }
+
+  if ($topbar) {
+    $topbar.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1 || !isTopbarScrollTarget(e.target)) {
+          topbarTouchStart = null;
+          topbarLastTap = null;
+          return;
+        }
+        const t = e.touches[0];
+        topbarTouchStart = { x: t.clientX, y: t.clientY, time: Date.now() };
+      },
+      { passive: true }
+    );
+
+    $topbar.addEventListener(
+      "touchcancel",
+      () => {
+        topbarTouchStart = null;
+      },
+      { passive: true }
+    );
+
+    $topbar.addEventListener(
+      "touchend",
+      (e) => {
+        topbarLastTouchEnd = Date.now();
+        if (!topbarTouchStart || e.changedTouches.length !== 1 || !isTopbarScrollTarget(e.target)) {
+          topbarTouchStart = null;
+          return;
+        }
+        const t = e.changedTouches[0];
+        const moveDist = Math.hypot(t.clientX - topbarTouchStart.x, t.clientY - topbarTouchStart.y);
+        const holdTime = topbarLastTouchEnd - topbarTouchStart.time;
+        topbarTouchStart = null;
+        if (moveDist > 16 || holdTime > 300) {
+          topbarLastTap = null;
+          return;
+        }
+        if (
+          topbarLastTap &&
+          topbarLastTouchEnd - topbarLastTap.time <= DOUBLE_TAP_MS &&
+          Math.hypot(t.clientX - topbarLastTap.x, t.clientY - topbarLastTap.y) <= 48
+        ) {
+          topbarLastTap = null;
+          e.preventDefault();
+          scrollPageToTop();
+          return;
+        }
+        topbarLastTap = { x: t.clientX, y: t.clientY, time: topbarLastTouchEnd };
+      },
+      { passive: false }
+    );
+
+    $topbar.addEventListener("dblclick", (e) => {
+      if (Date.now() - topbarLastTouchEnd < 600) return;
+      if (!isTopbarScrollTarget(e.target)) return;
+      e.preventDefault();
+      if (window.getSelection) {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount) sel.removeAllRanges();
+      }
+      scrollPageToTop();
+    });
+  }
 
   // Leave wheel and touch scrolling native. Capture only vertical mouse drags,
   // so releasing after a drag doesn't also activate a chapter link.
