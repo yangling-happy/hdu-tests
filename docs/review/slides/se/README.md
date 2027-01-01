@@ -25,3 +25,13 @@
 - [6 实现与测试.webp](mindmaps/6%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%B5%8B%E8%AF%95.webp)
 - [7 维护.webp](mindmaps/7%20%E7%BB%B4%E6%8A%A4.webp)
 - [11 软件工程管理.webp](mindmaps/11%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86.webp)
+
+## 配套速成视频（B站 3 小时速成课）
+
+- [完整合集（BV12HxGeqEi7）](https://www.bilibili.com/video/BV12HxGeqEi7)
+- [P1 第一章 软件工程学概述（29:55）](https://www.bilibili.com/video/BV12HxGeqEi7?p=1)
+- [P2 第二章 可行性研究（21:00）](https://www.bilibili.com/video/BV12HxGeqEi7?p=2)
+- [P3 第 3~4 章 需求分析、形式化说明技术（19:04）](https://www.bilibili.com/video/BV12HxGeqEi7?p=3)
+- [P4 第五章 总体设计（32:23）](https://www.bilibili.com/video/BV12HxGeqEi7?p=4)
+- [P5 第六章 详细设计（39:03）](https://www.bilibili.com/video/BV12HxGeqEi7?p=5)
+- [P6 第七章 实现（41:31）](https://www.bilibili.com/video/BV12HxGeqEi7?p=6)

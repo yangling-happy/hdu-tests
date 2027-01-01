@@ -1,6 +1,6 @@
 # 软件工程复习资料
 
-[返回目录](index.md) ｜ [下载 DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/yangling-happy/hdu-tests/tree/main/docs/review/slides/se) · [01](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt) · [02](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt) · [03](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt) · [04](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt) · [05](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt) · [06](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt) · [07](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [08](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/08%E7%AB%A0%20%E7%BB%B4%E6%8A%A42.ppt) · [13](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/13%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.pptx) · [导图](https://github.com/yangling-happy/hdu-tests/tree/main/docs/review/slides/se/mindmaps) ｜ 补充：[UML PPT](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B10-UML%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%88%86%E6%9E%90%E5%92%8C%E8%AE%BE%E8%AE%A1.pptx) · [复习 PPT](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B-%E5%A4%8D%E4%B9%A0-%EF%BC%882020-2021-2%EF%BC%89.ppt)
+[返回目录](index.md) ｜ [下载 DOCX](docx/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99.docx) ｜ 课件：[总目录](https://github.com/yangling-happy/hdu-tests/tree/main/docs/review/slides/se) · [01](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt) · [02](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt) · [03](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt) · [04](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt) · [05](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt) · [06](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt) · [07](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [08](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/08%E7%AB%A0%20%E7%BB%B4%E6%8A%A42.ppt) · [13](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/13%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86.pptx) · [导图](https://github.com/yangling-happy/hdu-tests/tree/main/docs/review/slides/se/mindmaps) ｜ 补充：[B站3小时速成课](https://www.bilibili.com/video/BV12HxGeqEi7) · [UML PPT](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B10-UML%E4%B8%8E%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%88%86%E6%9E%90%E5%92%8C%E8%AE%BE%E8%AE%A1.pptx) · [复习 PPT](https://github.com/WangYifan321/HDU-finally-exam/blob/main/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B-%E5%A4%8D%E4%B9%A0-%EF%BC%882020-2021-2%EF%BC%89.ppt)
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## 第 1 章 软件工程概述与软件过程模型
 
-课件传送门：[01章 概述.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt) · [1 概述思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/1%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.webp) · [整体内容导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/%E6%95%B4%E4%BD%93%E5%86%85%E5%AE%B9.webp)
+课件传送门：[01章 概述.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/01%E7%AB%A0%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%A6%82%E8%BF%B02.ppt) · [视频 P1 概述](https://www.bilibili.com/video/BV12HxGeqEi7?p=1) · [1 概述思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/1%20%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E6%A6%82%E8%BF%B0.webp) · [整体内容导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/%E6%95%B4%E4%BD%93%E5%86%85%E5%AE%B9.webp)
 
 ### 1.1 软件的定义、特征与分类
 
@@ -156,7 +156,7 @@
 
 ## 第 2 章 可行性研究与项目启动
 
-课件传送门：[02章 可行性研究.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt) · [2 可行性研究思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/2%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B6.webp)
+课件传送门：[02章 可行性研究.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/02%E7%AB%A0%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B62.ppt) · [视频 P2 可行性研究](https://www.bilibili.com/video/BV12HxGeqEi7?p=2) · [2 可行性研究思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/2%20%E5%8F%AF%E8%A1%8C%E6%80%A7%E7%A0%94%E7%A9%B6.webp)
 
 ### 2.1 三类用户与项目启动
 
@@ -253,7 +253,7 @@
 
 ## 第 3 章 需求分析与结构化分析建模
 
-课件传送门：[03章 需求分析.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt) · [04章 形式化说明技术.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt) · [3 需求分析思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/3%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90.webp)
+课件传送门：[03章 需求分析.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/03%E7%AB%A0%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%903.ppt) · [04章 形式化说明技术.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/04%E7%AB%A0%20%E5%BD%A2%E5%BC%8F%E5%8C%96%E8%AF%B4%E6%98%8E%E6%8A%80%E6%9C%AF2.ppt) · [视频 P3 需求与形式化](https://www.bilibili.com/video/BV12HxGeqEi7?p=3) · [3 需求分析思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/3%20%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90.webp)
 
 ### 3.1 需求分析任务、8 类综合要求与验证标准
 
@@ -455,7 +455,7 @@
 
 ## 第 4 章 总体设计（概要设计）
 
-课件传送门：[05章 总体设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt) · [4 总体设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/4%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1.webp)
+课件传送门：[05章 总体设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/05%E7%AB%A0%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A12.ppt) · [视频 P4 总体设计](https://www.bilibili.com/video/BV12HxGeqEi7?p=4) · [4 总体设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/4%20%E6%80%BB%E4%BD%93%E8%AE%BE%E8%AE%A1.webp)
 
 ### 4.1 总体设计任务与五大设计原理
 
@@ -567,7 +567,7 @@
 
 ## 第 5 章 详细设计与编码实现
 
-课件传送门：[06章 详细设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt) · [07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [5 详细设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/5%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1.webp)
+课件传送门：[06章 详细设计.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/06%E7%AB%A0%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A13.ppt) · [07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [视频 P5 详细设计](https://www.bilibili.com/video/BV12HxGeqEi7?p=5) · [5 详细设计思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/5%20%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1.webp)
 
 ### 5.1 结构化程序设计及非结构化改造
 
@@ -803,7 +803,7 @@ void check(int a, int b, int type) {
 
 ## 第 6 章 软件测试与调试
 
-课件传送门：[07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [6 实现与测试思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/6%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%B5%8B%E8%AF%95.webp)
+课件传送门：[07章 实现.ppt](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/07%E7%AB%A0%20%E5%AE%9E%E7%8E%B02.ppt) · [视频 P6 实现与测试](https://www.bilibili.com/video/BV12HxGeqEi7?p=6) · [6 实现与测试思维导图](https://github.com/yangling-happy/hdu-tests/blob/main/docs/review/slides/se/mindmaps/6%20%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%B5%8B%E8%AF%95.webp)
 
 ### 6.1 测试目的、核心原则与 V & V 辨析
 
