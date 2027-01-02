@@ -487,6 +487,7 @@
 
       // Fenced code blocks (supports indented fences)
       if (trimmed.startsWith("```")) {
+        const lang = trimmed.slice(3).trim().split(/\s+/)[0] || "";
         const buf = [];
         i++;
         while (i < lines.length && !lines[i].trim().startsWith("```")) {
@@ -495,8 +496,11 @@
         }
         i++;
         const cleanCode = dedentLines(buf).join("\n");
+        const langHtml = lang
+          ? `<span class="code-lang">${escHtml(lang)}</span>`
+          : `<span class="code-lang"></span>`;
         html.push(
-          `<pre><button type="button" class="copy-btn">复制</button><code>${escHtml(cleanCode)}</code></pre>`
+          `<div class="code-block"><div class="code-block-bar">${langHtml}<button type="button" class="copy-btn" aria-label="复制代码">复制</button></div><pre><code>${escHtml(cleanCode)}</code></pre></div>`
         );
         continue;
       }
@@ -789,7 +793,7 @@
     const walker = document.createTreeWalker($content, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
-        if (!p || p.closest("button, script, style")) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest("button, script, style, .code-block-bar")) return NodeFilter.FILTER_REJECT;
         return node.nodeValue && node.nodeValue.toLowerCase().includes(qLower)
           ? NodeFilter.FILTER_ACCEPT
           : NodeFilter.FILTER_SKIP;
@@ -1147,13 +1151,68 @@
     if (currentTab === "repos") renderReposView();
   });
 
+  function fallbackCopyText(text) {
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      const sel = document.getSelection();
+      const prevRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+      try {
+        ta.focus({ preventScroll: true });
+      } catch (_) {
+        ta.focus();
+      }
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (prevRange && sel) {
+        sel.removeAllRanges();
+        sel.addRange(prevRange);
+      }
+      if (ok) resolve();
+      else reject(new Error("Copy failed"));
+    });
+  }
+
+  function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+    }
+    return fallbackCopyText(text);
+  }
+
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest(".copy-btn");
     if (copyBtn) {
-      const code = copyBtn.nextElementSibling ? copyBtn.nextElementSibling.textContent : "";
-      navigator.clipboard.writeText(code).then(() => {
+      const block = copyBtn.closest(".code-block");
+      const codeEl = block ? block.querySelector("pre code") : copyBtn.nextElementSibling;
+      const code = codeEl ? codeEl.textContent : "";
+      copyTextToClipboard(code).then(() => {
+        clearTimeout(copyBtn._copyTimer);
         copyBtn.textContent = "已复制";
-        setTimeout(() => { copyBtn.textContent = "复制"; }, 1500);
+        copyBtn.classList.add("is-copied");
+        copyBtn._copyTimer = setTimeout(() => {
+          copyBtn.textContent = "复制";
+          copyBtn.classList.remove("is-copied");
+        }, 1500);
+      }).catch(() => {
+        clearTimeout(copyBtn._copyTimer);
+        copyBtn.textContent = "复制失败";
+        copyBtn._copyTimer = setTimeout(() => {
+          copyBtn.textContent = "复制";
+        }, 1500);
       });
       return;
     }
