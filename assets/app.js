@@ -542,14 +542,54 @@
         continue;
       }
 
-      // Blockquote
+      // Blockquote & GitHub-style Callouts ([!EXAMPLE] / [!TIP] / [!WARNING] / [!IMPORTANT] / [!NOTE])
       if (trimmed.startsWith(">")) {
         const qbuf = [];
         while (i < lines.length && lines[i].trim().startsWith(">")) {
           qbuf.push(lines[i].trim().replace(/^>\s?/, ""));
           i++;
         }
-        // Split blockquote into paragraphs on empty '>' lines
+        const CALLOUT_META = {
+          EXAMPLE: { label: "例题", cls: "callout-example", dupRe: /^(?:例题|随堂例题)/ },
+          TIP: { label: "提示", cls: "callout-tip", dupRe: /^提示/ },
+          WARNING: { label: "易错", cls: "callout-warning", dupRe: /^(?:易错|注意|警告)/ },
+          IMPORTANT: { label: "重点", cls: "callout-important", dupRe: /^(?:重点|核心)/ },
+          NOTE: { label: "说明", cls: "callout-note", dupRe: /^(?:说明|概念|注)/ },
+          CAUTION: { label: "警告", cls: "callout-warning", dupRe: /^(?:警告|注意)/ },
+        };
+        const cm = qbuf.length ? qbuf[0].match(/^\[!(EXAMPLE|TIP|WARNING|IMPORTANT|NOTE|CAUTION)\]\s*(.*)$/i) : null;
+        if (cm) {
+          const type = cm[1].toUpperCase();
+          const meta = CALLOUT_META[type] || CALLOUT_META.NOTE;
+          const customTitle = cm[2].trim();
+          const needBadge = !customTitle || !meta.dupRe.test(customTitle);
+          const badgeHtml = needBadge ? `<span class="callout-badge">${meta.label}</span>` : "";
+          const titleHtml = customTitle ? `<span class="callout-title">${renderInline(customTitle, baseDir)}</span>` : "";
+          const bodyLines = qbuf.slice(1);
+          const qParas = [];
+          let cur = [];
+          for (const ql of bodyLines) {
+            if (!ql.trim()) {
+              if (cur.length) {
+                qParas.push(cur);
+                cur = [];
+              }
+            } else {
+              cur.push(ql);
+            }
+          }
+          if (cur.length) qParas.push(cur);
+          const bodyHtml = qParas.length
+            ? `<div class="callout-body">${qParas
+                .map((qp) => `<p>${qp.map((x) => renderInline(x, baseDir)).join("<br>")}</p>`)
+                .join("")}</div>`
+            : "";
+          html.push(
+            `<div class="callout ${meta.cls}"><div class="callout-head">${badgeHtml}${titleHtml}</div>${bodyHtml}</div>`
+          );
+          continue;
+        }
+        // Regular blockquote: split into paragraphs on empty '>' lines
         const qParas = [];
         let cur = [];
         for (const ql of qbuf) {
@@ -793,7 +833,7 @@
     const walker = document.createTreeWalker($content, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         const p = node.parentElement;
-        if (!p || p.closest("button, script, style, .code-block-bar")) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest("button, script, style, .code-block-bar, .callout-badge")) return NodeFilter.FILTER_REJECT;
         return node.nodeValue && node.nodeValue.toLowerCase().includes(qLower)
           ? NodeFilter.FILTER_ACCEPT
           : NodeFilter.FILTER_SKIP;
